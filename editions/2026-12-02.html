@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Resumen diario de prensa chilena: noticias cruzadas entre 17 medios, contraste de enfoques y pulso social. Edición de lunes a viernes.">
+<title>Resumen de Prensa Chile</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --paper: #f2eee1;
+    --paper-2: #e9e1cc;
+    --paper-3: #ddd2b3;
+    --ink: #211d16;
+    --ink-soft: #5c5643;
+    --ink-faint: #8b836b;
+    --oxblood: #7c1f2b;
+    --oxblood-deep: #5a1420;
+    --oxblood-tint: #f4e2e0;
+    --navy: #1d2c46;
+    --navy-soft: #3d5075;
+    --navy-tint: #e3e6ee;
+    --forest: #2c5c41;
+    --forest-tint: #e1ebe3;
+    --line: #c7b998;
+    --line-soft: #dcd2b4;
+    --shadow: rgba(33, 29, 22, 0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #17140f;
+      --paper-2: #211c14;
+      --paper-3: #2b2419;
+      --ink: #ece4d1;
+      --ink-soft: #b8ad91;
+      --ink-faint: #8a8067;
+      --oxblood: #e0818c;
+      --oxblood-deep: #ec9aa3;
+      --oxblood-tint: #3a2024;
+      --navy: #90aede;
+      --navy-soft: #6f8dc0;
+      --navy-tint: #1e2636;
+      --forest: #7fb494;
+      --forest-tint: #1c2b21;
+      --line: #4a4230;
+      --line-soft: #332c1f;
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #17140f;
+    --paper-2: #211c14;
+    --paper-3: #2b2419;
+    --ink: #ece4d1;
+    --ink-soft: #b8ad91;
+    --ink-faint: #8a8067;
+    --oxblood: #e0818c;
+    --oxblood-deep: #ec9aa3;
+    --oxblood-tint: #3a2024;
+    --navy: #90aede;
+    --navy-soft: #6f8dc0;
+    --navy-tint: #1e2636;
+    --forest: #7fb494;
+    --forest-tint: #1c2b21;
+    --line: #4a4230;
+    --line-soft: #332c1f;
+    --shadow: rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper-3);
+    color: var(--ink);
+    font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2.5rem 1.75rem 3.5rem;
+    background: var(--paper);
+  }
+
+  a { color: var(--navy); text-decoration-color: var(--line); text-underline-offset: 2px; }
+  a:hover { color: var(--oxblood); text-decoration-color: var(--oxblood); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+
+  /* ---------- Masthead ---------- */
+  .ear {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.9rem;
+  }
+
+  .masthead { text-align: center; }
+
+  .masthead .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin-bottom: 0.6rem;
+  }
+
+  .title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-optical-sizing: auto;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .dateline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .dateline .edition { color: var(--oxblood); font-weight: 600; }
+  .dateline .divider { color: var(--line); }
+
+  .rule-thick {
+    height: 4px;
+    background: var(--ink);
+    margin: 1.4rem 0 0.35rem;
+  }
+  .rule-thin {
+    height: 1px;
+    background: var(--line);
+    margin: 0.35rem 0 0;
+  }
+  .rule-hair {
+    height: 1px;
+    background: var(--line-soft);
+  }
+
+  /* ---------- Lead ---------- */
+  .lead {
+    padding: 1.6rem 0 1.2rem;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .lead p {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .dropcap {
+    float: left;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: 3.6rem;
+    line-height: 0.8;
+    padding: 0.1rem 0.35rem 0 0;
+    color: var(--oxblood);
+  }
+
+  /* ---------- Layout ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 0 2.75rem;
+    margin-top: 1.8rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; gap: 2.25rem 0; }
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin: 0 0 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  /* ---------- Story cards ---------- */
+  .stories { min-width: 0; }
+  .story + .story { margin-top: 1.9rem; padding-top: 1.9rem; border-top: 1px solid var(--line); }
+
+  .story .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  .story h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    line-height: 1.25;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .story ol {
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .story li {
+    font-size: 0.98rem;
+    line-height: 1.58;
+    color: var(--ink-soft);
+    padding-left: 0.15rem;
+  }
+  .story li::marker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--oxblood);
+    font-weight: 600;
+  }
+  .story li a { color: var(--navy); font-weight: 600; }
+  .story li strong { color: var(--ink); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    color: var(--navy);
+    background: var(--navy-tint);
+    border: 1px solid var(--line);
+    padding: 0.28rem 0.6rem;
+    border-radius: 3px;
+    text-decoration: none;
+  }
+  .chip:hover { background: var(--oxblood-tint); border-color: var(--oxblood); color: var(--oxblood-deep); }
+
+  /* ---------- Sidebar briefs ---------- */
+  .sidebar { display: flex; flex-direction: column; gap: 2.2rem; }
+  .briefs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .brief { padding: 0.95rem 0; border-bottom: 1px solid var(--line-soft); }
+  .brief:first-child { padding-top: 0; }
+  .brief:last-child { border-bottom: none; }
+
+  .brief .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .brief a.headline {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    line-height: 1.32;
+    color: var(--ink);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.35rem;
+    text-wrap: balance;
+  }
+  .brief a.headline:hover { color: var(--oxblood); }
+  .brief p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ---------- Pulso Social ---------- */
+  .pulse-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .pulse-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+
+  .sentiment-strip {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin-bottom: 1.9rem;
+    flex-wrap: wrap;
+  }
+  .sentiment-bar {
+    flex: 1 1 260px;
+    max-width: 420px;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid var(--line);
+  }
+  .sentiment-bar span { display: block; height: 100%; }
+  .seg-neg { background: var(--oxblood); }
+  .seg-neu { background: var(--line-soft); }
+  .seg-fav { background: var(--forest); }
+  .sentiment-legend {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+  }
+  .sentiment-legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.35rem; }
+  .sentiment-legend .dot.neg { background: var(--oxblood); }
+  .sentiment-legend .dot.neu { background: var(--line-soft); border: 1px solid var(--line); }
+  .sentiment-legend .dot.fav { background: var(--forest); }
+
+  .pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .pulse-grid { grid-template-columns: 1fr; }
+  }
+  .pulse-card { min-width: 0; }
+  .pulse-card .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--forest);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .pulse-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.08rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+  }
+  .pulse-card h4 a { color: inherit; text-decoration: none; }
+  .pulse-card h4 a:hover { color: var(--oxblood); }
+  .pulse-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .pulse-card blockquote {
+    margin: 0.55rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--line);
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- Pensamiento y humanidades (Ethic) ---------- */
+  .thought-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .thought-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+  .thought-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .thought-grid { grid-template-columns: 1fr; }
+  }
+  .thought-card { min-width: 0; }
+  .thought-card .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .thought-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .thought-card h4 a { color: inherit; text-decoration: none; }
+  .thought-card h4 a:hover { color: var(--oxblood); }
+  .thought-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .thought-card blockquote {
+    margin: 0.6rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--oxblood);
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    margin-top: 2.75rem;
+    padding-top: 1.4rem;
+    border-top: 4px solid var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .next-edition {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--oxblood-deep);
+  }
+  .colophon {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.65;
+    color: var(--ink-faint);
+    max-width: 640px;
+  }
+  .colophon .sources-list { color: var(--ink-soft); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chip, .brief a.headline, a { transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ear">
+    <span>Edición chilena · circulación digital</span>
+    <span>Publicación de lunes a viernes</span>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">Prensa nacional en contraste</div>
+    <h1 class="title">Resumen de Prensa Chile</h1>
+    <div class="dateline">
+      <span class="edition">Edición N.º 47</span>
+      <span class="divider">·</span>
+      <span class="date">Miércoles 2 de diciembre de 2026</span>
+      <span class="divider">·</span>
+      <span>17 medios monitoreados</span>
+    </div>
+  </header>
+
+  <div class="rule-thick"></div>
+  <div class="rule-thin"></div>
+
+    <section class="lead">
+    <p><span class="dropcap">E</span>l Imacec de octubre cae 1,7%, su cuarto mes seguido en rojo, y los economistas ya dan por perdido el crecimiento de 2026 justo cuando Rosanna Costa anuncia que dejará el Banco Central en febrero. El Gobierno revocará 232 pensiones de gracia del estallido social, y el rechazo a la acusación contra Rabat deja heridas en la UDI y el PDG y una oposición que se prepara para seguir fiscalizándolo.</p>
+  </section>
+
+  <div class="grid">
+    <section class="stories">
+      <h2 class="section-label">Noticias cruzadas</h2>
+      <article class="story">
+        <div class="kicker">Economía — Imacec y Banco Central</div>
+        <h3>El Imacec cae 1,7% en octubre, encadena cuatro meses negativos y deja a 2026 sin crecimiento, mientras Rosanna Costa anuncia su salida del Banco Central</h3>
+        <ol>
+          <li><strong>El hecho compartido.</strong> Emol informa que la economía «encadena cuatro meses consecutivos en rojo»; DF, que es la cuarta contracción consecutiva; BioBioChile atribuye la caída a la minería y el comercio, y El Desconcierto titula que la «crisis económica en Chile se agudiza».</li>
+          <li><strong>Más allá del cobre.</strong> Emol detalla caídas de 4,8% en industria, 1,8% en comercio y 0,7% en servicios, y un Imacec no minero de −1,0%; los economistas consultados proyectan una contracción del PIB de entre 0,3% y 1% en 2026 («prácticamente imposible salvar el año»). DF titula que el «decepcionante octubre ratifica un 2026 sin crecimiento».</li>
+          <li><strong>La disputa política.</strong> Radio U. de Chile recoge al senador Gastón Saavedra (PS): «Entramos francamente en recesión», y al ministro Quiroz, que culpa a una caída de la producción de cobre que «nos retrotrae al año 2003». DF informa que Quiroz admite que la cifra no es buena pero ve «señales alentadoras», y que la caída «enciende alertas» en el Congreso. El boletín Voces del CEP N.º 34, «El cobre que no llega», cifra en 14,7% la caída de la producción minera del tercer trimestre.</li>
+          <li><strong>Relevo en el Banco Central.</strong> DF informa que Costa «sorprende» y dejará el Consejo el 3 de febrero, al cumplir cinco años como presidenta, tras el último IPoM del 16 de diciembre; el Gobierno debe proponer al reemplazo y el Senado ratificarlo. BioBioChile también informa la renuncia.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://emol.com/noticias/Economia/2026/12/01/1218694/imacec-octubre-caida.html" target="_blank" rel="noopener">Emol ↗</a>
+          <a class="chip" href="https://www.emol.com/noticias/Economia/2026/12/02/1218777/imacec-pib-chile.html" target="_blank" rel="noopener">Emol (PIB 2026) ↗</a>
+          <a class="chip" href="https://www.df.cl/economia-y-politica/macro/el-imacec-cae-con-fuerza-en-octubre-en-la-cuarta-contraccion-consecutiva" target="_blank" rel="noopener">DF ↗</a>
+          <a class="chip" href="https://www.df.cl/economia-y-politica/macro/un-decepcionante-octubre-ratifica-un-2026-sin-crecimiento-y-suma-riesgos" target="_blank" rel="noopener">DF (2026 sin crecimiento) ↗</a>
+          <a class="chip" href="https://www.biobiochile.cl/noticias/economia/actualidad-economica/2026/12/01/la-actividad-economica-de-octubre-se-contrajo-un-17-y-sigue-presionada-por-la-mineria.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+          <a class="chip" href="https://eldesconcierto.cl/actualidad/crisis-economica-chile-se-agudiza-imacec-cae-17-arrastrado-la-mineria-y-marca-un-octubre-rojo-n5464546" target="_blank" rel="noopener">El Desconcierto ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/01/tension-por-caida-del-imacec-oposicion-acusa-recesion-y-oficialismo-apunta-a-desempeno-del-cobre/" target="_blank" rel="noopener">Radio U. de Chile ↗</a>
+          <a class="chip" href="https://www.df.cl/economia-y-politica/congreso/quiroz-admite-que-la-ultima-cifra-de-imacec-es-un-resultado-que-no-nos" target="_blank" rel="noopener">DF (Quiroz) ↗</a>
+          <a class="chip" href="https://www.df.cl/economia-y-politica/congreso/caida-del-imacec-enciende-alertas-en-el-congreso-parlamentarios-exigen-al" target="_blank" rel="noopener">DF (Congreso) ↗</a>
+          <a class="chip" href="https://www.cepchile.cl/investigacion/voces-del-cep-34-diciembre-2026" target="_blank" rel="noopener">CEP (Voces N.º 34) ↗</a>
+          <a class="chip" href="https://www.df.cl/economia-y-politica/macro/presidenta-del-banco-central-rosanna-costa-sorprende-y-presenta-su" target="_blank" rel="noopener">DF (Costa) ↗</a>
+          <a class="chip" href="https://www.biobiochile.cl/noticias/economia/actualidad-economica/2026/12/01/rosanna-costa-presenta-su-renuncia-al-banco-central-y-dejara-organismo-al-termino-de-su-mandato.shtml" target="_blank" rel="noopener">BioBioChile (Costa) ↗</a>
+          <a class="chip" href="https://www.ciperchile.cl/2026/12/01/radar-01-12-26/" target="_blank" rel="noopener">CIPER Radar ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Gobierno — derechos humanos y estallido social</div>
+        <h3>El Gobierno revocará 232 pensiones de gracia otorgadas tras el estallido social; los medios difieren en cómo nombran a los beneficiarios</h3>
+        <ol>
+          <li><strong>El hecho compartido.</strong> El Mostrador, Emol y CIPER informan que el Gobierno revocará 232 pensiones de gracia del estallido; El Mostrador lo atribuye al «incumplimiento de requisitos» y Emol a lo que concluyó una comisión asesora.</li>
+          <li><strong>Las cifras.</strong> El Desconcierto precisa que 213 se revocan por lesiones sin gravedad ni secuelas permanentes y solo 19 por antecedentes penales; 57 se ratificaron y 58 siguen en evaluación, y la medida rige desde enero de 2027. El Ciudadano agrega que la comisión propuso rebajar las pensiones restantes (hoy entre $356.815 y $535.223) a $285.452 hasta que los beneficiarios accedan a la PGU.</li>
+          <li><strong>El encuadre.</strong> El Ciudadano titula que se revocan pensiones «a víctimas de violaciones a los derechos humanos»; El Desconcierto subraya en su título el «solo 19»; Emol y El Mostrador hablan de pensiones «otorgadas luego del estallido». El Desconcierto cita a La Moneda: el proceso «no desconoce la importancia de atender a quienes sufrieron lesiones de carácter grave y permanente».</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/01/gobierno-revocara-232-pensiones-de-gracia-del-estallido-social-por-incumplimiento-de-requisitos/" target="_blank" rel="noopener">El Mostrador ↗</a>
+          <a class="chip" href="https://www.emol.com/noticias/Nacional/2026/12/02/1218799/gobierno-revocara-pensiones-gracia-estallido.html" target="_blank" rel="noopener">Emol ↗</a>
+          <a class="chip" href="https://eldesconcierto.cl/actualidad/gobierno-anula-232-pensiones-gracia-del-estallido-social-solo-19-beneficiarios-tenian-antecedentes-penales-n5464580" target="_blank" rel="noopener">El Desconcierto ↗</a>
+          <a class="chip" href="https://www.elciudadano.com/actualidad/gobierno-anuncia-revocacion-de-232-pensiones-de-gracia-a-victimas-de-violaciones-a-los-derechos-humanos/12/01/" target="_blank" rel="noopener">El Ciudadano ↗</a>
+          <a class="chip" href="https://www.ciperchile.cl/2026/12/01/radar-01-12-26/" target="_blank" rel="noopener">CIPER Radar ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Congreso — las secuelas de la acusación contra Rabat</div>
+        <h3>Tras salvarse Rabat, la UDI pierde a una diputada, el PDG se fractura y la oposición prepara nuevas herramientas de fiscalización</h3>
+        <ol>
+          <li><strong>Los costos en el oficialismo.</strong> Radio U. de Chile informa que la UDI pidió a la diputada Ximena Naranjo dejar la bancada por apoyar la acusación, y ella responde: «Son los costos políticos que uno paga»; 24 Horas y Emol («Ningún arrepentimiento») recogen su salida. Emol describe «heridas» con críticas a Mulet y un «desmarque en la UDI».</li>
+          <li><strong>El PDG dividido.</strong> El Dínamo informa que cinco diputados del PDG se descolgaron de la orden de Parisi de votar a favor y que el partido queda «atrapado entre el fuego interno y la arremetida de la izquierda»; El Desconcierto habla de «grietas» que abren el debate por el liderazgo interno.</li>
+          <li><strong>Lo que sigue.</strong> El Mostrador informa que la oposición alista una «batería de fiscalización» y que en RN persisten los llamados a que Rabat deje el cargo; BioBioChile recoge al ministro: «Sigo siendo ministro de Justicia»; Publimetro, que enfrenta «nuevas presiones». Interferencia enumera los flancos abiertos: víctimas que no fueron informadas, 1.886 decretos entregados como reservados y firmas de subrogantes sin explicar.</li>
+          <li><strong>Otra comisión que se cierra.</strong> El Mostrador informa que la mayoría republicana se negó a extender la comisión investigadora del caso Cerimedo, lo que la oposición lee como un intento de archivarla. CNN Chile describe «duros cruces» entre diputados de ambos bandos tras la votación.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://radio.uchile.cl/2026/12/02/ximena-naranjo-tras-salida-de-bancada-udi-son-los-costos-politicos-que-uno-paga/" target="_blank" rel="noopener">Radio U. de Chile (Naranjo) ↗</a>
+          <a class="chip" href="https://www.24horas.cl/actualidad/politica/diputada-naranjo-renuncia-a-la-bancada-de-la-udi-por-ac-contra-rabat" target="_blank" rel="noopener">24 Horas ↗</a>
+          <a class="chip" href="https://www.emol.com/noticias/Nacional/2026/12/01/1218783/naranjo-udi-ningun-arrepentimiento.html" target="_blank" rel="noopener">Emol (Naranjo) ↗</a>
+          <a class="chip" href="https://www.emol.com/noticias/Nacional/2026/12/01/1218715/heridas-ac-rabat-udi-mulet.html" target="_blank" rel="noopener">Emol (heridas) ↗</a>
+          <a class="chip" href="https://eldinamo.cl/politica/2026/12/01/pdg-atrapado-entre-el-fuego-interno-y-la-arremetida-de-la-izquierda-tras-salvar-a-rabat" target="_blank" rel="noopener">El Dínamo (PDG) ↗</a>
+          <a class="chip" href="https://eldesconcierto.cl/actualidad/las-grietas-del-pdg-ac-contra-rabat-descuelgues-la-camara-abren-debate-liderazgo-interno-n5464578" target="_blank" rel="noopener">El Desconcierto (PDG) ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/02/oposicion-alista-bateria-de-fiscalizacion-a-rabat-y-en-rn-persisten-los-llamados-a-que-deje-el-cargo/" target="_blank" rel="noopener">El Mostrador (fiscalización) ↗</a>
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/01/rabat-minimiza-presiones-del-oficialismo-para-que-renuncie-sigo-siendo-ministro-de-justicia.shtml" target="_blank" rel="noopener">BioBioChile (Rabat) ↗</a>
+          <a class="chip" href="https://www.publimetro.cl/noticias/2026/12/01/fernando-rabat-enfrenta-nuevas-presiones-para-dejar-justicia-tras-rechazo-de-acusacion-constitucional/" target="_blank" rel="noopener">Publimetro ↗</a>
+          <a class="chip" href="https://interferencia.cl/articulos/victimas-sin-informar-decretos-bajo-reserva-y-firmas-sin-registro-los-flancos-que-siguen" target="_blank" rel="noopener">Interferencia (flancos) ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/unidad-de-investigacion/2026/12/02/sabotaje-republicano-sepulta-investigacion-del-caso-cerimedo" target="_blank" rel="noopener">El Mostrador (Cerimedo) ↗</a>
+          <a class="chip" href="https://cnnchile.com/pais/tension-en-la-camara-tras-rechazo-a-la-ac-contra-rabat-diputados-de-oposicion-y-oficialismo-protagonizan-duros-cruces" target="_blank" rel="noopener">CNN Chile ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Relaciones exteriores — Argentina y las Malvinas</div>
+        <h3>Argentina retrocede en su denuncia por el vuelo Punta Arenas–Malvinas, pero los roces con Chile siguen abiertos</h3>
+        <ol>
+          <li><strong>El retroceso argentino.</strong> BioBioChile informa que el gobierno de Milei «recula» y dice que el vuelo denunciado «no es atribuible a Chile»; Emol recoge al canciller: «No involucra al Estado de Chile».</li>
+          <li><strong>La tensión de fondo.</strong> Radio U. de Chile titula que «crecen los roces» por las conexiones comerciales chilenas con las islas, con sanciones anunciadas por Argentina; Emol informa que Milei asegura que ambos países trabajan en un «protocolo» para el tránsito de buques chilenos.</li>
+          <li><strong>La crítica interna.</strong> El Ciudadano recoge al diputado Venegas: «Parece que el Presidente Kast le tuviera miedo a Milei», por falta de firmeza ante la controversia.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.biobiochile.cl/noticias/internacional/america-latina/2026/12/01/gobierno-de-milei-recula-y-dice-vuelo-de-punta-arenas-a-malvinas-denunciado-no-es-atribuible-a-chile.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+          <a class="chip" href="https://www.emol.com/noticias/Nacional/2026/12/01/1218759/canciller-por-vuelo-a-malvinas.html" target="_blank" rel="noopener">Emol (canciller) ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/01/crecen-los-roces-con-argentina-por-las-conexiones-comerciales-chilenas-con-las-islas-malvinas/" target="_blank" rel="noopener">Radio U. de Chile ↗</a>
+          <a class="chip" href="https://emol.com/noticias/Internacional/2026/12/01/1218687/milei-buques-chilenos-malvinas.html" target="_blank" rel="noopener">Emol (protocolo) ↗</a>
+          <a class="chip" href="https://www.elciudadano.com/chile/parece-que-el-presidente-kast-le-tuviera-miedo-a-milei-diputado-venegas-emplaza-al-gobierno-por-falta-de-firmeza-en-nueva-controversia-con-argentina/12/01/" target="_blank" rel="noopener">El Ciudadano ↗</a>
+        </div>
+      </article>
+
+    </section>
+
+    <aside class="sidebar">
+      <section class="briefs">
+        <h2 class="section-label">Innovación &amp; Startups</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">Diario Financiero (DF Lab)</span>
+            <a class="headline" href="https://www.df.cl/df-lab/innovacion-y-startups/clinica-alemana-y-startup-speaknosis-crean-asistente-de-inteligencia" target="_blank" rel="noopener">Clínica Alemana y la startup Speaknosis crean un asistente de inteligencia artificial para médicos</a>
+            <p>Alemana Voice documenta el diálogo entre profesional y paciente y ya suma más de 27 mil consultas registradas.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Diario Financiero (DF Lab)</span>
+            <a class="headline" href="https://www.df.cl/df-lab/innovacion-y-startups/stilo-que-conecta-marcas-con-influencers-levanta-capital-con-fen-ventures" target="_blank" rel="noopener">Stilo, que conecta marcas con influencers, levanta capital con Fen Ventures</a>
+            <p>La plataforma busca llegar a México con el apoyo de Fen Ventures y Platanus.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Diario Financiero (DF Lab)</span>
+            <a class="headline" href="https://www.df.cl/df-lab/innovacion-y-startups/startup-boe-gana-la-quinta-edicion-de-mas-pitch-uno-de-los-principales" target="_blank" rel="noopener">Startup Boe gana la quinta edición de MAS Pitch</a>
+            <p>Uno de los principales concursos del ecosistema emprendedor; descripción basada en el resumen de portada.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Desconcierto (Hoja de Ruta)</span>
+            <a class="headline" href="https://eldesconcierto.cl/hoja-ruta/el-boom-del-hidrogeno-verde-magallanes-se-enfria-mientras-expertos-se-dividen-frenarlo-o-apostar-el-n5464573" target="_blank" rel="noopener">El boom del hidrógeno verde en Magallanes se enfría mientras expertos se dividen entre frenarlo o apostar por él</a>
+            <p>Tras el retiro de TotalEnergies, los expertos discrepan sobre el futuro de la industria en la región.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Mostrador (Congreso Futuro)</span>
+            <a class="headline" href="https://www.elmostrador.cl/congreso-futuro/2026/12/01/el-desafio-de-ser-humanos-congreso-futuro-2027-adelanta-los-grandes-debates-de-su-proxima-edicion/" target="_blank" rel="noopener">«El desafío de ser humanos»: Congreso Futuro 2027 adelanta los grandes debates de su próxima edición</a>
+            <p>Los organizadores anuncian temáticas, expositores y fechas.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">24 Horas (Tecnología)</span>
+            <a class="headline" href="https://www.24horas.cl/tendencias/tecnologia-y-ciencias/asi-es-gallop-el-robot-humanoide-que-esta-entrenando-en-una-fabrica-real" target="_blank" rel="noopener">¿Podrá trabajar como una persona? Ponen a prueba su robot humanoide en una fábrica</a>
+            <p>Un robot humanoide se entrena en tareas de empaquetado con una meta de 99,5% de éxito.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="briefs">
+        <h2 class="section-label">Investigación &amp; Transparencia</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">Interferencia (1 dic)</span>
+            <a class="headline" href="https://interferencia.cl/articulos/las-falacias-la-corte-suprema-y-el-estatuto-de-roma-los-argumentos-de-juan-ignacio-pina-el" target="_blank" rel="noopener">Las «falacias», la Corte Suprema y el Estatuto de Roma: los argumentos de Juan Ignacio Piña, el abogado que salvó a Rabat</a>
+            <p>Joaquín Riffo B. reconstruye la defensa del ministro ante la Cámara.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">24 Horas (Informe Especial)</span>
+            <a class="headline" href="https://www.24horas.cl/informe-especial/codigo/cde-se-querella-municipalidad-de-las-condes-corrupcion-luminarias" target="_blank" rel="noopener">Caso Itelecom: CDE se querella por cohecho en millonaria licitación de luminarias de Las Condes</a>
+            <p>Licitación de más de $100 mil millones, con escuchas que muestran vínculos estrechos entre funcionarios y el dueño de la empresa.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Mostrador (Unidad de Investigación, 30 nov)</span>
+            <a class="headline" href="https://www.elmostrador.cl/unidad-de-investigacion/2026/11/30/el-secreto-mejor-guardado-de-chile-las-causas-contra-jueces-expulsados-del-poder-judicial/" target="_blank" rel="noopener">El secreto mejor guardado de Chile: las causas contra jueces expulsados del Poder Judicial</a>
+            <p>Reportaje sobre los procesos abiertos contra exjueces separados del cargo.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">BioBioChile (Maule)</span>
+            <a class="headline" href="https://www.biobiochile.cl/noticias/nacional/region-del-maule/2026/12/01/contraloria-advierte-demoras-de-20-minutos-en-tiempo-de-atencion-de-riesgo-vital-en-samu-talca.shtml" target="_blank" rel="noopener">Contraloría advierte demoras de 20 minutos en atenciones de riesgo vital en el SAMU de Talca</a>
+            <p>Un informe del organismo fiscalizador detecta retrasos en urgencias vitales.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Reportea (27 nov)</span>
+            <a class="headline" href="https://reportea.cl/2026/11/27/todo-el-foco-sobre-chadwick-fiscalia-investiga-los-pagos-al-exministro-en-la-universidad-san-sebastian/" target="_blank" rel="noopener">Todo el foco sobre Chadwick: fiscalía investiga los pagos al exministro en la Universidad San Sebastián</a>
+            <p>Sigue siendo la pieza más reciente de Reportea; no hay una de hoy.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="briefs">
+        <h2 class="section-label">Pensamiento &amp; Opinión</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">El Mostrador (Opinión)</span>
+            <a class="headline" href="https://www.elmostrador.cl/noticias/opinion/columnas/2026/12/02/la-patria-no-cabe-en-un-cuartel/" target="_blank" rel="noopener">La patria no cabe en un cuartel</a>
+            <p>Columna de Jessica Cuadros Ibáñez sobre los símbolos nacionales y el rol de las Fuerzas Armadas.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Mostrador (Opinión)</span>
+            <a class="headline" href="https://www.elmostrador.cl/noticias/opinion/columnas/2026/12/02/un-escudo-insidioso/" target="_blank" rel="noopener">Un escudo insidioso</a>
+            <p>Columna de Augusto Varas; descripción basada en el título.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">BioBioChile (Opinión)</span>
+            <a class="headline" href="https://www.biobiochile.cl/noticias/opinion/columnas-bbcl/2026/12/01/reducir-el-desempleo-del-10-al-6-requiere-mas-crecimiento.shtml" target="_blank" rel="noopener">Reducir el desempleo del 10% al 6% requiere más que crecimiento</a>
+            <p>El economista Osvaldo Rosales argumenta que bajar la cesantía exige medidas adicionales al crecimiento.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Desconcierto (Opinión)</span>
+            <a class="headline" href="https://eldesconcierto.cl/opinion/el-capitalismo-corrupcion-no-puede-funcionar-n5464506" target="_blank" rel="noopener">El capitalismo sin corrupción no puede funcionar</a>
+            <p>Columna de Patricio Herman sobre probidad y mercado.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Mercurio (Blogs)</span>
+            <a class="headline" href="https://www.elmercurio.com/blogs/2026/12/01/136893/el-camarada-huang.aspx" target="_blank" rel="noopener">El camarada Huang</a>
+            <p>Columna de Eugenio Tironi sobre el CEO de Nvidia; descripción tomada de la portada de Emol.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Dínamo (Opinión)</span>
+            <a class="headline" href="https://www.eldinamo.cl/opinion/2026/12/01/redes-sociales-quien-protege-a-los-adolescentes-desde-los-14/" target="_blank" rel="noopener">Redes sociales: ¿quién protege a los adolescentes desde los 14?</a>
+            <p>Descripción basada en el título.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Ciudadano (Columnas)</span>
+            <a class="headline" href="https://www.elciudadano.com/chile/diez-claves-para-leer-el-triunfo-de-las-derechas-en-espana/12/01/" target="_blank" rel="noopener">Diez claves para leer el triunfo de las derechas en España</a>
+            <p>Análisis del resultado español, con un paralelo, con sus límites, respecto de Chile.</p>
+          </li>
+        </ul>
+      </section>
+
+    </aside>
+  </div>
+
+  <section class="pulse-section">
+    <h2 class="section-label">Pulso social — cómo reacciona la conversación pública</h2>
+    <p class="pulse-intro">Un día después de la encuesta CEP, los medios leen su letra chica: cae la identificación con la derecha y suben las figuras de oposición. Criteria, la medición más reciente de seguimiento que arrojó la búsqueda (12 y 13 de noviembre), ya situaba la aprobación de Kast en 18%.</p>
+
+    <div class="sentiment-strip">
+      <div class="sentiment-bar" role="img" aria-label="Evaluación del Presidente Kast según Criteria (12-13 de noviembre): 18% aprueba, 10% no sabe, 72% desaprueba">
+        <span class="seg-fav" style="width:18%"></span>
+        <span class="seg-neu" style="width:10%"></span>
+        <span class="seg-neg" style="width:72%"></span>
+      </div>
+      <div class="sentiment-legend">
+        <span><span class="dot fav"></span>Aprueba (Criteria) — 18%</span>
+        <span><span class="dot neu"></span>No sabe — 10%</span>
+        <span><span class="dot neg"></span>Desaprueba — 72%</span>
+      </div>
+    </div>
+
+    <div class="pulse-grid">
+      <div class="pulse-card">
+        <span class="outlet">El Ciudadano · CEP</span>
+        <h4><a href="https://www.elciudadano.com/politica/con-kast-en-la-moneda-la-derecha-pierde-terreno-identificacion-con-el-sector-cae-al-17-mientras-la-izquierda-sube-al-26-segun-cep/12/02/" target="_blank" rel="noopener">Con Kast en La Moneda, la derecha pierde terreno: identificación con el sector cae al 17% mientras la izquierda sube al 26%</a></h4>
+        <p>Frente a abril–mayo, la identificación con la derecha baja de 22% a 17% y la de izquierda sube de 21% a 26%; el centro pasa de 41% a 43%. El Partido Republicano cae de 6% a 4% y el Frente Amplio sube de 3% a 6%.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">El Desconcierto · CEP</span>
+        <h4><a href="https://eldesconcierto.cl/actualidad/michelle-bachelet-tomas-vodanovic-y-gabriel-boric-suben-sus-bonos-y-cep-los-posiciona-como-politicos-mejor-evaluados-n5464553" target="_blank" rel="noopener">Michelle Bachelet, Tomás Vodanovic y Gabriel Boric suben sus bonos y CEP los posiciona como políticos mejor evaluados</a></h4>
+        <p>Las tres figuras de oposición encabezan la evaluación de personajes, en la misma encuesta que deja a Kast con 21% de aprobación.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">Emol · CEP</span>
+        <h4><a href="https://www.emol.com/noticias/Economia/2026/12/01/1218690/encuesta-cep-diciembre.html" target="_blank" rel="noopener">Alta percepción negativa de la economía</a></h4>
+        <p>Según el resumen de portada, la CEP muestra una visión mayoritariamente pesimista de la economía; Emol también recoge la reacción del comité político: «Arrastramos una situación compleja».</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">Emol · Criteria</span>
+        <h4><a href="https://www.emol.com/noticias/Nacional/2026/11/15/1217150/criteria-aprobacion-presidente-kast.html" target="_blank" rel="noopener">Criteria: aprobación de Kast baja seis puntos, a 18%</a></h4>
+        <p>Medición del 12 y 13 de noviembre, publicada el 15: la desaprobación sube cinco puntos, a 72%, el nivel más bajo de su gestión en este sondeo. Es la más reciente de Criteria que arrojó la búsqueda.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="thought-section" id="pensamiento">
+    <h2 class="section-label">Pensamiento y humanidades — ideas de Ethic</h2>
+    <p class="thought-intro">Una pausa del ruido de la coyuntura: cuatro lecturas de Ethic, la revista española de pensamiento, sobre la salud de la democracia, el respeto a las opiniones y la libertad de pensamiento. Dos son de 2026 y dos del archivo, y se indican sus fechas. No son prensa chilena; son ideas para leer con calma.</p>
+
+    <div class="thought-grid">
+      <div class="thought-card">
+        <span class="kicker">Pensamiento · José Antonio Marina · 20 mar 2026</span>
+        <h4><a href="https://ethic.es/crisis-espiritual-democracia" target="_blank" rel="noopener">La crisis espiritual de la democracia</a></h4>
+        <p>Marina sostiene que la política nació para crear las condiciones en que cada persona pueda buscar su felicidad —la «pública felicidad» de los ilustrados— y que su primera gran crisis espiritual llegó con Maquiavelo, cuando se separó de la moral para centrarse en conservar y ampliar el poder.</p>
+        <blockquote>«Solo en un buen Estado puede un buen ciudadano ser un hombre bueno»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Pensamiento · Arantza García · 7 ago 2026</span>
+        <h4><a href="https://ethic.es/opiniones-respetables" target="_blank" rel="noopener">¿Por qué no todas las opiniones son respetables?</a></h4>
+        <p>Todos pueden expresar sus ideas, pero el respeto se debe a la dignidad de quien habla, no al contenido de lo que dice, que sí puede criticarse; si todas las opiniones valen lo mismo, se pierde la capacidad de distinguir argumentos sólidos de afirmaciones infundadas.</p>
+        <blockquote>«Lo que merece respeto es la dignidad de quien habla»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Entrevista · José Antonio Marina con Adela Cortina · 26 feb 2019</span>
+        <h4><a href="https://ethic.es/entrevistas-adela-cortina-jose-antonio-marina" target="_blank" rel="noopener">Entrevista a Adela Cortina, por José Antonio Marina</a></h4>
+        <p>Cortina identifica el retroceso democrático como el principal problema político actual y defiende una ética mínima de justicia compartida, basada en el diálogo entre los afectados, para que una sociedad plural no caiga bajo unos mínimos de humanidad.</p>
+        <blockquote>«Lo peor que le puede pasar a la democracia es pensar que ya está conquistada»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Pensamiento · Entrevista con José Luis Pardo · 16 sep 2022</span>
+        <h4><a href="https://ethic.es/2022/09/entrevista-jose-luis-pardo-filosofia/" target="_blank" rel="noopener">«Ahora los enemigos de la libertad de pensamiento se llaman a sí mismos progresistas»</a></h4>
+        <p>El filósofo José Luis Pardo considera que la cultura de la cancelación es una forma de censura tácita, practicada por quienes se presentan como progresistas, y que ese mecanismo atenta contra la posibilidad misma de la filosofía.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="next-edition">Próxima edición: jueves 3 de diciembre de 2026</div>
+    <div class="colophon">
+      Fuentes monitoreadas: <span class="sources-list">Radio U. de Chile · Diario Financiero · CIPER Chile · Interferencia · Ethic · El Mostrador · BioBioChile · El Ciudadano · CEP Chile · El Desconcierto · Emol · El Dínamo · Reportea · CNN Chile · 24 Horas · El País · Publimetro</span>. Curaduría y síntesis comparativa generadas automáticamente a partir de portadas públicas del día (las 17 URLs de portada configuradas fueron rechazadas por permisos de lectura en esta ejecución desatendida, por lo que cada medio se localizó por búsqueda y se leyeron sus portadas, secciones o notas desde esos resultados; El País Chile no pudo consultarse; la portada de El Dínamo falló y se usaron notas suyas encontradas por búsqueda; la sección de política de CNN Chile solo mostró notas antiguas y se usaron notas recientes halladas por búsqueda; la de CEP Chile se reemplazó por su boletín Voces del CEP N.º 34 (23 nov); CIPER solo tiene Radar hasta el 1 de diciembre y Reportea no tenía piezas nuevas (se usó la más reciente, 27 nov); algunas notas de Emol y El Mostrador no pudieron abrirse y se describen a partir del resumen de portada; varias descripciones de Opinión se basan en el título; las cifras de Pulso social provienen de la encuesta CEP (trabajo de campo hasta el 17 de noviembre) y de Criteria (12–13 de noviembre); en la sección de Ethic, la portada y varias entrevistas no cargaron, por lo que las piezas se localizaron por búsqueda y se leyeron una a una; dos son de 2026 y dos de archivo (2019 y 2022), con fechas indicadas; ninguna repite las usadas en los cinco días hábiles anteriores; «¿Por qué no todas las opiniones son respetables?» lleva una firma visible (Arantza García) distinta de la de sus metadatos y se usó la visible; la entrevista a José Luis Pardo no muestra firma de entrevistador).
+    </div>
+  </footer>
+
+</div>
+
+
+</body>
+</html>
