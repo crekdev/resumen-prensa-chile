@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Resumen diario de prensa chilena: noticias cruzadas entre 17 medios, contraste de enfoques y pulso social. Edición de lunes a viernes.">
+<title>Resumen de Prensa Chile</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --paper: #f2eee1;
+    --paper-2: #e9e1cc;
+    --paper-3: #ddd2b3;
+    --ink: #211d16;
+    --ink-soft: #5c5643;
+    --ink-faint: #8b836b;
+    --oxblood: #7c1f2b;
+    --oxblood-deep: #5a1420;
+    --oxblood-tint: #f4e2e0;
+    --navy: #1d2c46;
+    --navy-soft: #3d5075;
+    --navy-tint: #e3e6ee;
+    --forest: #2c5c41;
+    --forest-tint: #e1ebe3;
+    --line: #c7b998;
+    --line-soft: #dcd2b4;
+    --shadow: rgba(33, 29, 22, 0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #17140f;
+      --paper-2: #211c14;
+      --paper-3: #2b2419;
+      --ink: #ece4d1;
+      --ink-soft: #b8ad91;
+      --ink-faint: #8a8067;
+      --oxblood: #e0818c;
+      --oxblood-deep: #ec9aa3;
+      --oxblood-tint: #3a2024;
+      --navy: #90aede;
+      --navy-soft: #6f8dc0;
+      --navy-tint: #1e2636;
+      --forest: #7fb494;
+      --forest-tint: #1c2b21;
+      --line: #4a4230;
+      --line-soft: #332c1f;
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #17140f;
+    --paper-2: #211c14;
+    --paper-3: #2b2419;
+    --ink: #ece4d1;
+    --ink-soft: #b8ad91;
+    --ink-faint: #8a8067;
+    --oxblood: #e0818c;
+    --oxblood-deep: #ec9aa3;
+    --oxblood-tint: #3a2024;
+    --navy: #90aede;
+    --navy-soft: #6f8dc0;
+    --navy-tint: #1e2636;
+    --forest: #7fb494;
+    --forest-tint: #1c2b21;
+    --line: #4a4230;
+    --line-soft: #332c1f;
+    --shadow: rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper-3);
+    color: var(--ink);
+    font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2.5rem 1.75rem 3.5rem;
+    background: var(--paper);
+  }
+
+  a { color: var(--navy); text-decoration-color: var(--line); text-underline-offset: 2px; }
+  a:hover { color: var(--oxblood); text-decoration-color: var(--oxblood); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+
+  /* ---------- Masthead ---------- */
+  .ear {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.9rem;
+  }
+
+  .masthead { text-align: center; }
+
+  .masthead .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin-bottom: 0.6rem;
+  }
+
+  .title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-optical-sizing: auto;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .dateline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .dateline .edition { color: var(--oxblood); font-weight: 600; }
+  .dateline .divider { color: var(--line); }
+
+  .rule-thick {
+    height: 4px;
+    background: var(--ink);
+    margin: 1.4rem 0 0.35rem;
+  }
+  .rule-thin {
+    height: 1px;
+    background: var(--line);
+    margin: 0.35rem 0 0;
+  }
+  .rule-hair {
+    height: 1px;
+    background: var(--line-soft);
+  }
+
+  /* ---------- Lead ---------- */
+  .lead {
+    padding: 1.6rem 0 1.2rem;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .lead p {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .dropcap {
+    float: left;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: 3.6rem;
+    line-height: 0.8;
+    padding: 0.1rem 0.35rem 0 0;
+    color: var(--oxblood);
+  }
+
+  /* ---------- Layout ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 0 2.75rem;
+    margin-top: 1.8rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; gap: 2.25rem 0; }
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin: 0 0 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  /* ---------- Story cards ---------- */
+  .stories { min-width: 0; }
+  .story + .story { margin-top: 1.9rem; padding-top: 1.9rem; border-top: 1px solid var(--line); }
+
+  .story .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  .story h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    line-height: 1.25;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .story ol {
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .story li {
+    font-size: 0.98rem;
+    line-height: 1.58;
+    color: var(--ink-soft);
+    padding-left: 0.15rem;
+  }
+  .story li::marker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--oxblood);
+    font-weight: 600;
+  }
+  .story li a { color: var(--navy); font-weight: 600; }
+  .story li strong { color: var(--ink); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    color: var(--navy);
+    background: var(--navy-tint);
+    border: 1px solid var(--line);
+    padding: 0.28rem 0.6rem;
+    border-radius: 3px;
+    text-decoration: none;
+  }
+  .chip:hover { background: var(--oxblood-tint); border-color: var(--oxblood); color: var(--oxblood-deep); }
+
+  /* ---------- Sidebar briefs ---------- */
+  .sidebar { display: flex; flex-direction: column; gap: 2.2rem; }
+  .briefs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .brief { padding: 0.95rem 0; border-bottom: 1px solid var(--line-soft); }
+  .brief:first-child { padding-top: 0; }
+  .brief:last-child { border-bottom: none; }
+
+  .brief .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .brief a.headline {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    line-height: 1.32;
+    color: var(--ink);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.35rem;
+    text-wrap: balance;
+  }
+  .brief a.headline:hover { color: var(--oxblood); }
+  .brief p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ---------- Pulso Social ---------- */
+  .pulse-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .pulse-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+
+  .sentiment-strip {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin-bottom: 1.9rem;
+    flex-wrap: wrap;
+  }
+  .sentiment-bar {
+    flex: 1 1 260px;
+    max-width: 420px;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid var(--line);
+  }
+  .sentiment-bar span { display: block; height: 100%; }
+  .seg-neg { background: var(--oxblood); }
+  .seg-neu { background: var(--line-soft); }
+  .seg-fav { background: var(--forest); }
+  .sentiment-legend {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+  }
+  .sentiment-legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.35rem; }
+  .sentiment-legend .dot.neg { background: var(--oxblood); }
+  .sentiment-legend .dot.neu { background: var(--line-soft); border: 1px solid var(--line); }
+  .sentiment-legend .dot.fav { background: var(--forest); }
+
+  .pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .pulse-grid { grid-template-columns: 1fr; }
+  }
+  .pulse-card { min-width: 0; }
+  .pulse-card .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--forest);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .pulse-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.08rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+  }
+  .pulse-card h4 a { color: inherit; text-decoration: none; }
+  .pulse-card h4 a:hover { color: var(--oxblood); }
+  .pulse-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .pulse-card blockquote {
+    margin: 0.55rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--line);
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- Pensamiento y humanidades (Ethic) ---------- */
+  .thought-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .thought-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+  .thought-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .thought-grid { grid-template-columns: 1fr; }
+  }
+  .thought-card { min-width: 0; }
+  .thought-card .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .thought-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .thought-card h4 a { color: inherit; text-decoration: none; }
+  .thought-card h4 a:hover { color: var(--oxblood); }
+  .thought-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .thought-card blockquote {
+    margin: 0.6rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--oxblood);
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    margin-top: 2.75rem;
+    padding-top: 1.4rem;
+    border-top: 4px solid var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .next-edition {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--oxblood-deep);
+  }
+  .colophon {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.65;
+    color: var(--ink-faint);
+    max-width: 640px;
+  }
+  .colophon .sources-list { color: var(--ink-soft); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chip, .brief a.headline, a { transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ear">
+    <span>Edición chilena · circulación digital</span>
+    <span>Publicación de lunes a viernes</span>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">Prensa nacional en contraste</div>
+    <h1 class="title">Resumen de Prensa Chile</h1>
+    <div class="dateline">
+      <span class="edition">Edición N.º 49</span>
+      <span class="divider">·</span>
+      <span class="date">Viernes 4 de diciembre de 2026</span>
+      <span class="divider">·</span>
+      <span>17 medios monitoreados</span>
+    </div>
+  </header>
+
+  <div class="rule-thick"></div>
+  <div class="rule-thin"></div>
+
+  <section class="lead">
+    <p><span class="dropcap">K</span>ast le habla a su base: confirma la revocación de 232 pensiones de gracia del estallido y lleva al Tribunal Constitucional 25 glosas del Presupuesto 2027. Aun así, Kaiser le reprocha los indultos que no llegan, y la UDI y los libertarios le exigen firmeza ante Argentina en Magallanes. La muerte del estudiante de Derecho UC Maximiliano Rosas, tras una noche en Bellavista, conmociona a Santiago, y la pelea con el Senado por la agenda de seguridad suma cifras que contradicen al Presidente.</p>
+  </section>
+
+  <div class="grid">
+    <section class="stories">
+      <h2 class="section-label">Noticias cruzadas</h2>
+      <article class="story">
+        <div class="kicker">Estallido social — pensiones e indultos</div>
+        <h3>Kast confirma la revocación de 232 pensiones de gracia del estallido («estamos cumpliendo»), mientras Kaiser lo acusa de no cumplir con los indultos a uniformados</h3>
+        <ol>
+          <li><strong>El anuncio.</strong> Emol recoge el mensaje de Kast en X: «Nos comprometimos a revisar y revocar pensiones vitalicias mal otorgadas. Y estamos cumpliendo». De los 347 casos que evaluó la comisión asesora, 213 se revocan porque las lesiones no cumplían los requisitos de gravedad y permanencia, y 19 por antecedentes penales. Radio U. de Chile suma su cifra global: «de las 418 pensiones otorgadas, ya van 296 revocadas y 7 de cada 10 no correspondían», con un ahorro estimado de unos $1.500 millones al año.</li>
+          <li><strong>Los casos y las cuentas.</strong> BioBioChile, que adelantó la medida el 1 de diciembre, detalla ejemplos de lo revisado: abrasiones de rodilla por una caída al huir o un hematoma de seis centímetros diagnosticado cinco días después del impacto de un perdigón. El Desconcierto titula que «solo 19» beneficiarios tenían antecedentes penales y aclara las cuentas: se confirman 57 pensiones, de $285.452 mensuales hasta los 65 años, y quedan 58 expedientes en evaluación.</li>
+          <li><strong>Voces ausentes.</strong> Las notas revisadas citan solo fuentes oficiales: Emol agrega al ministro Alvarado, para quien los recursos deben llegar a «personas que efectivamente lo necesitan». Radio U. de Chile reproduce casi exclusivamente el discurso presidencial. Ninguna de las notas consultadas recoge a beneficiarios ni a agrupaciones de víctimas.</li>
+          <li><strong>El reclamo por la derecha.</strong> El mismo día, BioBioChile recoge a Johannes Kaiser (PNL) «decepcionado» porque Kast no ha usado los indultos prometidos: «Me preparo para lo peor». El Desconcierto titula con «No tienen los pantalones para tramitar el indulto en el Senado» y sitúa el caso desde la víctima: el excapitán Patricio Maturana, condenado por cegar a la senadora Fabiola Campillai, salió el 2 de diciembre con libertad condicional, que no es un indulto.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://emol.com/noticias/Nacional/2026/12/03/1218942/kast-revocacion-pensiones-gracia-cumpliendo.html" target="_blank" rel="noopener">Emol ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/03/kast-confirma-revocacion-de-pensiones-de-gracia-quienes-sufrieron-lesiones-graves-y-permanentes-mantienen-los-beneficios/" target="_blank" rel="noopener">Radio U. de Chile ↗</a>
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/01/gobierno-prepara-revocacion-de-232-pensiones-de-gracia-otorgadas-tras-el-estallido-social.shtml" target="_blank" rel="noopener">BioBioChile (pensiones) ↗</a>
+          <a class="chip" href="https://eldesconcierto.cl/actualidad/gobierno-anula-232-pensiones-gracia-del-estallido-social-solo-19-beneficiarios-tenian-antecedentes-penales-n5464580" target="_blank" rel="noopener">El Desconcierto (pensiones) ↗</a>
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/03/kaiser-esta-decepcionado-de-kast-por-no-cumplir-promesas-sobre-indultos-me-preparo-para-lo-peor.shtml" target="_blank" rel="noopener">BioBioChile (Kaiser) ↗</a>
+          <a class="chip" href="https://eldesconcierto.cl/actualidad/kaiser-reclamo-contra-kast-no-cumplir-la-promesa-uniformados-no-tienen-los-pantalones-tramitar-el-indulto-n5464644" target="_blank" rel="noopener">El Desconcierto (Kaiser) ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Seguridad — la muerte de un estudiante UC</div>
+        <h3>Maximiliano Rosas, alumno de Derecho UC, aparece muerto en La Pintana tras celebrar en Bellavista; la Fiscalía investiga un robo con retención y los medios difieren en los detalles</h3>
+        <ol>
+          <li><strong>La reconstrucción.</strong> 24 Horas arma la cronología con cámaras de seguridad: tres estudiantes celebraron un examen en la discoteca La Facultad, se cruzaron con desconocidos cerca de avenida Santa María y llegaron al Parque Forestal. Según su testimonio a Carabineros, «perdieron la consciencia» y «fueron subidos en contra de su voluntad a un vehículo». Uno despertó en Bajos de Mena y otro llegó inconsciente al Hospital Padre Hurtado.</li>
+          <li><strong>Versiones que no calzan.</strong> Emol informa que el cuerpo no mostraba signos de agresión física, que se evalúa un problema cardíaco provocado por drogas y que los investigadores descartarían el secuestro. El Mostrador dice que la causa de muerte «sigue sin establecerse», que reportes posteriores mencionan lesiones atribuibles a terceros y que los primeros exámenes toxicológicos descartaron cocaína, marihuana y anfetaminas. Emol sitúa el caso en la Fiscalía Metropolitana Sur y El Mostrador en la Supraterritorial, ambos con la BIPE Antisecuestros de la PDI.</li>
+          <li><strong>La pista del dinero.</strong> El Mostrador centra la búsqueda en un «cuarto sujeto» que se sumó al grupo y en dos compras por $195 mil en una estación Shell de La Pintana. Emol agrega que los delincuentes habrían pedido las claves de las tarjetas a los jóvenes inconscientes, y que fue la madre de Rosas quien alertó por los movimientos.</li>
+          <li><strong>El Gobierno.</strong> El Dínamo recoge al ministro Arrau: «todo indicaría que sería un robo con retención de tres jóvenes» y «en las próximas horas ya vamos a tener más antecedentes». BioBioChile publica la despedida de la UC: «Estamos consternados».</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.24horas.cl/actualidad/nacional/la-cronologia-noche-celebracion-barrio-bellavista-alumno-derecho-uc-muerto" target="_blank" rel="noopener">24 Horas ↗</a>
+          <a class="chip" href="https://www.emol.com/noticias/Nacional/2026/12/03/1219018/trama-muerte-universitario-la-pintana.html" target="_blank" rel="noopener">Emol ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/03/muerte-de-alumno-de-la-uc-frenetica-busqueda-de-sujeto-clave-en-enigmatico-caso" target="_blank" rel="noopener">El Mostrador ↗</a>
+          <a class="chip" href="https://www.eldinamo.cl/pais/2026/12/04/arrau-adelanto-posibles-novedades-en-la-muerte-de-maximiliano-rosas-vamos-a-tener-noticias" target="_blank" rel="noopener">El Dínamo (Arrau) ↗</a>
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/03/estamos-consternados-uc-despide-a-maximiliano-rosas-joven-que-murio-tras-fiesta-en-bellavista.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Relaciones exteriores — Chile y Argentina</div>
+        <h3>UDI y libertarios emplazan a Kast a endurecer el tono con Milei por el Estrecho de Magallanes y el viaje del buque Danstar a Malvinas</h3>
+        <ol>
+          <li><strong>La declaración.</strong> BioBioChile titula con la «estrategia» argentina: las bancadas sostienen que el cuestionamiento a la soberanía sobre el Estrecho, un posible protocolo de tránsito marítimo, las presiones contra el buque Danstar y la denuncia por un vuelo a Malvinas no son hechos aislados. Piden respaldar al Danstar, descartar cualquier protocolo que vaya más allá de los tratados y exigir la derogación del Decreto 457 de 2021.</li>
+          <li><strong>El mensaje a La Moneda.</strong> El Mostrador destaca la frase que marca distancia con la cercanía entre Kast y Milei: «la defensa de nuestra soberanía debe estar siempre por encima de cualquier consideración política o diplomática».</li>
+          <li><strong>El matiz del vuelo.</strong> El Dínamo reproduce casi íntegra la declaración y aporta contexto: el ministro de Defensa, Fernando Barros, desmintió la infracción aérea. BioBioChile precisa que el canciller argentino, Pablo Quirno, la atribuyó al operador de la aeronave y no al Estado chileno.</li>
+          <li><strong>Sin respuesta oficial.</strong> Ninguno de los tres medios incluye una reacción de Kast ni de la Cancillería chilena a la declaración de sus socios.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/03/udi-y-libertarios-piden-a-kast-endurecer-el-tono-ante-estrategia-argentina-por-soberania-austral.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/03/udi-y-pnl-emplazan-a-kast-a-defender-soberania-chilena-ante-tensiones-con-argentina-por-magallanes/" target="_blank" rel="noopener">El Mostrador ↗</a>
+          <a class="chip" href="https://www.eldinamo.cl/politica/2026/12/03/udi-y-libertarios-piden-a-kast-endurecer-tono-ante-argentina-y-defender-la-soberania-chilena/" target="_blank" rel="noopener">El Dínamo ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Gobierno versus Congreso — segundo asalto</div>
+        <h3>Los datos de la comisión de Mirosevic contradicen a Kast, Elizalde le reprocha «solamente excusas» y el Gobierno abre otro frente en el TC</h3>
+        <ol>
+          <li><strong>Las cifras.</strong> El Mostrador, a partir de un análisis de La Tercera, informa que la comisión de Constitución del Senado pasó de dos a tres sesiones semanales desde que Mirosevic la preside (21 de octubre), y suma 51 sesiones y 77 materias desde abril, frente a 30 y 27 de la de Seguridad. El propio medio advierte que eso no mide por sí solo la velocidad de despacho de los proyectos del Ejecutivo.</li>
+          <li><strong>Mirosevic insiste.</strong> El Dínamo lo cita: es «una operación política de La Moneda para intentar enlodar a la oposición» y «Yo no puedo ser responsable de lo que esté pasando en el país». El Dínamo lo presenta como presidente de la comisión de Seguridad; El Mostrador, como presidente de la de Constitución.</li>
+          <li><strong>La oposición sube el tono.</strong> El Mostrador, con declaraciones recogidas por BioBioChile, cita a Álvaro Elizalde (PS): «Chile necesita un presidente que enfrente a la delincuencia, no un presidente que se enfrente permanentemente al Congreso». Elizalde enmarca los dichos de Kast como un intento de cambiar la agenda un día después de la encuesta CEP.</li>
+          <li><strong>Los otros frentes.</strong> BioBioChile informa que el Gobierno pidió al TC declarar inconstitucionales 25 glosas del Presupuesto 2027, entre ellas la ampliación del Subsidio Unificado al Empleo, una auditoría a los fondos de pensiones y una revisión de las rebajas de condena. Según La Moneda, cada glosa «agrega un destino, fija un mínimo, ordena una prioridad». En paralelo, Publimetro informa que la oposición reunió 62 firmas para una comisión investigadora sobre cuánto sabía Kast de esas rebajas.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/03/comision-de-constitucion-aumento-ritmo-de-trabajo-con-mirosevic-contradiciendo-acusaciones-de-kast/" target="_blank" rel="noopener">El Mostrador (cifras) ↗</a>
+          <a class="chip" href="https://www.eldinamo.cl/politica/2026/12/03/mirosevic-profundiza-dardos-a-kast-en-seguridad-por-que-el-presidente-se-pone-promesas-falsas/" target="_blank" rel="noopener">El Dínamo ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/03/elizalde-emplaza-a-kast-por-seguridad-ahora-que-es-presidente-parece-tener-solamente-excusas/" target="_blank" rel="noopener">El Mostrador (Elizalde) ↗</a>
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/03/gobierno-recurre-al-tc-para-declarar-inconstitucionales-25-disposiciones-del-presupuesto-2027.shtml" target="_blank" rel="noopener">BioBioChile (TC) ↗</a>
+          <a class="chip" href="https://www.publimetro.cl/noticias/2026/12/03/oposicion-reune-62-firmas-para-investigar-cuanto-sabia-el-presidente-kast-sobre-las-rebajas-de-condena/" target="_blank" rel="noopener">Publimetro ↗</a>
+        </div>
+      </article>
+
+    </section>
+
+    <aside class="sidebar">
+      <section class="briefs">
+        <h2 class="section-label">Innovación &amp; Startups</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">Diario Financiero (DF Lab)</span>
+            <a class="headline" href="https://www.df.cl/df-lab/innovacion-y-startups/ministro-rau-en-el-etmay-2026-el-empleo-no-va-a-venir-de-mas-burocracia" target="_blank" rel="noopener">Ministro Rau en el EtMday 2026: «El empleo no va a venir de más burocracia, sino de quien se atreva a emprender»</a>
+            <p>El ministro abrió la sexta edición del encuentro y destacó el papel de las startups en el empleo; descripción tomada del listado de DF Lab.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Diario Financiero (DF Lab · Tech &amp; Empresas)</span>
+            <a class="headline" href="https://www.df.cl/df-lab/tech-empresas/la-trampa-del-statu-quo-por-que-las-empresas-chilenas-no-logran-escalar-la" target="_blank" rel="noopener">La trampa del statu quo: por qué las empresas chilenas no logran escalar la IA más allá del piloto</a>
+            <p>Para Navarro (Sofofa) y Pertuzé (Fundación Chile), el obstáculo para adoptar IA es organizacional; descripción tomada del listado.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Diario Financiero (DF Lab)</span>
+            <a class="headline" href="https://www.df.cl/df-lab/innovacion-y-startups/presidente-de-larrainvial-y-ceo-de-global66-protagonizaran-la-quinta" target="_blank" rel="noopener">Presidente de LarrainVial y CEO de Global66 protagonizarán la quinta edición de MAS Pitch</a>
+            <p>Seis startups presentarán sus proyectos ante un jurado especializado; descripción tomada del listado.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="briefs">
+        <h2 class="section-label">Investigación &amp; Transparencia</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">CIPER (Radar, 3 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/03/detienen-a-32-gendarmes-de-colina-ii-por-corrupcion-ministra-chomali-promete-cambios-al-programa-de-identidad-de-genero-y-la-sma-formula-cargos-graves-a-minera-de-bhp/" target="_blank" rel="noopener">SMA formula cargos graves a minera de BHP; Chomali promete cambios al programa de identidad de género</a>
+            <p>Cuatro cargos graves a Cerro Colorado, entre ellos el daño a unos 30 metros de una huella prehispánica, con multa máxima de 21.000 UTA.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Mostrador (Unidad de Investigación, 2 dic)</span>
+            <a class="headline" href="https://www.elmostrador.cl/unidad-de-investigacion/2026/12/02/sabotaje-republicano-sepulta-investigacion-del-caso-cerimedo/" target="_blank" rel="noopener">Sabotaje republicano sepulta investigación del caso Cerimedo</a>
+            <p>La comisión sobre desinformación, con mayoría republicana, negó una prórroga pese a $1.900 millones en donaciones anónimas aún sin aclarar.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Reportea (27 nov)</span>
+            <a class="headline" href="https://reportea.cl/2026/11/27/todo-el-foco-sobre-chadwick-fiscalia-investiga-los-pagos-al-exministro-en-la-universidad-san-sebastian/" target="_blank" rel="noopener">Todo el foco sobre Chadwick: fiscalía investiga los pagos al exministro en la Universidad San Sebastián</a>
+            <p>Sigue siendo la pieza más reciente de Reportea; no hay una de hoy.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="briefs">
+        <h2 class="section-label">Pensamiento &amp; Opinión</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">El Mostrador (Opinión)</span>
+            <a class="headline" href="https://www.elmostrador.cl/noticias/opinion/columnas/2026/12/04/miedo-al-delito-un-freno-al-desarrollo-de-chile/" target="_blank" rel="noopener">Miedo al delito: un freno al desarrollo de Chile</a>
+            <p>Georgiana Braga-Orillard (PNUD): el temor es un problema público que restringe libertades; la victimización percibida bajó de 57% a 53% (ENUSC 2025).</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Mostrador (Opinión)</span>
+            <a class="headline" href="https://www.elmostrador.cl/noticias/opinion/columnas/2026/12/04/nos-deben-plata-por-el-pollo-quiroz-sabe-por-que/" target="_blank" rel="noopener">Nos deben plata por el pollo: Quiroz sabe por qué</a>
+            <p>Álvaro Ramis: tras la condena por colusión del pollo, el autor del «modelo Quiroz» no debería dirigir Hacienda; «La colusión funciona como un impuesto privado».</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Dínamo (Opinión)</span>
+            <a class="headline" href="https://www.eldinamo.cl/opinion/2026/12/03/populismo-penal/" target="_blank" rel="noopener">Populismo penal</a>
+            <p>José Pablo Gómez: endurecer la responsabilidad penal adolescente no reduce la delincuencia juvenil; «ofrece soluciones simples a problemas complejos».</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Mostrador (Opinión)</span>
+            <a class="headline" href="https://www.elmostrador.cl/noticias/opinion/columnas/2026/12/04/atacama-expansion-economica-versus-inclusion-laboral/" target="_blank" rel="noopener">Atacama: expansión económica versus inclusión laboral</a>
+            <p>Daniela Monaga: pese al crecimiento de la región, solo el 23,9% de las personas con discapacidad tiene empleo.</p>
+          </li>
+        </ul>
+      </section>
+
+    </aside>
+  </div>
+
+  <section class="pulse-section">
+    <h2 class="section-label">Pulso social — cómo reacciona la conversación pública</h2>
+    <p class="pulse-intro">La encuesta UCEN–Qualiz, publicada hoy, confirma lo que mostraron la CEP y Criteria: aprobación presidencial en torno al 20–26%, una economía que ya se percibe en recesión y una distancia casi total entre la ciudadanía y la clase política.</p>
+
+    <div class="sentiment-strip">
+      <div class="sentiment-bar" role="img" aria-label="Evaluación del Gobierno de Kast según UCEN–Qualiz (25 nov–2 dic): 20% aprueba, 12% otras respuestas, 68% desaprueba">
+        <span class="seg-fav" style="width:20%"></span>
+        <span class="seg-neu" style="width:12%"></span>
+        <span class="seg-neg" style="width:68%"></span>
+      </div>
+      <div class="sentiment-legend">
+        <span><span class="dot fav"></span>Aprueba (UCEN–Qualiz) — 20%</span>
+        <span><span class="dot neu"></span>Otras respuestas — 12%</span>
+        <span><span class="dot neg"></span>Desaprueba — 68%</span>
+      </div>
+    </div>
+
+    <div class="pulse-grid">
+      <div class="pulse-card">
+        <span class="outlet">El Mostrador · UCEN–Qualiz</span>
+        <h4><a href="https://www.elmostrador.cl/noticias/pais/2026/12/04/encuesta-ucen-qualiz-95-cree-que-autoridades-y-partidos-no-comprenden-problemas-de-la-ciudadania" target="_blank" rel="noopener">Encuesta UCEN–Qualiz: 95% cree que autoridades y partidos no comprenden problemas de la ciudadanía</a></h4>
+        <p>El 71% cree que Chile está en recesión (53% en octubre) y el 69% pide la salida del ministro Rabat. La desaprobación del Gobierno sube a 68%. Panel de 695 personas, entre el 25 de noviembre y el 2 de diciembre.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">BioBioChile · CEP</span>
+        <h4><a href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/01/encuesta-cep-69-desaprueba-el-gobierno-de-jose-antonio-kast-y-21-lo-aprueba.shtml" target="_blank" rel="noopener">Encuesta CEP: desaprobación del gobierno de Kast llega al 69%, la más alta desde el estallido social</a></h4>
+        <p>La aprobación cae 13 puntos, a 21%, y la confianza en el Gobierno baja a 17%. El empleo sube como prioridad, de 18% a 35%, aunque la delincuencia sigue primera con 55%.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">El Dínamo · Criteria</span>
+        <h4><a href="https://www.eldinamo.cl/politica/2026/11/29/kast-repunta-pero-68-no-cree-su-actual-apuesta-politica/" target="_blank" rel="noopener">Kast repunta, pero 68% no cree en su actual apuesta política</a></h4>
+        <p>En Criteria (29 nov), la aprobación sube a 26% tras tocar 18% a mediados de mes. El 68% duda de que el Gobierno logre un «cambio radical» en 100 días, y la emoción más citada ante esa promesa es la decepción (39%).</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="thought-section" id="pensamiento">
+    <h2 class="section-label">Pensamiento y humanidades — ideas de Ethic</h2>
+    <p class="thought-intro">Una pausa del ruido de la coyuntura: cuatro lecturas de Ethic, la revista española de pensamiento, sobre la salud moral, la imaginación ética, el espacio público y la deliberación democrática. Todas son de archivo (2016–2024), con sus fechas indicadas. No son prensa chilena; son ideas para leer con calma.</p>
+
+    <div class="thought-grid">
+      <div class="thought-card">
+        <span class="kicker">Entrevista · con Diego Garrocho · 5 abr 2023</span>
+        <h4><a href="https://ethic.es/2023/04/entrevista-diego-garrocho-democracia-periodismo/" target="_blank" rel="noopener">«Lo que muchas veces llamamos salud mental es en realidad salud moral»</a></h4>
+        <p>Garrocho sostiene que el bienestar no es solo la ausencia de enfermedad mental, sino también tener condiciones para buscar una vida buena y reflexionar sobre ella, algo especialmente difícil para los jóvenes. La enfermedad mental requiere atención sanitaria, pero el dolor forma parte de la experiencia humana y es en parte inevitable.</p>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Entrevista · con Victoria Camps · 27 ene 2016</span>
+        <h4><a href="https://ethic.es/entrevistas/entrevista-victoria-camps-etica/" target="_blank" rel="noopener">«La imaginación ética empieza por saber ponerse en el lugar del otro»</a></h4>
+        <p>Camps sostiene que la razón no basta para guiar la conducta: sin pasión ni sentimiento, las normas de convivencia se quedan en la teoría. La imaginación ética parte de ponerse en el lugar de quienes sufren y de aplicar los valores tradicionales a los problemas nuevos.</p>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Pensamiento · sin firma visible · sep 2024</span>
+        <h4><a href="https://ethic.es/2024/09/seis-pensadores-sobre-el-espacio-publico/" target="_blank" rel="noopener">Seis pensadores sobre el espacio público</a></h4>
+        <p>El texto recorre a seis pensadores, de Sócrates a Habermas, que aportaron a la noción de espacio público desde sus épocas. Su hilo común es que la relación entre lo individual, lo colectivo y los límites de la vida privada sigue siendo clave para el progreso social.</p>
+        <blockquote>«la esfera de lo individual debe restringirse frente a la pública»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Sociedad · sin firma visible · 22 nov 2023</span>
+        <h4><a href="https://ethic.es/2023/11/deliberacion-etica-en-democracia/" target="_blank" rel="noopener">Por una deliberación ética en democracia</a></h4>
+        <p>La crónica de una sesión con Diego Garrocho y Jorge Úbeda presenta la deliberación ética como requisito de la buena gobernanza y repasa los tres grandes sistemas de razonamiento moral: utilitarista, deontológico y de las virtudes. Garrocho entiende la ética como fruto de la inteligencia y del diálogo, con razones que puedan compartirse públicamente.</p>
+        <blockquote>«Una adecuada deliberación ética es la base de una buena gobernanza.»</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="next-edition">Próxima edición: lunes 7 de diciembre de 2026</div>
+    <div class="colophon">
+      Fuentes monitoreadas: <span class="sources-list">Radio U. de Chile · Diario Financiero · CIPER Chile · Interferencia · Ethic · El Mostrador · BioBioChile · El Ciudadano · CEP Chile · El Desconcierto · Emol · El Dínamo · Reportea · CNN Chile · 24 Horas · El País · Publimetro</span>. Curaduría y síntesis comparativa generadas automáticamente a partir de portadas públicas del día. En esta ejecución desatendida, la lectura de las 17 URLs de portada configuradas fue rechazada por permisos, así que cada medio se localizó por búsqueda y se leyeron sus notas desde esos resultados. Las notas de DF Lab no pudieron abrirse y se describen a partir de su listado, sin fecha visible. Interferencia, El Ciudadano, CNN Chile, El País Chile y CEP Chile no aportaron piezas nuevas encontrables (los resultados de la CEP se citan vía BioBioChile). Reportea no tenía piezas nuevas, por lo que se repite la más reciente (27 nov). Los datos del caso Maximiliano Rosas siguen en desarrollo y se informan tal como cada medio los publicó. Las cifras de Pulso social provienen de UCEN–Qualiz (25 nov–2 dic), CEP (octubre–noviembre) y Criteria (29 nov). En la sección de Ethic, la portada y la sección de entrevistas no cargaron, así que se usaron cuatro piezas de archivo (2016–2024) halladas por búsqueda. Ninguna repite las usadas en los cinco días hábiles anteriores. Ninguna muestra firma de autor o entrevistador, y la fecha del texto sobre el espacio público se infiere de su URL. Diego Garrocho aparece en dos de las piezas.
+    </div>
+  </footer>
+
+</div>
+
+
+</body>
+</html>
