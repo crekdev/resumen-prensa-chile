@@ -1,0 +1,736 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Resumen diario de prensa chilena: noticias cruzadas entre 17 medios, contraste de enfoques y pulso social. Edición de lunes a viernes.">
+<title>Resumen de Prensa Chile</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --paper: #f2eee1;
+    --paper-2: #e9e1cc;
+    --paper-3: #ddd2b3;
+    --ink: #211d16;
+    --ink-soft: #5c5643;
+    --ink-faint: #8b836b;
+    --oxblood: #7c1f2b;
+    --oxblood-deep: #5a1420;
+    --oxblood-tint: #f4e2e0;
+    --navy: #1d2c46;
+    --navy-soft: #3d5075;
+    --navy-tint: #e3e6ee;
+    --forest: #2c5c41;
+    --forest-tint: #e1ebe3;
+    --line: #c7b998;
+    --line-soft: #dcd2b4;
+    --shadow: rgba(33, 29, 22, 0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #17140f;
+      --paper-2: #211c14;
+      --paper-3: #2b2419;
+      --ink: #ece4d1;
+      --ink-soft: #b8ad91;
+      --ink-faint: #8a8067;
+      --oxblood: #e0818c;
+      --oxblood-deep: #ec9aa3;
+      --oxblood-tint: #3a2024;
+      --navy: #90aede;
+      --navy-soft: #6f8dc0;
+      --navy-tint: #1e2636;
+      --forest: #7fb494;
+      --forest-tint: #1c2b21;
+      --line: #4a4230;
+      --line-soft: #332c1f;
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #17140f;
+    --paper-2: #211c14;
+    --paper-3: #2b2419;
+    --ink: #ece4d1;
+    --ink-soft: #b8ad91;
+    --ink-faint: #8a8067;
+    --oxblood: #e0818c;
+    --oxblood-deep: #ec9aa3;
+    --oxblood-tint: #3a2024;
+    --navy: #90aede;
+    --navy-soft: #6f8dc0;
+    --navy-tint: #1e2636;
+    --forest: #7fb494;
+    --forest-tint: #1c2b21;
+    --line: #4a4230;
+    --line-soft: #332c1f;
+    --shadow: rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper-3);
+    color: var(--ink);
+    font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2.5rem 1.75rem 3.5rem;
+    background: var(--paper);
+  }
+
+  a { color: var(--navy); text-decoration-color: var(--line); text-underline-offset: 2px; }
+  a:hover { color: var(--oxblood); text-decoration-color: var(--oxblood); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+
+  /* ---------- Masthead ---------- */
+  .ear {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.9rem;
+  }
+
+  .masthead { text-align: center; }
+
+  .masthead .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin-bottom: 0.6rem;
+  }
+
+  .title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-optical-sizing: auto;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .dateline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .dateline .edition { color: var(--oxblood); font-weight: 600; }
+  .dateline .divider { color: var(--line); }
+
+  .rule-thick {
+    height: 4px;
+    background: var(--ink);
+    margin: 1.4rem 0 0.35rem;
+  }
+  .rule-thin {
+    height: 1px;
+    background: var(--line);
+    margin: 0.35rem 0 0;
+  }
+  .rule-hair {
+    height: 1px;
+    background: var(--line-soft);
+  }
+
+  /* ---------- Lead ---------- */
+  .lead {
+    padding: 1.6rem 0 1.2rem;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .lead p {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .dropcap {
+    float: left;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: 3.6rem;
+    line-height: 0.8;
+    padding: 0.1rem 0.35rem 0 0;
+    color: var(--oxblood);
+  }
+
+  /* ---------- Layout ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 0 2.75rem;
+    margin-top: 1.8rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; gap: 2.25rem 0; }
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin: 0 0 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  /* ---------- Story cards ---------- */
+  .stories { min-width: 0; }
+  .story + .story { margin-top: 1.9rem; padding-top: 1.9rem; border-top: 1px solid var(--line); }
+
+  .story .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  .story h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    line-height: 1.25;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .story ol {
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .story li {
+    font-size: 0.98rem;
+    line-height: 1.58;
+    color: var(--ink-soft);
+    padding-left: 0.15rem;
+  }
+  .story li::marker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--oxblood);
+    font-weight: 600;
+  }
+  .story li a { color: var(--navy); font-weight: 600; }
+  .story li strong { color: var(--ink); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    color: var(--navy);
+    background: var(--navy-tint);
+    border: 1px solid var(--line);
+    padding: 0.28rem 0.6rem;
+    border-radius: 3px;
+    text-decoration: none;
+  }
+  .chip:hover { background: var(--oxblood-tint); border-color: var(--oxblood); color: var(--oxblood-deep); }
+
+  /* ---------- Sidebar briefs ---------- */
+  .sidebar { display: flex; flex-direction: column; gap: 2.2rem; }
+  .briefs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .brief { padding: 0.95rem 0; border-bottom: 1px solid var(--line-soft); }
+  .brief:first-child { padding-top: 0; }
+  .brief:last-child { border-bottom: none; }
+
+  .brief .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .brief a.headline {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    line-height: 1.32;
+    color: var(--ink);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.35rem;
+    text-wrap: balance;
+  }
+  .brief a.headline:hover { color: var(--oxblood); }
+  .brief p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ---------- Pulso Social ---------- */
+  .pulse-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .pulse-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+
+  .sentiment-strip {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin-bottom: 1.9rem;
+    flex-wrap: wrap;
+  }
+  .sentiment-bar {
+    flex: 1 1 260px;
+    max-width: 420px;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid var(--line);
+  }
+  .sentiment-bar span { display: block; height: 100%; }
+  .seg-neg { background: var(--oxblood); }
+  .seg-neu { background: var(--line-soft); }
+  .seg-fav { background: var(--forest); }
+  .sentiment-legend {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+  }
+  .sentiment-legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.35rem; }
+  .sentiment-legend .dot.neg { background: var(--oxblood); }
+  .sentiment-legend .dot.neu { background: var(--line-soft); border: 1px solid var(--line); }
+  .sentiment-legend .dot.fav { background: var(--forest); }
+
+  .pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .pulse-grid { grid-template-columns: 1fr; }
+  }
+  .pulse-card { min-width: 0; }
+  .pulse-card .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--forest);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .pulse-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.08rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+  }
+  .pulse-card h4 a { color: inherit; text-decoration: none; }
+  .pulse-card h4 a:hover { color: var(--oxblood); }
+  .pulse-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .pulse-card blockquote {
+    margin: 0.55rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--line);
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- Pensamiento y humanidades (Ethic) ---------- */
+  .thought-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .thought-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+  .thought-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .thought-grid { grid-template-columns: 1fr; }
+  }
+  .thought-card { min-width: 0; }
+  .thought-card .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .thought-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .thought-card h4 a { color: inherit; text-decoration: none; }
+  .thought-card h4 a:hover { color: var(--oxblood); }
+  .thought-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .thought-card blockquote {
+    margin: 0.6rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--oxblood);
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    margin-top: 2.75rem;
+    padding-top: 1.4rem;
+    border-top: 4px solid var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .next-edition {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--oxblood-deep);
+  }
+  .colophon {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.65;
+    color: var(--ink-faint);
+    max-width: 640px;
+  }
+  .colophon .sources-list { color: var(--ink-soft); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chip, .brief a.headline, a { transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ear">
+    <span>Edición chilena · circulación digital</span>
+    <span>Publicación de lunes a viernes</span>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">Prensa nacional en contraste</div>
+    <h1 class="title">Resumen de Prensa Chile</h1>
+    <div class="dateline">
+      <span class="edition">Edición N.º 50</span>
+      <span class="divider">·</span>
+      <span class="date">Lunes 7 de diciembre de 2026</span>
+      <span class="divider">·</span>
+      <span>17 medios monitoreados</span>
+    </div>
+  </header>
+
+  <div class="rule-thick"></div>
+  <div class="rule-thin"></div>
+
+  <section class="lead">
+    <p><span class="dropcap">K</span>ast saca a Iván Poduje, su ministro mejor evaluado, tras la pelea pública con la Dipres, y mantiene a Rabat. La oposición habla de «extrañas prioridades» y Criteria deja la aprobación presidencial en 22%. El IPC de noviembre (0,6%) supera lo esperado y lleva la inflación anual a 4,8%. El Mapocho, contaminado por las descargas de Los Bronces, enfrenta a Orrego con La Moneda por el riesgo de racionamiento.</p>
+  </section>
+
+  <div class="grid">
+    <section class="stories">
+      <h2 class="section-label">Noticias cruzadas</h2>
+      <article class="story">
+        <div class="kicker">Gabinete — la salida de Poduje</div>
+        <h3>Kast remueve a Iván Poduje del Minvu tras su choque con la Dipres; el Gobierno habla de «confianza» y la oposición lo contrasta con la permanencia de Rabat</h3>
+        <ol>
+          <li><strong>El detonante.</strong> 24 Horas reconstruye el viernes 4: Poduje cuestionó las cifras de ejecución presupuestaria y acusó al director de Presupuestos, José Pablo Gómez: «Está metido en una oficina, no da la cara». Publimetro, que habla de «terremoto político», precisa la disputa: la Dipres le asignaba al ministerio un 47,5% de ejecución a octubre, y Poduje sostenía que era 67,3%. La subsecretaria Natalia Aguilar asume como subrogante.</li>
+          <li><strong>La versión oficial.</strong> El Mostrador recoge al subsecretario Gonzalo Arenas: Poduje «perdió la confianza del presidente José Antonio Kast». CNN Chile cita al biministro Alvarado: «A los ministros no se les evalúa en función de lo que piense la opinión pública, sino que en capacidades de gestión». El Dínamo prefiere la cronología y repasa nueve meses de roces, desde el «Yo tengo un solo jefe» de abril hasta llamar a Quiroz «devoto de la virgen del puño».</li>
+          <li><strong>El contraste con Rabat.</strong> CNN Chile reúne las críticas de la oposición: «Y Rabat sigue en su cargo. ¡Extrañas prioridades!» (Yasna Provoste) y «La señal es autoritaria: hasta los ministros tienen que callar y obedecer» (Daniel Núñez). BioBioChile suma a Franco Parisi: «Claramente Kast no tiene liderazgo». En paralelo, Interferencia informa que la Corte de Valparaíso dio 24 horas al Ministerio de Justicia para resolver una rebaja de condena, bajo apercibimiento de multa y denuncia por desacato.</li>
+          <li><strong>La lectura «por derecha».</strong> Un editorial de El Ciudadano, firmado por Javier Pineda, ve una crisis del Gobierno «por derecha»: los libertarios no entienden que salga el ministro mejor evaluado mientras se defiende a Rabat. Publimetro recoge a diputados del PDG que hablan de un «error político». En la Cadem del domingo, Poduje aparece como personaje del año con 16%.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.24horas.cl/actualidad/politica/presidente-kast-remueve-a-ivan-poduje-del-ministerio-de-vivienda" target="_blank" rel="noopener">24 Horas ↗</a>
+          <a class="chip" href="https://www.publimetro.cl/noticias/2026/12/05/presidente-jose-antonio-kast-remueve-a-ivan-poduje-del-minvu-tras-abierta-disputa-por-cifras-con-la-dipres/" target="_blank" rel="noopener">Publimetro ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/07/rabat-sigue-sin-definir-rebajas-de-condena-y-gobierno-explica-salida-de-poduje/" target="_blank" rel="noopener">El Mostrador ↗</a>
+          <a class="chip" href="https://www.cnnchile.com/pais/claudio-alvarado-salida-poduje-evaluacion-ministros-opinion-publica/" target="_blank" rel="noopener">CNN Chile (Alvarado) ↗</a>
+          <a class="chip" href="https://www.eldinamo.cl/politica/2026/12/04/la-cadena-de-roces-que-termino-con-la-salida-de-poduje-el-ministro-mejor-evaluado-del-gabinete/" target="_blank" rel="noopener">El Dínamo ↗</a>
+          <a class="chip" href="https://www.cnnchile.com/pais/y-cuando-el-ministro-que-libera-pedofilos-la-escala-de-valores-es-brutal-y-mas-oposicion-cuestiona-a-kast-por-remover-a-poduje-y-mantener-a-rabat/" target="_blank" rel="noopener">CNN Chile (oposición) ↗</a>
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/06/franco-parisi-y-salida-de-ivan-poduje-del-ministerio-de-vivienda-claramente-kast-no-tiene-liderazgo.shtml" target="_blank" rel="noopener">BioBioChile (Parisi) ↗</a>
+          <a class="chip" href="https://interferencia.cl/articulos/la-corte-de-valparaiso-le-da-24-horas-al-ministerio-de-justicia-de-rabat-para-resolver-una" target="_blank" rel="noopener">Interferencia ↗</a>
+          <a class="chip" href="https://www.elciudadano.com/editorial/la-salida-de-ivan-poduje-crisis-del-gobierno-por-derecha/12/06/" target="_blank" rel="noopener">El Ciudadano ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Economía — el IPC de noviembre</div>
+        <h3>El IPC sube 0,6% en noviembre, sobre el 0,4% esperado, y la inflación anual llega a 4,8%, empujada por combustibles, gas y carne</h3>
+        <ol>
+          <li><strong>La cifra.</strong> BioBioChile titula «El bolsillo de Chile sigue golpeado»: según el INE, el alza supera el 0,4% que anticipaba la Encuesta de Expectativas Económicas del Banco Central, y deja una inflación de 4,8% en doce meses y de 5% en lo que va del año.</li>
+          <li><strong>Qué subió.</strong> Radio U. de Chile detalla las incidencias: gasolina +2,4% en el mes (29,3% en el año), gas licuado +5,1%, carne de vacuno +3,4% y transporte aéreo internacional +8,4%. El Dínamo pone en el titular la carne y el gas. Bajaron los gastos comunes (−1,9%). Radio U. de Chile titula con un «acumulado de 4,8%», pero en el cuerpo de la nota separa el 5% del año del 4,8% en doce meses.</li>
+          <li><strong>El encuadre político.</strong> El Desconcierto cruza el dato con la entrevista que el vocero Arenas dio el domingo en 7 Días de Chilevisión, donde afirmó que los chilenos ya sienten «cambios radicales para bien» y anticipó mejores cifras para 2027.</li>
+          <li><strong>Lo que falta.</strong> Ninguna de las cuatro notas consultadas cita a economistas ni proyecta el efecto en la tasa de política monetaria. Todas se apoyan solo en el INE y en la encuesta del Banco Central.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.biobiochile.cl/noticias/economia/actualidad-economica/2026/12/07/el-ipc-vario-06-en-noviembre-y-empujo-la-inflacion-anual-al-48.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/07/inflacion-no-afloja-ipc-de-06-en-noviembre-con-un-acumulado-de-48-en-2026/" target="_blank" rel="noopener">Radio U. de Chile ↗</a>
+          <a class="chip" href="https://www.eldinamo.cl/economia/dinero/2026/12/07/alza-de-la-carne-y-el-gas-impulsan-el-ipc-de-noviembre-al-06-y-la-inflacion-anual-alcanza-el-48" target="_blank" rel="noopener">El Dínamo ↗</a>
+          <a class="chip" href="https://eldesconcierto.cl/actualidad/ipc-supera-las-expectativas-y-la-inflacion-llega-al-48-un-dia-despues-que-vocero-kast-destacara-cambios-radicales-bien-n5464710" target="_blank" rel="noopener">El Desconcierto ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Medio ambiente — el Mapocho y Los Bronces</div>
+        <h3>Descargas de la mina Los Bronces paralizan seis de ocho plantas de Aguas Cordillera; Orrego no descarta racionamiento y el Gobierno lo niega</h3>
+        <ol>
+          <li><strong>La alerta.</strong> BioBioChile recoge al gobernador Claudio Orrego: «no podemos descartar un racionamiento, especialmente en el sector oriente», con manganeso 11 veces sobre el nivel permitido para producir agua potable. Critica «el silencio del Gobierno» y pide actualizar la resolución ambiental de la mina, que data de 2007.</li>
+          <li><strong>El Gobierno.</strong> Radio U. de Chile y El Mostrador recogen a la Delegación Presidencial, que «descarta racionamiento de agua potable por este evento». Radio U. de Chile detalla además el plazo de la SMA para detener el vertimiento (sábado o domingo) y el muestreo de la DGA y las seremis. Ninguna de las dos notas incluye una respuesta de la empresa.</li>
+          <li><strong>La empresa.</strong> BioBioChile publica el balance de Anglo American del sábado: redujo las descargas al estero San Francisco y reforzó el monitoreo en 20 puntos. Lo atribuye a los deshielos: «uno de los eventos naturales más complejos que ha enfrentado nuestra operación» (Felipe Rau, gerente de Los Bronces). La nota habla de «solución neutralizada» y no menciona el manganeso. La SMA citó a declarar a tres ejecutivos.</li>
+          <li><strong>El derecho a saber.</strong> En una carta en CIPER, tres académicos (Zanetta-Colombo, Manzano y Prieto) informan que el manganeso llegó a 7 mg/L el 1 de diciembre y que uno de los incidentes se reportó con dos días de retraso. Proponen publicar los datos en 24 horas y crear una línea base de salud para niños y embarazadas.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/05/orrego-alerta-santiago-podria-enfrentar-su-primer-racionamiento-de-agua-por-contaminacion-del-mapocho.shtml" target="_blank" rel="noopener">BioBioChile (Orrego) ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/06/delegacion-presidencial-descarta-racionamiento-de-agua-en-la-rm-tras-incidente-minero-en-los-bronces/" target="_blank" rel="noopener">Radio U. de Chile ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/05/gobierno-descarta-racionamiento-de-agua-tras-incidente-en-los-bronces-y-orrego-advierte-riesgos/" target="_blank" rel="noopener">El Mostrador ↗</a>
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/06/anglo-american-reporta-avances-en-los-bronces-y-refuerza-monitoreo-de-la-calidad-del-agua-del-mapocho.shtml" target="_blank" rel="noopener">BioBioChile (Anglo American) ↗</a>
+          <a class="chip" href="https://www.ciperchile.cl/2026/12/06/derecho-a-saber-el-manganeso-en-el-mapocho/" target="_blank" rel="noopener">CIPER (carta) ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Seguridad — disparos en un terminal de buses</div>
+        <h3>Un carabinero dispara contra un conductor de bus RED que maniobraba entre buses estacionados en un terminal de Maipú; la Fiscalía confirma que dio positivo a cocaína</h3>
+        <ol>
+          <li><strong>Los hechos.</strong> Ambos medios coinciden: el domingo pasadas las 23:00, en el terminal El Conquistador de la operadora VOY, el conductor del recorrido 401 zigzagueó y aceleró entre buses estacionados. Según los relatos, intentó atropellar a trabajadores y dirigió el bus hacia una patrulla. Un carabinero disparó unas ocho veces y lo hirió en una pierna. Quedó detenido por homicidio frustrado de un carabinero y conducción temeraria.</li>
+          <li><strong>Psicotrópicos o cocaína.</strong> BioBioChile se queda con la versión inicial de Carabineros: el conductor estaba «bajo los efectos de sustancias psicotrópicas». El Mostrador lo pone en el titular y precisa que la Fiscalía Occidente confirmó un positivo a cocaína y que portaba droga adherida a una pierna.</li>
+          <li><strong>La versión policial.</strong> Ambos citan al capitán Juan Pablo Garrido: el carabinero usó su arma «para evitar que otras personas resulten lesionadas». Ninguna nota recoge a la empresa ni al Directorio de Transporte Público.</li>
+          <li><strong>El ángulo laboral.</strong> Solo BioBioChile recoge a otros choferes, preocupados por los filtros con que se contrata a conductores no titulares para cubrir turnos, sobre todo los fines de semana.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/07/carabineros-dispara-contra-chofer-red-que-estaba-bajo-efectos-de-psicotropicos-en-terminal.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/07/carabinero-balea-a-conductor-de-bus-red-que-realizaba-maniobras-temerarias-bajo-efectos-de-cocaina" target="_blank" rel="noopener">El Mostrador ↗</a>
+        </div>
+      </article>
+
+    </section>
+
+    <aside class="sidebar">
+      <section class="briefs">
+        <h2 class="section-label">Innovación &amp; Startups</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">Emol (Economía, 2 dic)</span>
+            <a class="headline" href="https://www.emol.com/noticias/Economia/2026/12/02/1218830/corfo-388-becas-ia.html" target="_blank" rel="noopener">Corfo abre 388 becas para formar especialistas en inteligencia artificial</a>
+            <p>Un curso en línea de 140 horas, dictado por la Universidad del Desarrollo, para personas que ya programan y quieren diseñar y desplegar aplicaciones de IA.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Emol (Link en Bio, 3 dic)</span>
+            <a class="headline" href="https://www.emol.com/noticias/Tendencias/2026/12/02/1218835/link-en-bio-propuestas-biotecnologicas.html" target="_blank" rel="noopener">Link en Bio: las claves para conectar financiamiento con propuestas biotecnológicas y evitar el «valle de la muerte»</a>
+            <p>Sergio Choque (SustainBioTech) y Sebastián Burgos (ChileGlobal Ventures) explican por qué muchas biotech fracasan cuando se agotan los fondos tempranos sin estar listas para escalar.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Diario Financiero (DF Lab, 24 nov)</span>
+            <a class="headline" href="https://www.df.cl/df-lab/innovacion-y-startups/kaszek-ventures-levanta-su-cuarto-fondo-de-capital-de-riesgo-para-startups" target="_blank" rel="noopener">Kaszek Ventures levanta su séptimo fondo de capital de riesgo para startups en etapas tempranas</a>
+            <p>Nuevo fondo para invertir en empresas en fases iniciales. La descripción viene del listado de DF Lab, porque la nota no pudo abrirse.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="briefs">
+        <h2 class="section-label">Investigación &amp; Transparencia</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">Reportea (6 dic)</span>
+            <a class="headline" href="https://reportea.cl/2026/12/06/otra-vez-chats-revelan-nueva-solicitud-de-dinero-del-senador-walker-a-sergio-yaber-luego-de-que-este-le-pidiera-intervenir-en-nombramiento/" target="_blank" rel="noopener">Otra vez: chats revelan nueva solicitud de dinero del senador Walker a Sergio Yáber</a>
+            <p>Según los chats, el senador le pidió dinero varias veces al conservador durante la campaña de 2025, luego de que Yáber le pidiera intervenir en un nombramiento.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Mostrador (reportaje, 7 dic)</span>
+            <a class="headline" href="https://www.elmostrador.cl/noticias/pais/2026/12/07/codelco-la-anatomia-de-un-desastre-predecible/" target="_blank" rel="noopener">Codelco: la anatomía de un desastre predecible</a>
+            <p>A partir de un informe inédito de Alfredo Enrione: de 38 directores nombrados entre 2010 y 2026, solo tres eran ingenieros de minas. «Preguntar no es lo mismo que poder saber».</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Interferencia (6 dic)</span>
+            <a class="headline" href="https://interferencia.cl/articulos/la-pdi-adjudico-motorola-su-nuevo-sistema-de-radios-mientras-la-contraloria-cuestiona-los" target="_blank" rel="noopener">La PDI adjudicó a Motorola su nuevo sistema de radios mientras la Contraloría cuestiona los tratos directos de Carabineros</a>
+            <p>La PDI asegura que Motorola usará una red propia, aunque informes previos hablaban de la red de Carabineros.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="briefs">
+        <h2 class="section-label">Pensamiento &amp; Opinión</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">El Mostrador (Opinión)</span>
+            <a class="headline" href="https://www.elmostrador.cl/noticias/opinion/columnas/2026/12/07/cuando-el-estado-llega-tarde-a-demoler-altares-el-vacio-que-llena-el-crimen-organizado/" target="_blank" rel="noopener">Cuando el Estado llega tarde a demoler altares: el vacío que llena el crimen organizado</a>
+            <p>Tania Gajardo (Fiscalía Nacional): contra el crimen organizado hay que reconstruir los lazos comunitarios y la presencia del Estado; «El Derecho Penal es necesario, sin duda, pero es insuficiente».</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Dínamo (Opinión)</span>
+            <a class="headline" href="https://www.eldinamo.cl/opinion/2026/12/04/pensiones-del-estallido-ni-gracia-ni-justicia/" target="_blank" rel="noopener">Pensiones del estallido: ni gracia ni justicia</a>
+            <p>Juan José Santa Cruz: las pensiones se otorgaron por afinidad política y su revocación es una corrección legítima; «No hay que confundir reparar a una víctima con premiar un relato».</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Mostrador (Opinión)</span>
+            <a class="headline" href="https://www.elmostrador.cl/noticias/opinion/columnas/2026/12/07/el-nuevo-peso-geopolitico-de-corea-del-norte/" target="_blank" rel="noopener">El nuevo peso geopolítico de Corea del Norte</a>
+            <p>Alberto Rojas (U. Finis Terrae): Pyongyang gana peso con su arsenal nuclear y sus lazos con Rusia y China, pero «El fortalecimiento internacional del régimen no equivale al desarrollo del país».</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Dínamo (Opinión)</span>
+            <a class="headline" href="https://www.eldinamo.cl/opinion/2026/12/07/como-apoyar-el-crecimiento-de-una-pyme/" target="_blank" rel="noopener">¿Cómo apoyar el crecimiento de una Pyme?</a>
+            <p>Germán R. Pinto Perry propone un impuesto corporativo escalonado por tamaño, con tramos graduales para que crecer en ventas no deje a la empresa peor después de impuestos.</p>
+          </li>
+        </ul>
+      </section>
+
+    </aside>
+  </div>
+
+  <section class="pulse-section">
+    <h2 class="section-label">Pulso social — cómo reacciona la conversación pública</h2>
+    <p class="pulse-intro">Las dos encuestas del fin de semana apuntan en la misma dirección: Criteria baja la aprobación de Kast a 22% y Cadem la deja en 29%, con 68–70% de desaprobación en ambas. Chile pone nota 3,0 a su año y el desempleo aparece como la noticia de 2026.</p>
+
+    <div class="sentiment-strip">
+      <div class="sentiment-bar" role="img" aria-label="Aprobación del Presidente Kast según Criteria (3–4 dic): 22% aprueba, 8% sin posición definida, 70% desaprueba">
+        <span class="seg-fav" style="width:22%"></span>
+        <span class="seg-neu" style="width:8%"></span>
+        <span class="seg-neg" style="width:70%"></span>
+      </div>
+      <div class="sentiment-legend">
+        <span><span class="dot fav"></span>Aprueba (Criteria) — 22%</span>
+        <span><span class="dot neu"></span>Sin posición definida — 8%</span>
+        <span><span class="dot neg"></span>Desaprueba — 70%</span>
+      </div>
+    </div>
+
+    <div class="pulse-grid">
+      <div class="pulse-card">
+        <span class="outlet">El Mostrador · Criteria</span>
+        <h4><a href="https://elmostrador.cl/noticias/pais/2026/12/06/criteria-aprobacion-de-kast-vuelve-a-bajar-y-aumenta-decepcion-para-concretar-cambio-radical" target="_blank" rel="noopener">Criteria: aprobación de Kast vuelve a bajar y aumenta decepción para concretar «cambio radical»</a></h4>
+        <p>Con terreno del 3 y 4 de diciembre, la aprobación cae cuatro puntos, a 22%. La decepción ante la promesa del «cambio radical» sube a 47% (+8), y el 74% cree que el Gobierno tiene poca o nula capacidad para cumplirla.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">El Dínamo · Criteria</span>
+        <h4><a href="https://www.eldinamo.cl/politica/2026/12/06/criteria-aprobacion-de-kast-cae-al-22-y-el-74-duda-que-pueda-concretar-su-cambio-radical/" target="_blank" rel="noopener">Criteria: aprobación de Kast cae al 22% y el 74% duda que pueda concretar su «cambio radical»</a></h4>
+        <p>El 75% cree que el país está peor que hace seis meses (+13 desde octubre) y el 77% ve más difícil encontrar o mejorar un empleo. El 68% quiere que Rabat deje el cargo.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">BioBioChile · Cadem</span>
+        <h4><a href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/06/cadem-chile-obtiene-nota-3-0-en-2026-y-desempleo-se-instala-como-la-noticia-mas-relevante-del-ano.shtml" target="_blank" rel="noopener">Cadem: Chile obtiene nota 3.0 en 2026 y desempleo se instala como la noticia más relevante del año</a></h4>
+        <p>La nota cae desde 3,9 en 2025. La economía estancada y el desempleo sobre 10% encabezan las noticias del año (41%), seguidos por el alza de los combustibles (33%). Muestra de 1.001 casos en 166 comunas.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">24 Horas · Cadem</span>
+        <h4><a href="https://www.24horas.cl/actualidad/politica/cadem-desaprobacion-de-kast-sube-a-68-y-evaluacion-de-chile-cae-a-3-0" target="_blank" rel="noopener">Cadem: desaprobación de Kast llega a 68% y nota de Chile baja a 3,0 en 2026</a></h4>
+        <p>La aprobación es de 29% (+1). El 70% cree que el Gobierno resuelve «sobre la marcha» y el 61% percibe que la delincuencia aumentó en seis meses (+8). El 58% responsabiliza al Gobierno, la cifra más alta desde agosto de 2024.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="thought-section" id="pensamiento">
+    <h2 class="section-label">Pensamiento y humanidades — ideas de Ethic</h2>
+    <p class="thought-intro">Una pausa del ruido de la coyuntura: cuatro lecturas de Ethic, la revista española de pensamiento, sobre la filosofía como forma de vida, la historia de la libertad, la retórica democrática y el lugar de las humanidades en la escuela. Todas son de archivo (2021–2024), con sus fechas indicadas. No son prensa chilena; son ideas para leer con calma.</p>
+
+    <div class="thought-grid">
+      <div class="thought-card">
+        <span class="kicker">Entrevista · con Wolfram Eilenberger · 12 ago 2021</span>
+        <h4><a href="https://ethic.es/2021/08/wolfram-eilenberger-el-fuego-de-la-libertad/" target="_blank" rel="noopener">«Orientarse según los juicios de otros es una forma de perderse como ser humano»</a></h4>
+        <p>Eilenberger sostiene que Beauvoir, Weil, Rand y Arendt vivieron la filosofía como un modo de vida en tiempos de crisis, no como una disciplina académica. Para él, la libertad es una conquista social y política, no una condición natural.</p>
+        <blockquote>«la filosofía no es una disciplina académica, sino un estilo de vida»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Pensamiento · Josu de Miguel Bárcena · nov 2024</span>
+        <h4><a href="https://ethic.es/2024/11/libertad-una-historia-de-la-idea/" target="_blank" rel="noopener">Libertad, una historia de la idea</a></h4>
+        <p>En este fragmento de su ensayo (Athenaica, 2024), el autor sigue la idea de libertad desde la Grecia clásica hasta el cristianismo: pasa de significar la participación política activa a designar la liberación interior del espíritu.</p>
+        <blockquote>«la libertad es la condición de quien (persona o ciudad) no está al servicio de una potencia extranjera»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Entrevista · con David Pujante · ago 2024</span>
+        <h4><a href="https://ethic.es/2024/08/entrevista-david-pujante/" target="_blank" rel="noopener">«Usar el discurso como arma poderosa no es convertirse en un navajero»</a></h4>
+        <p>El autor de <em>El mundo en la palabra</em> defiende la retórica como una herramienta para sostener la democracia. Una sociedad necesita ciudadanos que sepan hablar, escuchar y argumentar, porque el deterioro del discurso público arrastra consigo a la sociedad.</p>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Educación · sin firma visible · 31 may 2023</span>
+        <h4><a href="https://ethic.es/2023/05/humanidades-pedagogia-de-la-creatividad-en-la-era-de-la-deshumanizacion/" target="_blank" rel="noopener">Pedagogía de la creatividad en la era de la deshumanización</a></h4>
+        <p>Frente a una sociedad que privilegia la productividad y las ciencias por sobre las humanidades, el texto propone la creatividad como antídoto contra la deshumanización, y sitúa en el aula el cultivo del pensamiento crítico y creativo.</p>
+        <blockquote>«Volver a dar relevancia a las humanidades es un proceso que arranca en las aulas.»</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="next-edition">Próxima edición: miércoles 9 de diciembre de 2026 (el martes 8 es feriado)</div>
+    <div class="colophon">
+      Fuentes monitoreadas: <span class="sources-list">Radio U. de Chile · Diario Financiero · CIPER Chile · Interferencia · Ethic · El Mostrador · BioBioChile · El Ciudadano · CEP Chile · El Desconcierto · Emol · El Dínamo · Reportea · CNN Chile · 24 Horas · El País · Publimetro</span>. Curaduría y síntesis comparativa generadas automáticamente a partir de portadas públicas del día. En esta ejecución desatendida, la lectura de las 17 URLs de portada configuradas fue rechazada por permisos, así que cada medio se localizó por búsqueda y se leyeron sus notas desde esos resultados. Se incluyen notas del fin de semana (4 al 6 de diciembre), porque la edición anterior fue el viernes. El Dínamo (IPC) solo entregó titular y bajada, y la nota de Kaszek en DF Lab se describe a partir de su listado. El País Chile y CEP Chile no aportaron piezas nuevas encontrables. Las cifras de Pulso social provienen de Criteria (terreno 3–4 dic) y Cadem Plaza Pública N.º 707 (publicada el 6 dic). En la sección de Ethic, la portada, las secciones y las piezas sin fecha en la URL no cargaron, así que se usaron cuatro piezas de archivo (2021–2024) halladas por búsqueda. Ninguna repite las usadas en los cinco días hábiles anteriores. Ninguna muestra firma de entrevistador, y las fechas de las piezas de noviembre y agosto de 2024 se infieren de su URL.
+    </div>
+  </footer>
+
+</div>
+
+
+</body>
+</html>
