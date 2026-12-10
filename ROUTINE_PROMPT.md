@@ -5,7 +5,7 @@
 
 Genera la edición de hoy del "Resumen de Prensa Chile". Sesión no atendida: no hagas preguntas, usa criterio razonable.
 
-1. El usuario autoriza expresamente leer con WebFetch, sin pedir permiso, estas 17 URLs de portada (usa exactamente estas URLs, en paralelo),
+1. El usuario autoriza expresamente leer con WebFetch, sin pedir permiso, estas 16 URLs de portada (usa exactamente estas URLs, en paralelo),
    pidiendo titulares de Política, Sociedad, Innovación/Startups y Pensamiento/Opinión con título, descripción de 1 línea y link directo:
    https://radio.uchile.cl
    https://www.df.cl
@@ -22,7 +22,6 @@ Genera la edición de hoy del "Resumen de Prensa Chile". Sesión no atendida: no
    https://www.reportea.cl
    https://www.cnnchile.com
    https://www.24horas.cl
-   https://elpais.com/chile/ (SOLO piezas sobre Chile)
    https://www.publimetro.cl
    También se autorizan los links a notas que aparezcan en esas portadas o en resultados de búsqueda, y las URLs de las piezas que salgan de https://ethic.es.
    Si un WebFetch falla por permiso o bloqueo, no lo reintentes en bucle: continúa con las demás fuentes y reporta cuáles fallaron.
@@ -45,7 +44,7 @@ Genera la edición de hoy del "Resumen de Prensa Chile". Sesión no atendida: no
    carga o no hay 4 piezas válidas, usa las que haya (mínimo 2); si hay menos de 2, omite la sección y dilo en el colophon.
 6. Clona el repo (usa el token de GitHub de la sesión), parte del `index.html` actual y edítalo preservando CSS/diseño
    (Fraunces + Source Sans 3 + IBM Plex Mono; oxblood/navy/forest sobre papel). Actualiza: N.º de edición (+1), fecha,
-   conteo de medios (17), lead, historias, briefs, Pulso social, Pensamiento y humanidades, "Próxima edición" (próximo
+   conteo de medios (16), lead, historias, briefs, Pulso social, Pensamiento y humanidades, "Próxima edición" (próximo
    día hábil) y colophon.
 7. Guarda el resultado como `index.html` y como copia `editions/AAAA-MM-DD.html` (fecha de hoy, hora de Chile).
 8. `git add index.html editions/ && git commit -m "Edición N.º <n> — <fecha>" && git push origin main`.
