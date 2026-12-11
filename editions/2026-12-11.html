@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Resumen diario de prensa chilena: noticias cruzadas entre 16 medios, contraste de enfoques y pulso social. Edición de lunes a viernes.">
+<title>Resumen de Prensa Chile</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --paper: #f2eee1;
+    --paper-2: #e9e1cc;
+    --paper-3: #ddd2b3;
+    --ink: #211d16;
+    --ink-soft: #5c5643;
+    --ink-faint: #8b836b;
+    --oxblood: #7c1f2b;
+    --oxblood-deep: #5a1420;
+    --oxblood-tint: #f4e2e0;
+    --navy: #1d2c46;
+    --navy-soft: #3d5075;
+    --navy-tint: #e3e6ee;
+    --forest: #2c5c41;
+    --forest-tint: #e1ebe3;
+    --line: #c7b998;
+    --line-soft: #dcd2b4;
+    --shadow: rgba(33, 29, 22, 0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #17140f;
+      --paper-2: #211c14;
+      --paper-3: #2b2419;
+      --ink: #ece4d1;
+      --ink-soft: #b8ad91;
+      --ink-faint: #8a8067;
+      --oxblood: #e0818c;
+      --oxblood-deep: #ec9aa3;
+      --oxblood-tint: #3a2024;
+      --navy: #90aede;
+      --navy-soft: #6f8dc0;
+      --navy-tint: #1e2636;
+      --forest: #7fb494;
+      --forest-tint: #1c2b21;
+      --line: #4a4230;
+      --line-soft: #332c1f;
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #17140f;
+    --paper-2: #211c14;
+    --paper-3: #2b2419;
+    --ink: #ece4d1;
+    --ink-soft: #b8ad91;
+    --ink-faint: #8a8067;
+    --oxblood: #e0818c;
+    --oxblood-deep: #ec9aa3;
+    --oxblood-tint: #3a2024;
+    --navy: #90aede;
+    --navy-soft: #6f8dc0;
+    --navy-tint: #1e2636;
+    --forest: #7fb494;
+    --forest-tint: #1c2b21;
+    --line: #4a4230;
+    --line-soft: #332c1f;
+    --shadow: rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper-3);
+    color: var(--ink);
+    font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2.5rem 1.75rem 3.5rem;
+    background: var(--paper);
+  }
+
+  a { color: var(--navy); text-decoration-color: var(--line); text-underline-offset: 2px; }
+  a:hover { color: var(--oxblood); text-decoration-color: var(--oxblood); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+
+  /* ---------- Masthead ---------- */
+  .ear {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.9rem;
+  }
+
+  .masthead { text-align: center; }
+
+  .masthead .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin-bottom: 0.6rem;
+  }
+
+  .title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-optical-sizing: auto;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .dateline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .dateline .edition { color: var(--oxblood); font-weight: 600; }
+  .dateline .divider { color: var(--line); }
+
+  .rule-thick {
+    height: 4px;
+    background: var(--ink);
+    margin: 1.4rem 0 0.35rem;
+  }
+  .rule-thin {
+    height: 1px;
+    background: var(--line);
+    margin: 0.35rem 0 0;
+  }
+  .rule-hair {
+    height: 1px;
+    background: var(--line-soft);
+  }
+
+  /* ---------- Lead ---------- */
+  .lead {
+    padding: 1.6rem 0 1.2rem;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .lead p {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .dropcap {
+    float: left;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: 3.6rem;
+    line-height: 0.8;
+    padding: 0.1rem 0.35rem 0 0;
+    color: var(--oxblood);
+  }
+
+  /* ---------- Layout ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 0 2.75rem;
+    margin-top: 1.8rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; gap: 2.25rem 0; }
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin: 0 0 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  /* ---------- Story cards ---------- */
+  .stories { min-width: 0; }
+  .story + .story { margin-top: 1.9rem; padding-top: 1.9rem; border-top: 1px solid var(--line); }
+
+  .story .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  .story h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    line-height: 1.25;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .story ol {
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .story li {
+    font-size: 0.98rem;
+    line-height: 1.58;
+    color: var(--ink-soft);
+    padding-left: 0.15rem;
+  }
+  .story li::marker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--oxblood);
+    font-weight: 600;
+  }
+  .story li a { color: var(--navy); font-weight: 600; }
+  .story li strong { color: var(--ink); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    color: var(--navy);
+    background: var(--navy-tint);
+    border: 1px solid var(--line);
+    padding: 0.28rem 0.6rem;
+    border-radius: 3px;
+    text-decoration: none;
+  }
+  .chip:hover { background: var(--oxblood-tint); border-color: var(--oxblood); color: var(--oxblood-deep); }
+
+  /* ---------- Sidebar briefs ---------- */
+  .sidebar { display: flex; flex-direction: column; gap: 2.2rem; }
+  .briefs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .brief { padding: 0.95rem 0; border-bottom: 1px solid var(--line-soft); }
+  .brief:first-child { padding-top: 0; }
+  .brief:last-child { border-bottom: none; }
+
+  .brief .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .brief a.headline {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    line-height: 1.32;
+    color: var(--ink);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.35rem;
+    text-wrap: balance;
+  }
+  .brief a.headline:hover { color: var(--oxblood); }
+  .brief p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ---------- Pulso Social ---------- */
+  .pulse-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .pulse-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+
+  .sentiment-strip {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin-bottom: 1.9rem;
+    flex-wrap: wrap;
+  }
+  .sentiment-bar {
+    flex: 1 1 260px;
+    max-width: 420px;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid var(--line);
+  }
+  .sentiment-bar span { display: block; height: 100%; }
+  .seg-neg { background: var(--oxblood); }
+  .seg-neu { background: var(--line-soft); }
+  .seg-fav { background: var(--forest); }
+  .sentiment-legend {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+  }
+  .sentiment-legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.35rem; }
+  .sentiment-legend .dot.neg { background: var(--oxblood); }
+  .sentiment-legend .dot.neu { background: var(--line-soft); border: 1px solid var(--line); }
+  .sentiment-legend .dot.fav { background: var(--forest); }
+
+  .pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .pulse-grid { grid-template-columns: 1fr; }
+  }
+  .pulse-card { min-width: 0; }
+  .pulse-card .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--forest);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .pulse-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.08rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+  }
+  .pulse-card h4 a { color: inherit; text-decoration: none; }
+  .pulse-card h4 a:hover { color: var(--oxblood); }
+  .pulse-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .pulse-card blockquote {
+    margin: 0.55rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--line);
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- Pensamiento y humanidades (Ethic) ---------- */
+  .thought-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .thought-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+  .thought-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .thought-grid { grid-template-columns: 1fr; }
+  }
+  .thought-card { min-width: 0; }
+  .thought-card .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .thought-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .thought-card h4 a { color: inherit; text-decoration: none; }
+  .thought-card h4 a:hover { color: var(--oxblood); }
+  .thought-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .thought-card blockquote {
+    margin: 0.6rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--oxblood);
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    margin-top: 2.75rem;
+    padding-top: 1.4rem;
+    border-top: 4px solid var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .next-edition {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--oxblood-deep);
+  }
+  .colophon {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.65;
+    color: var(--ink-faint);
+    max-width: 640px;
+  }
+  .colophon .sources-list { color: var(--ink-soft); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chip, .brief a.headline, a { transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ear">
+    <span>Edición chilena · circulación digital</span>
+    <span>Publicación de lunes a viernes</span>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">Prensa nacional en contraste</div>
+    <h1 class="title">Resumen de Prensa Chile</h1>
+    <div class="dateline">
+      <span class="edition">Edición N.º 53</span>
+      <span class="divider">·</span>
+      <span class="date">Viernes 11 de diciembre de 2026</span>
+      <span class="divider">·</span>
+      <span>16 medios monitoreados</span>
+    </div>
+  </header>
+
+  <div class="rule-thick"></div>
+  <div class="rule-thin"></div>
+
+  <section class="lead">
+    <p><span class="dropcap">E</span>n plena semana del Día de los Derechos Humanos, el ministro Arrau dijo que falta «un largo camino» para recuperar «ese Chile de los años 80, 90», y la oposición le recordó que en esos años se secuestraba desde el Estado. Quiroz insiste en que su frase sobre madrugar fue sacada de contexto, pero ya hay voces del oficialismo que piden su salida. El Minvu suma otro traspié: la subsecretaria designada no alcanzó a asumir. Y hoy a las 10:30 se formaliza a los tres imputados por la muerte de Maximiliano Rosas.</p>
+  </section>
+
+  <div class="grid">
+    <section class="stories">
+      <h2 class="section-label">Noticias cruzadas</h2>
+      <article class="story">
+        <div class="kicker">Seguridad y memoria — los dichos de Arrau</div>
+        <h3>«Recuperar ese Chile de los años 80, 90, bastante más tranquilo»: la frase del ministro de Seguridad abre un choque sobre memoria y dictadura en la semana de los derechos humanos</h3>
+        <ol>
+          <li><strong>El origen.</strong> El Mostrador ubica la frase en una entrevista con 24 Horas en la que Arrau hace un balance cauto de seguridad («Hay un buen ánimo, hay un cambio de tendencias, pero yo por eso soy muy cauto») y pone el foco en que «las personas honestas» no cambien sus hábitos por miedo. La referencia a los 80 y 90 aparece dentro de ese balance.</li>
+          <li><strong>La memoria.</strong> BioBioChile titula con Álvaro Elizalde: «En los años 80 sí se secuestraba en Chile», y «eran agentes del propio Estado» quienes lo hacían. Elizalde critica que la frase se dijera en el Día de los Derechos Humanos y recuerda el caso de Parada, Guerrero y Nattino (1985). El Desconcierto resume en su título: «Se secuestraba y torturaba».</li>
+          <li><strong>De la crítica a las exigencias.</strong> CNN Chile recoge a Paulina Vodanovic («La verdad es que esto es aberrante»), que exige al Gobierno cumplir las promesas de zanjas y expulsiones, que a su juicio quedaron en «metáforas», y que Arrau vaya al Congreso a defender sus proyectos.</li>
+          <li><strong>La defensa y el contexto.</strong> CNN Chile publica la respuesta de Arrau: hablaba de «las tasas de homicidio», no de la dictadura. El Dínamo recoge al vocero Arenas con la misma línea. Radio U. de Chile cruza la polémica con el Informe Anual del INDH, cuyo director, Yerko Ljubetic, advierte contra convertir al Instituto en «una institución meramente simbólica».</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/10/arrau-asegura-que-queda-un-largo-camino-para-recuperar-ese-chile-de-los-anos-80-90/" target="_blank" rel="noopener">El Mostrador ↗</a>
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/10/en-los-anos-80-si-se-secuestraba-en-chile-elizalde-emplaza-a-arrau-a-rectificar-sus-dichos.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+          <a class="chip" href="https://eldesconcierto.cl/actualidad/se-secuestraba-y-torturaba-ministro-arrau-enfrenta-criticas-frase-recuperar-chile-los-80-n5464832" target="_blank" rel="noopener">El Desconcierto ↗</a>
+          <a class="chip" href="https://www.cnnchile.com/pais/senadora-vodanovic-cuestiona-frase-ministro-arrau-sobre-los-80-90/" target="_blank" rel="noopener">CNN Chile (Vodanovic) ↗</a>
+          <a class="chip" href="https://www.cnnchile.com/pais/ministro-arrau-por-dichos-sobre-chile-en-los-80-y-90-en-esos-anos-nos-hablaban-de-secuestro-y-creiamos-que-era-algo-que-pasaba-solo-en-otros-paises/" target="_blank" rel="noopener">CNN Chile (Arrau) ↗</a>
+          <a class="chip" href="https://www.eldinamo.cl/politica/2026/12/10/arenas-aclara-el-sentido-de-la-frase-de-quiroz-sobre-levantarse-temprano-y-acusa-interpretacion-manosa/" target="_blank" rel="noopener">El Dínamo ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/10/indh-alerta-sobre-brechas-en-dd-hh-y-cuestiona-debilitamiento-de-politicas-publicas-en-medio-de-criticas-por-dichos-de-arrau/" target="_blank" rel="noopener">Radio U. de Chile ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Economía y gabinete — Quiroz bajo presión</div>
+        <h3>Quiroz dice que su frase sobre madrugar fue «sacada de contexto», desmiente a la UDI, cierra la puerta a otro retiro y enfrenta pedidos de salida desde ambos lados</h3>
+        <ol>
+          <li><strong>La explicación.</strong> El Desconcierto recoge al ministro: «Fue sacado de contexto, no se pusieron las frases completas»; hablaba del equipo de Hacienda, no de la ciudadanía. Emol suma al vocero Arenas, que ve «mala fe» en quienes comentan la frase, y al diputado Agustín Romero (Republicanos), que habla de «una polémica malintencionada».</li>
+          <li><strong>La fisura.</strong> BioBioChile muestra que el cuestionamiento ya cruza bloques: el diputado César Valenzuela (PS) pide evaluar su continuidad y el alcalde de Independencia, Agustín Iglesias, del oficialismo, dice que es «insostenible» mantenerlo. El Ciudadano lo titula así: «La derecha le quita el piso a Quiroz».</li>
+          <li><strong>Las reacciones.</strong> Emol reúne las críticas: Daniella Cicardini (PS) habla de «una indolencia brutal»; Juan Santana (PS) dice: «Lo que no se levanta es la economía, ministro». Jeannette Jara ironiza en redes: «Joyita de Quiroz». Interferencia contrasta la frase con un desempleo del 10%.</li>
+          <li><strong>La agenda.</strong> El Mostrador recoge que Quiroz desmiente al presidente de la UDI, Guillermo Ramírez, que había anunciado medidas de empleo para la próxima semana («Creo que ha habido un malentendido»). Sobre el retiro del 10% que propone el PDG, responde: «No, no hay retiros por ningún motivo». CNN Chile lo titula como un «portazo».</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://eldesconcierto.cl/actualidad/ministro-quiroz-explica-polemica-frase-levantarse-temprano-y-da-portazo-al-pdg-nuevo-retiro-del-10-n5464805" target="_blank" rel="noopener">El Desconcierto ↗</a>
+          <a class="chip" href="https://www.emol.com/noticias/Nacional/2026/12/10/1219553/molestia-oposicion-frase-quiroz.html" target="_blank" rel="noopener">Emol ↗</a>
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/10/quiroz-bajo-presion-desde-el-oficialismo-y-la-oposicion-cuestionan-su-continuidad-en-el-gabinete.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+          <a class="chip" href="https://www.elciudadano.com/actualidad/la-derecha-le-quita-el-piso-a-quiroz-alcalde-iglesias-ind-udi-exige-su-renuncia-y-afirma-quedana-profundamente-al-gobierno/12/10/" target="_blank" rel="noopener">El Ciudadano ↗</a>
+          <a class="chip" href="https://interferencia.cl/articulos/hasta-que-la-pega-queda-hecha-la-frase-de-quiroz-en-medio-de-un-desempleo-del-10" target="_blank" rel="noopener">Interferencia ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/10/quiroz-desmiente-a-la-udi-descarta-anuncio-de-nuevas-medidas-para-enfrentar-el-desempleo/" target="_blank" rel="noopener">El Mostrador ↗</a>
+          <a class="chip" href="https://www.cnnchile.com/pais/gobierno-da-portazo-a-nuevo-retiro-del-10-de-las-afp-propuesto-por-el-pdg-sabemos-las-consecuencias-de-esos-retiros/" target="_blank" rel="noopener">CNN Chile ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Vivienda — el Minvu después de Poduje</div>
+        <h3>Juana Nazal no alcanza a asumir como subsecretaria de Vivienda por un posible conflicto de interés, mientras funcionarios del Serviu denuncian presiones en El Olivar y Poduje figura como imputado</h3>
+        <ol>
+          <li><strong>Los motivos.</strong> CIPER es el único de los medios revisados que detalla los motivos, citando a La Tercera: Nazal fue gerenta corporativa de Operaciones de OVAL, constructora con convenio con el Minvu, hasta la semana pasada, y es directora de la Fundación Alcanzable, que chocó con Poduje por un proyecto en Cerrillos. El ministro Rolando la llamó a menos de 24 horas de asumir. Ella: «nunca fui oficializada en ese cargo».</li>
+          <li><strong>Fuentes anónimas.</strong> El Mostrador atribuye el conflicto de interés a «fuentes del oficialismo» y no lo detalla. Recuerda que Nazal iba a reemplazar a Natalia Aguilar, que pasa a la Segegob.</li>
+          <li><strong>Una decisión propia.</strong> DF presenta el caso como una decisión de Nazal: «declinó asumir el cargo ante un eventual conflicto de interés». Agrega que coincidió con Rolando en la Subsecretaría durante el segundo gobierno de Piñera.</li>
+          <li><strong>El otro frente.</strong> El Ciudadano informa que diez funcionarios del Serviu de Valparaíso denunciaron ante la Fiscalía presiones para firmar informes falsos en la reconstrucción de El Olivar. 24 Horas confirma que Poduje figura entre los imputados de una querella que investiga la Unidad Anticorrupción de Valparaíso.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.ciperchile.cl/2026/12/10/radar-12-12-2026/" target="_blank" rel="noopener">CIPER (Radar) ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/10/juana-nazal-no-asumira-como-subsecretaria-de-vivienda-por-conflicto-de-interes/" target="_blank" rel="noopener">El Mostrador ↗</a>
+          <a class="chip" href="https://www.df.cl/empresas/construccion/juana-nazal-declina-asumir-como-subsecretaria-de-vivienda-en-medio-del" target="_blank" rel="noopener">Diario Financiero ↗</a>
+          <a class="chip" href="https://www.elciudadano.com/justicia/10-funcionarios-denuncian-ante-fiscalia-presiones-para-firmar-informes-falsos-en-el-olivar-poduje-figura-como-imputado/12/10/" target="_blank" rel="noopener">El Ciudadano ↗</a>
+          <a class="chip" href="https://www.24horas.cl/regiones/zona-centro/valparaiso/exministro-poduje-imputados-querella-reconstruccion-el-olivar" target="_blank" rel="noopener">24 Horas ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Seguridad — el caso Maximiliano Rosas</div>
+        <h3>Hoy se formaliza a los hermanos Ñanco y a Rodrigo Santibáñez; la PDI describe una banda que drogaba a jóvenes en Bellavista y la Fiscalía investiga otros robos</h3>
+        <ol>
+          <li><strong>La audiencia.</strong> CIPER detalla que el juez Jaime Fuica amplió la detención hasta este viernes 11, con formalización a las 10:30 en el Centro de Justicia de Santiago, porque las defensas necesitaban tiempo y faltaban la autopsia y las pericias bancarias. La Fiscalía imputará robo con retención, robo con homicidio y suministro de drogas, entre otros delitos.</li>
+          <li><strong>Los roles.</strong> Emol detalla el esquema que describe la PDI: los Ñanco serían los líderes y ofrecían bebidas con benzodiacepinas. Santibáñez, por su condición de salud, podría haber conseguido los fármacos: «puede ser que los proporcionó para este modus operandi», dice el prefecto Hassel Barrientos.</li>
+          <li><strong>Un fenómeno, no un caso.</strong> El Mostrador destaca la «mediana certeza» del fiscal Miguel Ángel Orellana sobre otros delitos y nuevas denuncias, como la de un hombre de 36 años que terminó en la UTI. Radio U. de Chile titula con Orellana: «Lo que se está indagando es un fenómeno».</li>
+          <li><strong>El detalle de la llegada.</strong> Publimetro titula con la frase de Johnny Ñanco al ser notificado: «Sí, jefe, si vamos a colaborar con todo».</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.ciperchile.cl/2026/12/10/radar-12-12-2026/" target="_blank" rel="noopener">CIPER (Radar) ↗</a>
+          <a class="chip" href="https://www.emol.com/noticias/Nacional/2026/12/10/1219605/nanco-roles-santibanez-bellavista-maximiliano.html" target="_blank" rel="noopener">Emol ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/10/crimen-de-maximiliano-rosas-fiscalia-indaga-otros-delitos-y-pdi-apunta-al-liderazgo-de-los-nanco/" target="_blank" rel="noopener">El Mostrador ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/10/fiscal-orellana-por-caso-maximiliano-rosas-lo-que-se-esta-indagando-es-un-fenomeno/" target="_blank" rel="noopener">Radio U. de Chile ↗</a>
+          <a class="chip" href="https://www.publimetro.cl/noticias/2026/12/10/caso-maximiliano-rosas-primeras-palabras-de-los-hermanos-nanco-tras-llegar-a-santiago-para-su-formalizacion/" target="_blank" rel="noopener">Publimetro ↗</a>
+        </div>
+      </article>
+
+    </section>
+
+    <aside class="sidebar">
+      <section class="briefs">
+        <h2 class="section-label">Innovación &amp; Startups</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">Diario Financiero (DF Lab, 7 dic)</span>
+            <a class="headline" href="https://www.df.cl/df-lab/innovacion-y-startups/startup-chilena-de-capacitacion-levanta-capital-con-invexor-para-crecer-en" target="_blank" rel="noopener">Startup chilena de capacitación levanta capital con Invexor para crecer en EE.UU. y llegar a África</a>
+            <p>Una capacitadora chilena recibe inversión para expandirse a Estados Unidos y África. La descripción viene del listado de DF Lab.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Diario Financiero (DF Lab)</span>
+            <a class="headline" href="https://www.df.cl/df-lab/innovacion-y-startups/fintech-banca-me-levanta-deuda-y-capital-para-profundizar-su-entrada-al" target="_blank" rel="noopener">Fintech Banca.me levanta capital y deuda para aumentar su cartera de créditos hipotecarios no bancarios</a>
+            <p>US$13 millones en deuda y US$1 millón en capital, con la meta de llegar a 100 créditos al mes hacia junio de 2027.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">24 Horas (10 dic)</span>
+            <a class="headline" href="https://www.24horas.cl/actualidad/nacional/ley-uber-reglamento-autos-choferes" target="_blank" rel="noopener">Ley Uber tiene reglamento: los cambios al sistema tras la aprobación de Contraloría</a>
+            <p>Se publica el reglamento que fija nuevas reglas para autos y conductores de plataformas.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Ciudadano (3 dic)</span>
+            <a class="headline" href="https://www.elciudadano.com/actualidad/facultad-de-medicina-uach-se-adjudica-el-unico-proyecto-fia-2026-de-los-rios-para-detectar-en-terreno-la-bacteria-que-causa-la-fiebre-q/12/03/" target="_blank" rel="noopener">Medicina UACh se adjudica el único proyecto FIA 2026 de Los Ríos para detectar en terreno la bacteria de la fiebre Q</a>
+            <p>Un desarrollo de diagnóstico en terreno para una zoonosis que afecta al sector agropecuario.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="briefs">
+        <h2 class="section-label">Investigación &amp; Transparencia</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">CIPER (10 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/10/el-golpe-que-propino-la-pdi-al-clan-chen-y-el-desmantelamiento-de-la-brigada-que-investigaba-las-mafias-chinas/" target="_blank" rel="noopener">El golpe que propinó la PDI al «clan Chen» y el desmantelamiento de la brigada que investigaba las mafias chinas</a>
+            <p>CIPER lo destaca en su Radar junto a una segunda nota sobre una parcela en Talagante donde se agasajaba a jefes policiales. La descripción viene del listado.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">CIPER (10 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/10/lo-peor-de-lo-peor-de-ice-las-violaciones-a-los-derechos-humanos-de-armando-fernandez-larios/" target="_blank" rel="noopener">«Lo peor de lo peor» de ICE: las violaciones a los derechos humanos de Armando Fernández Larios</a>
+            <p>Pascale Bonnefoy, John Dinges y Peter Kornbluh revisan documentos sobre el rol del exagente en crímenes de la dictadura.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Reportea (Reportajes, 9 dic · su pieza más reciente)</span>
+            <a class="headline" href="https://reportea.cl/2026/12/09/poduje-imputado-los-duros-testimonios-que-apuntan-al-exministro-por-manipulacion-de-informes-para-terminar-contratos-y-demoler-casas-en-vina-del-mar/" target="_blank" rel="noopener">Poduje imputado: los duros testimonios que apuntan al exministro por manipulación de informes para terminar contratos y demoler casas en Viña del Mar</a>
+            <p>Los testimonios que hoy recogen El Ciudadano y 24 Horas. Reportea no publica nada nuevo desde el miércoles.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Interferencia (6 dic)</span>
+            <a class="headline" href="https://interferencia.cl/articulos/la-pdi-adjudico-motorola-su-nuevo-sistema-de-radios-mientras-la-contraloria-cuestiona-los" target="_blank" rel="noopener">La PDI adjudicó a Motorola su nuevo sistema de radios</a>
+            <p>La Contraloría cuestiona la adjudicación. La PDI dice que la empresa tiene red propia, pero los informes hablaban de operar sobre la de Carabineros, que prepara una licitación de unos US$500 millones.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="briefs">
+        <h2 class="section-label">Pensamiento &amp; Opinión</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">BioBioChile (Columna, 10 dic)</span>
+            <a class="headline" href="https://www.biobiochile.cl/noticias/opinion/columnas-bbcl/2026/12/10/quiroz-y-el-privilegio-de-predicar-el-esfuerzo.shtml" target="_blank" rel="noopener">Quiroz y el privilegio de predicar el esfuerzo</a>
+            <p>Ericka Ñanco critica el discurso del ministro sobre el esfuerzo personal. La descripción viene de la portada.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">CIPER (Columna, 10 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/10/sala-cuna-universal-lo-perfecto-es-enemigo-de-lo-bueno/" target="_blank" rel="noopener">Sala cuna universal: lo perfecto es enemigo de lo bueno</a>
+            <p>María José Escudero y Claudia Darricarrere defienden avanzar con la sala cuna universal aunque el diseño no sea el ideal.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Radio U. de Chile (Columna, 9 dic)</span>
+            <a class="headline" href="https://radio.uchile.cl/2026/12/09/la-democracia-no-debe-darse-por-sentada/" target="_blank" rel="noopener">La democracia no debe darse por sentada</a>
+            <p>Columna del director Patricio López. La descripción viene de la portada.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">CEP Chile (Voces del CEP N.º 34, 23 nov)</span>
+            <a class="headline" href="https://www.cepchile.cl/investigacion/voces-del-cep-34-diciembre-2026" target="_blank" rel="noopener">El cobre que no llega</a>
+            <p>Izquierdo, Rodríguez y Araya atribuyen la caída de la producción de cobre a una brecha estructural entre lo que se planifica y lo que se produce, y piden mejorar la gobernanza de Codelco y los permisos.</p>
+          </li>
+        </ul>
+      </section>
+
+    </aside>
+  </div>
+
+  <section class="pulse-section">
+    <h2 class="section-label">Pulso social — cómo reacciona la conversación pública</h2>
+    <p class="pulse-intro">No hubo encuestas nuevas esta semana. Las frases de Quiroz y Arrau se leen sobre un piso de desaprobación que las tres mediciones de fines de noviembre y comienzos de diciembre sitúan cerca de siete de cada diez. La preocupación por el empleo se duplicó en la CEP.</p>
+
+    <div class="sentiment-strip">
+      <div class="sentiment-bar" role="img" aria-label="Encuesta CEP (octubre–noviembre): 21% aprueba el gobierno de Kast, 10% otras respuestas, 69% desaprueba">
+        <span class="seg-fav" style="width:21%"></span>
+        <span class="seg-neu" style="width:10%"></span>
+        <span class="seg-neg" style="width:69%"></span>
+      </div>
+      <div class="sentiment-legend">
+        <span><span class="dot fav"></span>Aprueba al Gobierno (CEP) — 21%</span>
+        <span><span class="dot neu"></span>Otras respuestas — 10%</span>
+        <span><span class="dot neg"></span>Desaprueba — 69%</span>
+      </div>
+    </div>
+
+    <div class="pulse-grid">
+      <div class="pulse-card">
+        <span class="outlet">BioBioChile · Encuesta CEP (oct–nov)</span>
+        <h4><a href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/01/encuesta-cep-69-desaprueba-el-gobierno-de-jose-antonio-kast-y-21-lo-aprueba.shtml" target="_blank" rel="noopener">Encuesta CEP: 69% desaprueba el gobierno de José Antonio Kast y 21% lo aprueba</a></h4>
+        <p>Es la desaprobación más alta desde el estallido. El empleo como problema prioritario sube de 18% a 35%, y quienes ven al país «en decadencia» pasan a 34% (+8). La confianza en el Gobierno cae a 17%.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">24 Horas · Cadem (6 dic)</span>
+        <h4><a href="https://www.24horas.cl/actualidad/politica/cadem-desaprobacion-de-kast-sube-a-68-y-evaluacion-de-chile-cae-a-3-0" target="_blank" rel="noopener">Cadem: desaprobación de Kast llega a 68% y nota de Chile baja a 3,0 en 2026</a></h4>
+        <p>El país baja de 3,9 a 3,0, y la noticia del año es el estancamiento con desempleo.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">Pauta · Criteria (3–4 dic)</span>
+        <h4><a href="https://www.pauta.cl/actualidad/2026/12/06/criteria-aprobacion-de-kast-cae-al-22-y-un-75-considera-que-la-economia-del-pais-ha-empeorado.html" target="_blank" rel="noopener">Criteria: aprobación de Kast cae al 22% y un 75% considera que la economía del país ha empeorado</a></h4>
+        <p>El 77% cree que bajaron las posibilidades de encontrar o mejorar un trabajo, el telón de fondo de la discusión sobre la frase de Quiroz y el retiro del 10%.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">Central Noticia · Reacción en X</span>
+        <h4><a href="https://www.centralnoticia.cl/nacional/2026/12/10/jeannette-jara-y-quiroz/440080/" target="_blank" rel="noopener">Jeannette Jara frena al ministro Quiroz por su frase de levantarse temprano</a></h4>
+        <p>La excandidata responde en X con ironía, en la línea de Karla Rubilar el día anterior. Ninguno de los medios revisados mide el volumen de la reacción en redes a Quiroz o a Arrau.</p>
+        <blockquote>«Joyita de Quiroz. Ya pues, déjense de flojear, sean serios, levántense temprano, trabajen hasta tarde!»</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="thought-section" id="pensamiento">
+    <h2 class="section-label">Pensamiento y humanidades — ideas de Ethic</h2>
+    <p class="thought-intro">Una pausa del ruido de la coyuntura: cuatro lecturas de Ethic, la revista española de pensamiento. Coetzee escribe sobre Freud y la fe, hay un elogio del no hacer nada, Simone Weil piensa la atención como ética y Adela Cortina separa la política de la salvación. Dos de las piezas tienen más de un mes. No son prensa chilena; son ideas para leer con calma.</p>
+
+    <div class="thought-grid">
+      <div class="thought-card">
+        <span class="kicker">Pensamiento · J.M. Coetzee · 10 dic 2026</span>
+        <h4><a href="https://ethic.es/freud-matrimonio-coetzee" target="_blank" rel="noopener">Freud y el matrimonio</a></h4>
+        <p>En este extracto de su libro (Debate, 2026), Coetzee revisa la correspondencia entre Freud y Romain Rolland, en la que Freud rehusó investigar el «sentimiento oceánico». Se pregunta si esa negativa ocultaba una experiencia propia y sostiene que el análisis freudiano de la fe era reduccionista.</p>
+        <blockquote>«El análisis que este hacía de la fe era, en efecto, reduccionista y denigrante»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Pensamiento · Mariana Toro Nader · 24 nov 2026</span>
+        <h4><a href="https://ethic.es/fenomenologia-dolce-far-niente" target="_blank" rel="noopener">Fenomenología del ‘dolce far niente’</a></h4>
+        <p>En una sociedad que desconfía de la improductividad, permitirse momentos de inactividad cuesta, pero hace bien a la mente. El texto presenta el <em>dolce far niente</em> como una forma de resistencia frente al estrés, la hiperconectividad y la obsesión por la eficiencia.</p>
+        <blockquote>«darse el permiso de vivir, así sea un instante, sin el ansia de ser eficiente»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Pensamiento · Alejandro Villamor · 14 may 2026 (hace más de seis meses)</span>
+        <h4><a href="https://ethic.es/etica-atencion" target="_blank" rel="noopener">Una ética de la atención</a></h4>
+        <p>Para Simone Weil, la atención es una disponibilidad que exige dejar de imponer las propias categorías sobre la realidad, y ya es un acto moral frente a la indiferencia. Sobre ella se funda una ética sin reglas fijas, que mira al otro como sujeto y no como objeto.</p>
+        <blockquote>«Cuantas veces se presta verdadera atención, se destruye algo del mal que hay en uno mismo»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Entrevista · Esther Peñas con Adela Cortina · 14 sep 2026 (hace casi tres meses)</span>
+        <h4><a href="https://ethic.es/adela-cortina-politica-cuestion-salvacion-justicia" target="_blank" rel="noopener">Adela Cortina: «La política no es una cuestión de salvación, sino de justicia»</a></h4>
+        <p>En esta entrevista del especial por los 15 años de Ethic, la filósofa sostiene que la política debe orientarse a la justicia y no a la salvación. Desde Kant y la doctrina social de la Iglesia, defiende la democracia liberal y el Estado de derecho frente al modelo MAGA y el comunismo chino.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="next-edition">Próxima edición: lunes 14 de diciembre de 2026</div>
+    <div class="colophon">
+      Fuentes monitoreadas: <span class="sources-list">Radio U. de Chile · Diario Financiero · CIPER Chile · Interferencia · Ethic · El Mostrador · BioBioChile · El Ciudadano · CEP Chile · El Desconcierto · Emol · El Dínamo · Reportea · CNN Chile · 24 Horas · Publimetro</span>. Curaduría y síntesis comparativa generadas automáticamente a partir de portadas públicas del día. Hoy no se pudo hacer la lectura directa de las 16 URLs de portada configuradas: el sistema de permisos de la sesión rechazó todas las solicitudes. Se llegó a cada medio por enlaces de búsqueda, que entregan copias guardadas recientes. Se leyeron las portadas o secciones de BioBioChile, CNN Chile, Ethic, Interferencia, El Ciudadano, Publimetro, 24 Horas, Radio U. de Chile, DF Lab, CIPER y Reportea. De Emol, El Mostrador, El Desconcierto, El Dínamo y CEP Chile se leyeron notas individuales, sin portada. CEP no publicó nada después de Voces del CEP N.º 34, y Reportea no publica desde el 9 de diciembre. Las descripciones marcadas como «de la portada» o «del listado» no se contrastaron con el texto completo. Pulso social usa encuestas ya publicadas: CEP (oct–nov), Criteria (terreno 3–4 dic) y Cadem (6 dic); no hubo mediciones nuevas. Las cuatro piezas de Ethic vienen de su portada y se leyeron completas, y ninguna aparece en los cinco días hábiles anteriores. En tres de ellas los metadatos atribuyen la autoría a otra persona (Pedro Sánchez en Coetzee, Mariana Toro en Villamor y Nacho Hernández en Cortina); se usó la firma visible.
+    </div>
+  </footer>
+
+</div>
+
+
+</body>
+</html>
