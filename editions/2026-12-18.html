@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Resumen diario de prensa chilena: noticias cruzadas entre 16 medios, contraste de enfoques y pulso social. Edición de lunes a viernes.">
+<title>Resumen de Prensa Chile</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --paper: #f2eee1;
+    --paper-2: #e9e1cc;
+    --paper-3: #ddd2b3;
+    --ink: #211d16;
+    --ink-soft: #5c5643;
+    --ink-faint: #8b836b;
+    --oxblood: #7c1f2b;
+    --oxblood-deep: #5a1420;
+    --oxblood-tint: #f4e2e0;
+    --navy: #1d2c46;
+    --navy-soft: #3d5075;
+    --navy-tint: #e3e6ee;
+    --forest: #2c5c41;
+    --forest-tint: #e1ebe3;
+    --line: #c7b998;
+    --line-soft: #dcd2b4;
+    --shadow: rgba(33, 29, 22, 0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #17140f;
+      --paper-2: #211c14;
+      --paper-3: #2b2419;
+      --ink: #ece4d1;
+      --ink-soft: #b8ad91;
+      --ink-faint: #8a8067;
+      --oxblood: #e0818c;
+      --oxblood-deep: #ec9aa3;
+      --oxblood-tint: #3a2024;
+      --navy: #90aede;
+      --navy-soft: #6f8dc0;
+      --navy-tint: #1e2636;
+      --forest: #7fb494;
+      --forest-tint: #1c2b21;
+      --line: #4a4230;
+      --line-soft: #332c1f;
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #17140f;
+    --paper-2: #211c14;
+    --paper-3: #2b2419;
+    --ink: #ece4d1;
+    --ink-soft: #b8ad91;
+    --ink-faint: #8a8067;
+    --oxblood: #e0818c;
+    --oxblood-deep: #ec9aa3;
+    --oxblood-tint: #3a2024;
+    --navy: #90aede;
+    --navy-soft: #6f8dc0;
+    --navy-tint: #1e2636;
+    --forest: #7fb494;
+    --forest-tint: #1c2b21;
+    --line: #4a4230;
+    --line-soft: #332c1f;
+    --shadow: rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper-3);
+    color: var(--ink);
+    font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2.5rem 1.75rem 3.5rem;
+    background: var(--paper);
+  }
+
+  a { color: var(--navy); text-decoration-color: var(--line); text-underline-offset: 2px; }
+  a:hover { color: var(--oxblood); text-decoration-color: var(--oxblood); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+
+  /* ---------- Masthead ---------- */
+  .ear {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.9rem;
+  }
+
+  .masthead { text-align: center; }
+
+  .masthead .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin-bottom: 0.6rem;
+  }
+
+  .title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-optical-sizing: auto;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .dateline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .dateline .edition { color: var(--oxblood); font-weight: 600; }
+  .dateline .divider { color: var(--line); }
+
+  .rule-thick {
+    height: 4px;
+    background: var(--ink);
+    margin: 1.4rem 0 0.35rem;
+  }
+  .rule-thin {
+    height: 1px;
+    background: var(--line);
+    margin: 0.35rem 0 0;
+  }
+  .rule-hair {
+    height: 1px;
+    background: var(--line-soft);
+  }
+
+  /* ---------- Lead ---------- */
+  .lead {
+    padding: 1.6rem 0 1.2rem;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .lead p {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .dropcap {
+    float: left;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: 3.6rem;
+    line-height: 0.8;
+    padding: 0.1rem 0.35rem 0 0;
+    color: var(--oxblood);
+  }
+
+  /* ---------- Layout ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 0 2.75rem;
+    margin-top: 1.8rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; gap: 2.25rem 0; }
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin: 0 0 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  /* ---------- Story cards ---------- */
+  .stories { min-width: 0; }
+  .story + .story { margin-top: 1.9rem; padding-top: 1.9rem; border-top: 1px solid var(--line); }
+
+  .story .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  .story h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    line-height: 1.25;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .story ol {
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .story li {
+    font-size: 0.98rem;
+    line-height: 1.58;
+    color: var(--ink-soft);
+    padding-left: 0.15rem;
+  }
+  .story li::marker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--oxblood);
+    font-weight: 600;
+  }
+  .story li a { color: var(--navy); font-weight: 600; }
+  .story li strong { color: var(--ink); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    color: var(--navy);
+    background: var(--navy-tint);
+    border: 1px solid var(--line);
+    padding: 0.28rem 0.6rem;
+    border-radius: 3px;
+    text-decoration: none;
+  }
+  .chip:hover { background: var(--oxblood-tint); border-color: var(--oxblood); color: var(--oxblood-deep); }
+
+  /* ---------- Sidebar briefs ---------- */
+  .sidebar { display: flex; flex-direction: column; gap: 2.2rem; }
+  .briefs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .brief { padding: 0.95rem 0; border-bottom: 1px solid var(--line-soft); }
+  .brief:first-child { padding-top: 0; }
+  .brief:last-child { border-bottom: none; }
+
+  .brief .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .brief a.headline {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    line-height: 1.32;
+    color: var(--ink);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.35rem;
+    text-wrap: balance;
+  }
+  .brief a.headline:hover { color: var(--oxblood); }
+  .brief p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ---------- Pulso Social ---------- */
+  .pulse-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .pulse-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+
+  .sentiment-strip {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin-bottom: 1.9rem;
+    flex-wrap: wrap;
+  }
+  .sentiment-bar {
+    flex: 1 1 260px;
+    max-width: 420px;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid var(--line);
+  }
+  .sentiment-bar span { display: block; height: 100%; }
+  .seg-neg { background: var(--oxblood); }
+  .seg-neu { background: var(--line-soft); }
+  .seg-fav { background: var(--forest); }
+  .sentiment-legend {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+  }
+  .sentiment-legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.35rem; }
+  .sentiment-legend .dot.neg { background: var(--oxblood); }
+  .sentiment-legend .dot.neu { background: var(--line-soft); border: 1px solid var(--line); }
+  .sentiment-legend .dot.fav { background: var(--forest); }
+
+  .pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .pulse-grid { grid-template-columns: 1fr; }
+  }
+  .pulse-card { min-width: 0; }
+  .pulse-card .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--forest);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .pulse-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.08rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+  }
+  .pulse-card h4 a { color: inherit; text-decoration: none; }
+  .pulse-card h4 a:hover { color: var(--oxblood); }
+  .pulse-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .pulse-card blockquote {
+    margin: 0.55rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--line);
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- Pensamiento y humanidades (Ethic) ---------- */
+  .thought-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .thought-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+  .thought-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .thought-grid { grid-template-columns: 1fr; }
+  }
+  .thought-card { min-width: 0; }
+  .thought-card .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .thought-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .thought-card h4 a { color: inherit; text-decoration: none; }
+  .thought-card h4 a:hover { color: var(--oxblood); }
+  .thought-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .thought-card blockquote {
+    margin: 0.6rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--oxblood);
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    margin-top: 2.75rem;
+    padding-top: 1.4rem;
+    border-top: 4px solid var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .next-edition {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--oxblood-deep);
+  }
+  .colophon {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.65;
+    color: var(--ink-faint);
+    max-width: 640px;
+  }
+  .colophon .sources-list { color: var(--ink-soft); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chip, .brief a.headline, a { transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ear">
+    <span>Edición chilena · circulación digital</span>
+    <span>Publicación de lunes a viernes</span>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">Prensa nacional en contraste</div>
+    <h1 class="title">Resumen de Prensa Chile</h1>
+    <div class="dateline">
+      <span class="edition">Edición N.º 58</span>
+      <span class="divider">·</span>
+      <span class="date">Viernes 18 de diciembre de 2026</span>
+      <span class="divider">·</span>
+      <span>16 medios monitoreados</span>
+    </div>
+  </header>
+
+  <div class="rule-thick"></div>
+  <div class="rule-thin"></div>
+
+  <section class="lead">
+    <p><span class="dropcap">K</span>ast concretó esta mañana su cuarto cambio de gabinete: Diego Schalper llega a Trabajo, Guillermo Ramírez a Energía y Ximena Rincón a Economía, con molestia abierta en Republicanos. Tomás Rau se fue hablando de «diferencias de criterio» con Hacienda. La SMA formuló tres cargos contra Anglo American por Los Bronces, uno de ellos gravísimo, y llevó el caso a la Fiscalía.</p>
+  </section>
+
+  <div class="grid">
+    <section class="stories">
+      <h2 class="section-label">Noticias cruzadas</h2>
+      <article class="story">
+        <div class="kicker">Gobierno — cuarto cambio de gabinete</div>
+        <h3>Kast suma a Schalper y Ramírez, mueve a Rincón a Economía y responde a Republicanos: «Este es un gobierno de todos los chilenos»</h3>
+        <ol>
+          <li><strong>Los cambios.</strong> Radio U. de Chile resume el ajuste: Schalper (RN) reemplaza a Tomás Rau en Trabajo, Ramírez (presidente de la UDI) llega a Energía, Rincón pasa a Economía y Daniel Mas se queda solo con Minería. Kast dijo que no los llamó «para equilibrar una mesa ni para repartir cargos».</li>
+          <li><strong>El malestar republicano.</strong> El Mostrador publicó los chats internos del partido del Presidente: «Estamos autodestruyéndonos», escribió un dirigente. El secretario general, Vicente Bruna, admitió: «Este no es un gobierno republicano». El Dínamo y El Mostrador titulan con la respuesta de Kast, que además reconoció: «Hemos avanzado, pero no lo suficiente».</li>
+          <li><strong>La lectura política.</strong> Para El Mostrador, Kast «politiza» el gabinete para ordenar a los díscolos de RN y la UDI y ponerle contrapeso a Jorge Quiroz. El mismo medio advierte un efecto inmediato: el oficialismo baja de 75 a 73 diputados hasta que lleguen los reemplazos, justo antes de votar el lunes el reajuste y el IFE para cesantes.</li>
+          <li><strong>Las primeras palabras.</strong> El Dínamo recoge a Schalper: «si le va bien al gobierno, le va bien a Chile». Ramírez reconoció que «el país atraviesa un momento difícil». Según Radio U. de Chile, Schalper deberá presentar el lunes una agenda laboral y social.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://radio.uchile.cl/2026/12/18/presidente-kast-defiende-cambio-de-gabinete-este-es-un-gobierno-de-todos-los-chilenos-no-de-uno-u-otro-partido/" target="_blank" rel="noopener">Radio U. de Chile ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/sin-editar/2026/12/17/arde-el-chat-republicano-ante-el-cambio-de-gabinete-estamos-autodestruyendonos/" target="_blank" rel="noopener">El Mostrador (chats) ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/18/kast-responde-a-republicanos-este-es-un-gobierno-de-todos-los-chilenos-no-de-uno-u-otro-partido" target="_blank" rel="noopener">El Mostrador (Kast) ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/17/kast-politiza-el-gabinete-para-evita-discolaje-rn-udi-y-ponerle-contrapeso-a-quiroz/" target="_blank" rel="noopener">El Mostrador (análisis) ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/17/del-congreso-al-gabinete-los-dos-votos-que-podrian-complicar-a-quiroz/" target="_blank" rel="noopener">El Mostrador (votos) ↗</a>
+          <a class="chip" href="https://www.eldinamo.cl/politica/2026/12/18/kast-envio-recado-a-republicanos-tras-cambio-de-gabinete-este-es-el-gobierno-de-todos-los-chilenos-no-de-uno-u-otro-partido" target="_blank" rel="noopener">El Dínamo ↗</a>
+          <a class="chip" href="https://www.eldinamo.cl/politica/2026/12/18/las-primeras-declaraciones-de-schalper-y-ramirez-tras-su-llegada-al-gabinete-de-kast" target="_blank" rel="noopener">El Dínamo (ministros) ↗</a>
+          <a class="chip" href="https://biobiochile.cl/noticias/nacional/chile/2026/12/18/en-vivo-kast-realiza-su-cuarto-cambio-de-gabinete-en-menos-de-9-meses-de-gobierno.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Economía — la salida de Rau</div>
+        <h3>Rau deja Trabajo por «diferencias de criterio» con Hacienda, y la oposición y Marcel apuntan al plan económico</h3>
+        <ol>
+          <li><strong>Lo que dijo Rau.</strong> BioBioChile reproduce su declaración: habló de diferencias «respecto de decisiones y prioridades de política económica y presupuestaria», y de que «el país atraviesa una recesión». Contó que había renunciado semanas antes y se retiró sin responder preguntas.</li>
+          <li><strong>El destinatario.</strong> El Mostrador lo llama «un último dardo a Quiroz». BioBioChile precisa que las diferencias eran sobre las proyecciones de desempleo y los recursos fiscales disponibles, con una tasa de 10% y más de un millón de personas sin trabajo. Su proyecto de diez medidas de empleo no alcanzó a ingresar.</li>
+          <li><strong>La crítica económica.</strong> En El Dínamo, el exministro de Hacienda Mario Marcel dice que lo anunciado es «muy marginal para la magnitud del desafío» y pide un plan de corto plazo.</li>
+          <li><strong>La crítica política.</strong> La presidenta del PS, Paulina Vodanovic, dice en El Dínamo que quien manda es Hacienda y que ve «un Presidente bastante poco dado a las soluciones y más bien dado a las explicaciones».</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/17/kast-remueve-a-tomas-rau-del-ministerio-del-trabajo-en-medio-de-crisis-por-desempleo.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/17/rau-deja-el-ministerio-del-trabajo-con-un-ultimo-dardo-a-quiroz-por-diferencias-economicas/" target="_blank" rel="noopener">El Mostrador ↗</a>
+          <a class="chip" href="https://www.eldinamo.cl/economia/2026/12/17/marcel-y-plan-de-la-moneda-para-contener-crisis-es-muy-marginal-para-la-magnitud-del-desafio-que-se-tiene/" target="_blank" rel="noopener">El Dínamo (Marcel) ↗</a>
+          <a class="chip" href="https://www.eldinamo.cl/politica/2026/12/17/vemos-a-un-presidente-bastante-poco-dado-a-las-soluciones-paulina-vodanovic-evaluo-primeros-nueve-meses-de-kast" target="_blank" rel="noopener">El Dínamo (Vodanovic) ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Medio ambiente — el Mapocho y Los Bronces</div>
+        <h3>La SMA formula tres cargos contra Anglo American, uno gravísimo por informar tarde la emergencia, y deriva el caso a la Fiscalía</h3>
+        <ol>
+          <li><strong>Los cargos.</strong> CNN Chile los detalla: uno grave, por no aplicar las medidas para evitar descargas, con daño a la calidad del agua del estero San Francisco; uno gravísimo, por un reporte «tardío e incompleto» de la contingencia del 27 de noviembre; y uno leve, por el monitoreo en línea del tranque Pérez Caldera.</li>
+          <li><strong>Qué arriesga.</strong> Según CNN Chile, la suma teórica llega a 16.000 UTA, unos US$ 13,8 millones, además de una posible clausura o la revocación del permiso ambiental. La empresa no puede ofrecer un programa de cumplimiento porque firmó uno hace menos de tres años, y tiene 15 días hábiles para sus descargos.</li>
+          <li><strong>La defensa.</strong> Diario Financiero titula que la minera «insiste que informó a tiempo». En CNN Chile, Anglo American dice que avisó el 25 de noviembre, habla de «condiciones climáticas excepcionales» y asegura que las mediciones recientes muestran «una evolución favorable».</li>
+          <li><strong>El agua potable.</strong> BioBioChile informa que la PDI hizo diligencias en una planta de Aguas Cordillera, filial de Aguas Andinas. En una columna en CIPER, el geólogo Ayaz Azam recuerda que el río llegó a 7 mg/l de manganeso, cuando esas plantas toleran 0,6, y que el permiso de 2007 nunca evaluó ese metal.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.cnnchile.com/pais/los-bronces-sma-formula-tres-cargos-contra-anglo-american-por-descargas-al-estero-san-francisco-que-habrian-provocado-dano-ambiental/" target="_blank" rel="noopener">CNN Chile ↗</a>
+          <a class="chip" href="https://www.cnnchile.com/pais/anglo-american-cargos-sma-manejo-emergencia-los-bronces/" target="_blank" rel="noopener">CNN Chile (respuesta) ↗</a>
+          <a class="chip" href="https://www.df.cl/empresas/medio-ambiente/sma-formula-cargos-gravisimos-contra-anglo-american-por-contaminacion-del" target="_blank" rel="noopener">Diario Financiero ↗</a>
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/17/pdi-realiza-diligencias-en-planta-de-aguas-andinas-por-contaminacion-en-rio-mapocho.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+          <a class="chip" href="https://www.ciperchile.cl/2026/12/17/los-bronces-lo-que-la-rca-permitia-y-lo-que-realmente-ocurrio/" target="_blank" rel="noopener">CIPER (columna) ↗</a>
+          <a class="chip" href="https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/los-bronces-sma-formulo-tres-cargos-contra-anglo-american-y-lleva-el/2026-12-17/140453.html" target="_blank" rel="noopener">Cooperativa ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Partidos — la directiva de la UDI</div>
+        <h3>La UDI pierde a su presidente en el gabinete mientras la lista de Longueira, sin rivales, queda en duda por el caso SQM</h3>
+        <ol>
+          <li><strong>Lista única.</strong> El Dínamo informó que Constanza Hube y Gustavo Sanhueza se bajaron por falta de un «acuerdo de unidad». Así, la dupla de Jorge Alessandri y Pablo Longueira quedó sin competencia.</li>
+          <li><strong>El fallo.</strong> El Mostrador describe cómo la anulación de la absolución de Longueira en el caso SQM «sacude a la UDI» a horas del cierre de listas. En CNN Chile, Sanhueza sostiene que «una persona acusada no puede pertenecer a la directiva de ningún partido» y que el Tribunal Supremo debe resolverlo antes del lunes.</li>
+          <li><strong>El vacío.</strong> Mientras tanto, Ramírez, quien presidía el partido, dejó su escaño para entrar a Energía, según Radio U. de Chile. El cambio de directiva coincide con la llegada de la UDI con más peso al Gobierno.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.eldinamo.cl/politica/2026/12/16/longueira-y-alessandri-comandaran-a-la-udi-lista-de-hube-y-sanhueza-se-bajo-ante-falta-de-acuerdo-de-unidad/" target="_blank" rel="noopener">El Dínamo ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/17/caso-sqm-nuevo-juicio-a-longueira-sacude-a-la-udi-a-doce-horas-del-cierre-de-listas/" target="_blank" rel="noopener">El Mostrador ↗</a>
+          <a class="chip" href="https://www.cnnchile.com/lodijeronencnn/senador-sanhueza-tras-fallo-por-caso-sqm-que-anula-absolucion-de-longueira-una-persona-acusada-no-puede-pertenecer-a-la-directiva-de-ningun-partido/" target="_blank" rel="noopener">CNN Chile ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/18/presidente-kast-defiende-cambio-de-gabinete-este-es-un-gobierno-de-todos-los-chilenos-no-de-uno-u-otro-partido/" target="_blank" rel="noopener">Radio U. de Chile ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Fiscalización — la campaña de la Conaf</div>
+        <h3>La Contraloría pide a la Conaf los respaldos de su campaña hecha con inteligencia artificial, y la cifra del contrato crece</h3>
+        <ol>
+          <li><strong>Qué pide.</strong> BioBioChile y El Dínamo coinciden: la Contraloría dio diez días hábiles para entregar contrataciones, informes, aprobaciones y pagos de la campaña «Juntos pongamos un alto al fuego».</li>
+          <li><strong>El monto.</strong> El video costó $60 millones, según la Conaf. Pero las dos notas agregan que el contrato con Agencia Fauna SpA tiene un presupuesto base de $811,8 millones por periodo, y BioBioChile precisa que fue renovado de forma anticipada en octubre, por un total de $1.623,6 millones.</li>
+          <li><strong>Lo que falta.</strong> Ninguna de las dos notas incluye una respuesta pública de la Conaf o del Gobierno, ni dice quién pidió la revisión.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/17/contraloria-pide-informacion-a-conaf-por-polemica-campana-creada-con-inteligencia-artificial.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+          <a class="chip" href="https://www.eldinamo.cl/pais/2026/12/17/campana-de-conaf-creada-con-ia-llega-a-contraloria-organismo-exige-explicaciones-en-10-dias/" target="_blank" rel="noopener">El Dínamo ↗</a>
+        </div>
+      </article>
+
+    </section>
+
+    <aside class="sidebar">
+      <section class="briefs">
+        <h2 class="section-label">Innovación &amp; Startups</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">Diario Financiero (DF Lab, 15 dic)</span>
+            <a class="headline" href="https://www.df.cl/df-lab/innovacion-y-startups/doctor911-busca-escalar-su-clinica-digital-con-ia-de-salud-preventiva-y-de" target="_blank" rel="noopener">Doctor911 busca escalar su clínica digital con IA de salud preventiva y de urgencia en Chile y la región</a>
+            <p>Supera los 100 mil pacientes y prepara un piloto con una red clínica en enero. Datos tomados de un resumen que cita la nota de DF.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">La Tercera (Emprendimiento, 16 dic)</span>
+            <a class="headline" href="https://www.latercera.com/emprendimiento/noticia/startup-chilena-usa-inteligencia-artificial-para-ampliar-el-acceso-al-outplacement-y-facilitar-la-reinsercion-laboral/" target="_blank" rel="noopener">Startup chilena usa inteligencia artificial para ampliar el acceso al outplacement y facilitar la reinserción laboral</a>
+            <p>REDI prepara a personas despedidas para buscar empleo; suma 25 mil usuarios y empezó a operar en Perú. No es un medio monitoreado.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Diario Financiero (DF Lab Opinión, 14 dic)</span>
+            <a class="headline" href="https://www.df.cl/df-lab-opinion-mirar-chile-en-singapur" target="_blank" rel="noopener">Mirar Chile en Singapur</a>
+            <p>Columna que compara el ecosistema emprendedor chileno con el de Singapur. Se leyó solo en el listado de DF Lab.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="briefs">
+        <h2 class="section-label">Investigación &amp; Transparencia</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">CIPER (Radar, 15 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/15/radar-15-12-26/" target="_blank" rel="noopener">Comisión Investigadora del Caso Cerimedo cierra sin informe final; Quiroz dice que el IFE para cesantes es inconstitucional</a>
+            <p>El resumen de CIPER también recoge el alza de la tasa de política monetaria. Se leyó solo el titular.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Mostrador (17 dic)</span>
+            <a class="headline" href="https://www.elmostrador.cl/noticias/sin-editar/2026/12/17/arde-el-chat-republicano-ante-el-cambio-de-gabinete-estamos-autodestruyendonos/" target="_blank" rel="noopener">Arde el chat republicano ante el cambio de gabinete: «Estamos autodestruyéndonos»</a>
+            <p>Los mensajes internos de dirigentes del partido de Kast, revelados antes por The Clinic, muestran el costo político del ajuste.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Reportea (15 dic)</span>
+            <a class="headline" href="https://reportea.cl/2026/12/15/telefonazo-a-pinera-el-desconocido-rol-de-evelyn-matthei-en-el-nombramiento-de-la-exministra-veronica-sabaj/" target="_blank" rel="noopener">¿Telefonazo a Piñera? El desconocido rol de Evelyn Matthei en el nombramiento de la exministra Verónica Sabaj</a>
+            <p>Sigue siendo la pieza más reciente que se encontró del medio; ya apareció en ediciones anteriores.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="briefs">
+        <h2 class="section-label">Pensamiento &amp; Opinión</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">CIPER (Columna, 18 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/18/menos-alumnos-mas-planificacion-lo-que-chile-puede-aprender-de-otros-paises/" target="_blank" rel="noopener">Menos alumnos, más planificación: lo que Chile puede aprender de otros países</a>
+            <p>Investigadores del CIAE estiman más de 1,5 millones de cupos escolares vacíos hacia 2035, y piden planificar el ajuste con las comunidades.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">BioBioChile (Columna, 17 dic)</span>
+            <a class="headline" href="https://www.biobiochile.cl/noticias/opinion/columnas-bbcl/2026/12/17/cerrar-tvn-para-salvar-la-television-publica.shtml" target="_blank" rel="noopener">Cerrar TVN para salvar la televisión pública</a>
+            <p>Luis Breull, exdirector de Fiscalización del CNTV, sostiene que inyectar capital sin reestructurar solo prolongaría las pérdidas.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Mostrador (Columna, 17 dic)</span>
+            <a class="headline" href="https://www.elmostrador.cl/noticias/opinion/columnas/2026/12/17/canonazos-en-la-moneda-contra-la-libertad-de-prensa/" target="_blank" rel="noopener">Cañonazos en La Moneda contra la libertad de prensa</a>
+            <p>Pide revocar la prohibición de acceso de periodistas al Patio de los Cañones. La página no muestra una firma clara.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">CIPER (Columna, 17 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/17/los-bronces-lo-que-la-rca-permitia-y-lo-que-realmente-ocurrio/" target="_blank" rel="noopener">Los Bronces: lo que la RCA permitía y lo que realmente ocurrió</a>
+            <p>El geólogo Ayaz Azam (USACH) concluye que el permiso solo admitía descargas excepcionales y con condiciones que no se cumplieron.</p>
+          </li>
+        </ul>
+      </section>
+
+    </aside>
+  </div>
+
+  <section class="pulse-section">
+    <h2 class="section-label">Pulso social — cómo reacciona la conversación pública</h2>
+    <p class="pulse-intro">El cambio de gabinete llega con el Gobierno en su punto más bajo en las encuestas y con la economía y el empleo como la gran demanda. Las mediciones son de antes del ajuste; la primera lectura de cómo se recibe llegará con los sondeos del fin de semana. Lo que sí se vio esta semana fue la reacción dentro del propio oficialismo.</p>
+
+    <div class="sentiment-strip">
+      <div class="sentiment-bar" role="img" aria-label="Cadem (13 de diciembre de 2026): 22% aprueba la gestión de Kast, 5% otras respuestas, 73% desaprueba">
+        <span class="seg-fav" style="width:22%"></span>
+        <span class="seg-neu" style="width:5%"></span>
+        <span class="seg-neg" style="width:73%"></span>
+      </div>
+      <div class="sentiment-legend">
+        <span><span class="dot fav"></span>Aprueba (Cadem) — 22%</span>
+        <span><span class="dot neu"></span>Otras respuestas — 5%</span>
+        <span><span class="dot neg"></span>Desaprueba — 73%</span>
+      </div>
+    </div>
+
+    <div class="pulse-grid">
+      <div class="pulse-card">
+        <span class="outlet">BioBioChile · Cadem (13 dic)</span>
+        <h4><a href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/13/cadem-aprobacion-de-kast-cae-7-puntos-y-llega-a-22-su-nivel-mas-bajo-a-un-ano-de-su-eleccion.shtml" target="_blank" rel="noopener">Cadem: aprobación de Kast cae 7 puntos y llega a 22%, su nivel más bajo a un año de su elección</a></h4>
+        <p>El dato que pesa sobre el ajuste: el gabinete tenía 34% de aprobación y 53% de rechazo. El 77% quiere que en 2027 el Gobierno se concentre en economía y empleo. La nota no informa la muestra.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">Emol · Criteria (6 dic)</span>
+        <h4><a href="https://www.emol.com/noticias/Nacional/2026/12/06/1219221/criteria-kast-encuesta-aprobacion-presidencial.html" target="_blank" rel="noopener">Criteria: Aprobación al Presidente Kast cae cuatro puntos y alcanza el 22%</a></h4>
+        <p>El 77% cree que hoy es más difícil encontrar trabajo o mejorar el que tiene que hace seis meses, y el 75% ve peor la economía del país. La nota no informa la muestra.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">BioBioChile · reacción en el oficialismo (17 dic)</span>
+        <h4><a href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/17/estamos-autodestruyendonos-chats-de-republicanos-por-refuerzo-de-chile-vamos-al-gabinete.shtml" target="_blank" rel="noopener">«Estamos autodestruyéndonos»: Chats de republicanos por refuerzo de Chile Vamos al gabinete</a></h4>
+        <p>La molestia de las bases del partido del Presidente se conoció por mensajes filtrados, no por una medición. Kast la reconoció hoy en su discurso.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="thought-section" id="pensamiento">
+    <h2 class="section-label">Pensamiento y humanidades — ideas de Ethic</h2>
+    <p class="thought-intro">Una pausa del ruido de la coyuntura: cuatro lecturas de Ethic, la revista española de pensamiento, sobre la filosofía como tarea de todos, el juicio moral sobre el propio bando, cómo decidir en la incertidumbre y la obsesión por la mejor versión de uno mismo. No son prensa chilena; son ideas para leer con calma.</p>
+
+    <div class="thought-grid">
+      <div class="thought-card">
+        <span class="kicker">Pensamiento · Javier Gomá · sin fecha visible</span>
+        <h4><a href="https://ethic.es/todos-somos-filosofos" target="_blank" rel="noopener">Todos somos filósofos (y no podemos dejar de serlo)</a></h4>
+        <p>Para Gomá, interpretar la vida es algo que hacen todas las personas, por lo que la filosofía no es exclusiva de quienes escriben libros. La vida humana es un problema sin solución, entre la dignidad del origen y la indignidad del destino, y por eso todos necesitan filosofía.</p>
+        <blockquote>«los seres humanos no podemos vivir sin interpretar»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Pensamiento · Arantza García · 9 dic 2026</span>
+        <h4><a href="https://ethic.es/simone-weil-carta-georges-bernanos" target="_blank" rel="noopener">Simone Weil y la carta a Georges Bernanos</a></h4>
+        <p>Tras ver ejecuciones entre milicianos republicanos en la guerra civil española, Weil se sintió moralmente más cerca de Bernanos, que denunció los crímenes de su propio bando, que de sus compañeros. La carta muestra que ninguna causa exime de juzgar la violencia de los aliados.</p>
+        <blockquote>«ninguna convicción política debería eximirnos de juzgar los actos cometidos en su nombre»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Pensamiento · Ethosfera · 14 dic 2026</span>
+        <h4><a href="https://ethic.es/decidir-bajo-presion-incertidumbre" target="_blank" rel="noopener">Decidir bien bajo presión e incertidumbre</a></h4>
+        <p>Decidir bien no garantiza acertar, pero sí decidir con criterio: saber qué valores guían, apoyarse en quienes pensaron antes y dejar abierta la posibilidad de rectificar. El texto, que recurre a Aristóteles, Kant, Mill y Platón, pide además no decidir en soledad y escuchar a quien discrepa.</p>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Sociedad · Juan Ángel Asensio · 15 dic 2026</span>
+        <h4><a href="https://ethic.es/no-quiero-estar-prime" target="_blank" rel="noopener">Yo no quiero estar en mi 'prime'</a></h4>
+        <p>La obsesión por alcanzar la «mejor versión» de uno mismo convierte la vida en una carrera constante, cuando cada etapa tiene su propio ritmo. Aceptar el paso del tiempo y renunciar a la idea de una cima permite un bienestar más flexible.</p>
+        <blockquote>«la vida recupera parte de su carácter imprevisible»</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="next-edition">Próxima edición: lunes 21 de diciembre de 2026</div>
+    <div class="colophon">
+      Fuentes monitoreadas: <span class="sources-list">Radio U. de Chile · Diario Financiero · CIPER Chile · Interferencia · Ethic · El Mostrador · BioBioChile · El Ciudadano · CEP Chile · El Desconcierto · Emol · El Dínamo · Reportea · CNN Chile · 24 Horas · Publimetro</span>. Curaduría y síntesis comparativa generadas automáticamente a partir de la prensa pública del día. La lectura directa de las portadas configuradas volvió a quedar sin el permiso que pide la sesión. Se llegó a los medios por enlaces de búsqueda, que a veces entregan copias guardadas de horas antes. Así se leyeron la portada de Ethic y el listado de DF Lab. De Radio U. de Chile, El Mostrador, BioBioChile, El Dínamo, CNN Chile, CIPER y Emol se leyeron notas individuales. La nota de Diario Financiero sobre los cargos a Anglo American y la de DF Lab sobre Doctor911 no se pudieron abrir y se citan por su titular y por un resumen que cita a DF. De Interferencia, El Ciudadano, El Desconcierto, CEP Chile, 24 Horas y Publimetro no se encontraron novedades que se usaran hoy. La Tercera, Cooperativa y T13 no son fuentes monitoreadas; se usaron para completar datos puntuales. El cierre fue cerca de las 11:00. Pulso social usa Cadem y Criteria, ambas anteriores al cambio de gabinete. De las cuatro piezas de Ethic, abiertas una por una, la de Gomá no muestra fecha de publicación (la página indica una modificación en marzo de 2026); en la de Weil y en la de Asensio, los metadatos atribuyen la autoría a otra persona y se usó la firma visible.
+    </div>
+  </footer>
+
+</div>
+
+
+</body>
+</html>
