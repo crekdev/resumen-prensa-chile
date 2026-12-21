@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Resumen diario de prensa chilena: noticias cruzadas entre 16 medios, contraste de enfoques y pulso social. Edición de lunes a viernes.">
+<title>Resumen de Prensa Chile</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --paper: #f2eee1;
+    --paper-2: #e9e1cc;
+    --paper-3: #ddd2b3;
+    --ink: #211d16;
+    --ink-soft: #5c5643;
+    --ink-faint: #8b836b;
+    --oxblood: #7c1f2b;
+    --oxblood-deep: #5a1420;
+    --oxblood-tint: #f4e2e0;
+    --navy: #1d2c46;
+    --navy-soft: #3d5075;
+    --navy-tint: #e3e6ee;
+    --forest: #2c5c41;
+    --forest-tint: #e1ebe3;
+    --line: #c7b998;
+    --line-soft: #dcd2b4;
+    --shadow: rgba(33, 29, 22, 0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #17140f;
+      --paper-2: #211c14;
+      --paper-3: #2b2419;
+      --ink: #ece4d1;
+      --ink-soft: #b8ad91;
+      --ink-faint: #8a8067;
+      --oxblood: #e0818c;
+      --oxblood-deep: #ec9aa3;
+      --oxblood-tint: #3a2024;
+      --navy: #90aede;
+      --navy-soft: #6f8dc0;
+      --navy-tint: #1e2636;
+      --forest: #7fb494;
+      --forest-tint: #1c2b21;
+      --line: #4a4230;
+      --line-soft: #332c1f;
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #17140f;
+    --paper-2: #211c14;
+    --paper-3: #2b2419;
+    --ink: #ece4d1;
+    --ink-soft: #b8ad91;
+    --ink-faint: #8a8067;
+    --oxblood: #e0818c;
+    --oxblood-deep: #ec9aa3;
+    --oxblood-tint: #3a2024;
+    --navy: #90aede;
+    --navy-soft: #6f8dc0;
+    --navy-tint: #1e2636;
+    --forest: #7fb494;
+    --forest-tint: #1c2b21;
+    --line: #4a4230;
+    --line-soft: #332c1f;
+    --shadow: rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper-3);
+    color: var(--ink);
+    font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2.5rem 1.75rem 3.5rem;
+    background: var(--paper);
+  }
+
+  a { color: var(--navy); text-decoration-color: var(--line); text-underline-offset: 2px; }
+  a:hover { color: var(--oxblood); text-decoration-color: var(--oxblood); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+
+  /* ---------- Masthead ---------- */
+  .ear {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.9rem;
+  }
+
+  .masthead { text-align: center; }
+
+  .masthead .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin-bottom: 0.6rem;
+  }
+
+  .title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-optical-sizing: auto;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .dateline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .dateline .edition { color: var(--oxblood); font-weight: 600; }
+  .dateline .divider { color: var(--line); }
+
+  .rule-thick {
+    height: 4px;
+    background: var(--ink);
+    margin: 1.4rem 0 0.35rem;
+  }
+  .rule-thin {
+    height: 1px;
+    background: var(--line);
+    margin: 0.35rem 0 0;
+  }
+  .rule-hair {
+    height: 1px;
+    background: var(--line-soft);
+  }
+
+  /* ---------- Lead ---------- */
+  .lead {
+    padding: 1.6rem 0 1.2rem;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .lead p {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .dropcap {
+    float: left;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: 3.6rem;
+    line-height: 0.8;
+    padding: 0.1rem 0.35rem 0 0;
+    color: var(--oxblood);
+  }
+
+  /* ---------- Layout ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 0 2.75rem;
+    margin-top: 1.8rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; gap: 2.25rem 0; }
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin: 0 0 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  /* ---------- Story cards ---------- */
+  .stories { min-width: 0; }
+  .story + .story { margin-top: 1.9rem; padding-top: 1.9rem; border-top: 1px solid var(--line); }
+
+  .story .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  .story h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    line-height: 1.25;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .story ol {
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .story li {
+    font-size: 0.98rem;
+    line-height: 1.58;
+    color: var(--ink-soft);
+    padding-left: 0.15rem;
+  }
+  .story li::marker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--oxblood);
+    font-weight: 600;
+  }
+  .story li a { color: var(--navy); font-weight: 600; }
+  .story li strong { color: var(--ink); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    color: var(--navy);
+    background: var(--navy-tint);
+    border: 1px solid var(--line);
+    padding: 0.28rem 0.6rem;
+    border-radius: 3px;
+    text-decoration: none;
+  }
+  .chip:hover { background: var(--oxblood-tint); border-color: var(--oxblood); color: var(--oxblood-deep); }
+
+  /* ---------- Sidebar briefs ---------- */
+  .sidebar { display: flex; flex-direction: column; gap: 2.2rem; }
+  .briefs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .brief { padding: 0.95rem 0; border-bottom: 1px solid var(--line-soft); }
+  .brief:first-child { padding-top: 0; }
+  .brief:last-child { border-bottom: none; }
+
+  .brief .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .brief a.headline {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    line-height: 1.32;
+    color: var(--ink);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.35rem;
+    text-wrap: balance;
+  }
+  .brief a.headline:hover { color: var(--oxblood); }
+  .brief p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ---------- Pulso Social ---------- */
+  .pulse-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .pulse-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+
+  .sentiment-strip {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin-bottom: 1.9rem;
+    flex-wrap: wrap;
+  }
+  .sentiment-bar {
+    flex: 1 1 260px;
+    max-width: 420px;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid var(--line);
+  }
+  .sentiment-bar span { display: block; height: 100%; }
+  .seg-neg { background: var(--oxblood); }
+  .seg-neu { background: var(--line-soft); }
+  .seg-fav { background: var(--forest); }
+  .sentiment-legend {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+  }
+  .sentiment-legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.35rem; }
+  .sentiment-legend .dot.neg { background: var(--oxblood); }
+  .sentiment-legend .dot.neu { background: var(--line-soft); border: 1px solid var(--line); }
+  .sentiment-legend .dot.fav { background: var(--forest); }
+
+  .pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .pulse-grid { grid-template-columns: 1fr; }
+  }
+  .pulse-card { min-width: 0; }
+  .pulse-card .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--forest);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .pulse-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.08rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+  }
+  .pulse-card h4 a { color: inherit; text-decoration: none; }
+  .pulse-card h4 a:hover { color: var(--oxblood); }
+  .pulse-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .pulse-card blockquote {
+    margin: 0.55rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--line);
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- Pensamiento y humanidades (Ethic) ---------- */
+  .thought-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .thought-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+  .thought-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .thought-grid { grid-template-columns: 1fr; }
+  }
+  .thought-card { min-width: 0; }
+  .thought-card .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .thought-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .thought-card h4 a { color: inherit; text-decoration: none; }
+  .thought-card h4 a:hover { color: var(--oxblood); }
+  .thought-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .thought-card blockquote {
+    margin: 0.6rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--oxblood);
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    margin-top: 2.75rem;
+    padding-top: 1.4rem;
+    border-top: 4px solid var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .next-edition {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--oxblood-deep);
+  }
+  .colophon {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.65;
+    color: var(--ink-faint);
+    max-width: 640px;
+  }
+  .colophon .sources-list { color: var(--ink-soft); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chip, .brief a.headline, a { transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ear">
+    <span>Edición chilena · circulación digital</span>
+    <span>Publicación de lunes a viernes</span>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">Prensa nacional en contraste</div>
+    <h1 class="title">Resumen de Prensa Chile</h1>
+    <div class="dateline">
+      <span class="edition">Edición N.º 59</span>
+      <span class="divider">·</span>
+      <span class="date">Lunes 21 de diciembre de 2026</span>
+      <span class="divider">·</span>
+      <span>16 medios monitoreados</span>
+    </div>
+  </header>
+
+  <div class="rule-thick"></div>
+  <div class="rule-thin"></div>
+
+  <section class="lead">
+    <p><span class="dropcap">E</span>l Gobierno subió el tono con Anglo American: pidió que su CEO mundial venga a Chile mientras Los Bronces sigue paralizada, la Región Metropolitana está en emergencia agrícola y 41 alcaldes exigen extender el cierre. La Cadem del domingo deja a Kast en 21% de aprobación y a su nuevo gabinete como «un ajuste menor» para el 73%. Hoy debuta el plan de empleo de Schalper, que ya abrió polémica por las 40 horas.</p>
+  </section>
+
+  <div class="grid">
+    <section class="stories">
+      <h2 class="section-label">Noticias cruzadas</h2>
+      <article class="story">
+        <div class="kicker">Medio ambiente — el Mapocho y Los Bronces</div>
+        <h3>El Gobierno pide que el CEO mundial de Anglo American viaje a Chile, mientras alcaldes y agricultores exigen más que diez días de cierre</h3>
+        <ol>
+          <li><strong>La presión del Gobierno.</strong> CNN Chile y El Dínamo recogen al ministro de Minería, Daniel Mas: el caso es «de la máxima gravedad» y la minera «no tomó todas las precauciones antes de la temporada». Pidió la presencia de Duncan Wanblad y comparó con Andina, la vecina de Codelco, que con 18 metros de nieve no tuvo los mismos problemas. El Mostrador, en cambio, titula con el «bochorno» de ministros que enmudecieron ante la pregunta por los derrames.</li>
+          <li><strong>La respuesta de la empresa.</strong> Emol cita el comunicado de Wanblad: «Nuestra prioridad es detener las descargas lo más rápido y seguro posible». Anunció una investigación sobre las causas, sin plazos, y no dijo si viajará. El Desconcierto subraya que, 48 horas después del nuevo incidente, la faena sigue vertiendo y la empresa no fija fecha.</li>
+          <li><strong>El territorio.</strong> Radio U. de Chile informa que 41 alcaldes de la RM, de distintos sectores, piden mantener la paralización más allá de los diez días, una mesa de monitoreo vinculante y revisar el permiso ambiental. Citan 340 litros por segundo vertidos y muestras de riego hasta 94 veces sobre la norma. 24 Horas detalla que Agricultura declaró emergencia agrícola en toda la región.</li>
+          <li><strong>La lectura crítica.</strong> El Ciudadano habla de «26 días de contaminación y mentiras» y culpa tanto a la empresa como a la fiscalización estatal. Interferencia apunta a otro flanco: Codelco, socia indirecta de Los Bronces, se sienta en la mesa de expertos que asesora al Gobierno.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.cnnchile.com/pais/gobierno-solicita-presencia-del-ceo-mundial-de-anglo-american-por-crisis-en-los-bronces-y-afirma-que-la-minera-no-tomo-las-precauciones-antes-de-la-temporada/" target="_blank" rel="noopener">CNN Chile ↗</a>
+          <a class="chip" href="https://www.eldinamo.cl/pais/2026/12/21/gobierno-solicita-que-ceo-mundial-de-anglo-american-viaje-a-chile-tras-nuevo-derrame-en-los-bronces" target="_blank" rel="noopener">El Dínamo ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/21/bochorno-del-gobierno-ministros-enmudecen-ante-pregunta-por-derrames-de-anglo-american-al-mapocho" target="_blank" rel="noopener">El Mostrador ↗</a>
+          <a class="chip" href="https://www.emol.com/noticias/Economia/2026/12/21/1220536/ceo-anglo-american-contaminacion-mapocho.html" target="_blank" rel="noopener">Emol (CEO) ↗</a>
+          <a class="chip" href="https://eldesconcierto.cl/medio-ambiente/los-bronces-anglo-american-sigue-vertiendo-contaminacion-al-rio-mapocho-48-horas-del-incidente-n5465078" target="_blank" rel="noopener">El Desconcierto ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/20/41-alcaldes-de-la-region-metropolitana-se-declaran-en-alerta-y-exigen-mantener-paralizada-la-faena-los-bronces/" target="_blank" rel="noopener">Radio U. de Chile ↗</a>
+          <a class="chip" href="https://www.24horas.cl/actualidad/nacional/declaran-emergencia-agricola-en-la-region-metropolitana-tras-vertimiento-anglo-american-" target="_blank" rel="noopener">24 Horas ↗</a>
+          <a class="chip" href="https://www.elciudadano.com/medio-ambiente/rio-mapocho-26-dias-de-contaminacion-y-mentiras-en-manos-de-un-gobierno-anti-ecologico/12/21/" target="_blank" rel="noopener">El Ciudadano ↗</a>
+          <a class="chip" href="https://interferencia.cl/articulos/codelco-socia-de-los-bronces-se-sienta-hoy-en-la-mesa-de-expertos-que-asesorara-al" target="_blank" rel="noopener">Interferencia ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Encuestas — la primera medición tras el ajuste</div>
+        <h3>Cadem: Kast cae a 21% y siete de cada diez ven el cambio de gabinete como «un ajuste menor»</h3>
+        <ol>
+          <li><strong>Las cifras.</strong> BioBioChile resume: 21% de aprobación y 75% de desaprobación, el peor registro desde que asumió. Solo el 24% cree que el cambio de gabinete marca un nuevo ciclo, y el 67% rechaza que diputados en ejercicio dejen su escaño para ser ministros, como Schalper y Ramírez.</li>
+          <li><strong>El detalle.</strong> CNN Chile agrega que el 67% juzga negativa para el Gobierno la salida de Iván Poduje y que el 70% no espera avances en economía tras el ajuste. Emol titula con ese escepticismo: «Sólo un 24% cree que el cambio de gabinete marcará un nuevo ciclo».</li>
+          <li><strong>La lectura política.</strong> En una columna en El Mostrador, el psicólogo Germán Silva Cuadra ve un «shock de realidad»: el paso del dogma al pragmatismo y el regreso de un estilo piñerista, con el riesgo de choques entre Chile Vamos y el ministro Jorge Quiroz. En Radio U. de Chile, el diputado Vlado Mirosevic dice que «Kast escucha demasiado a Quiroz».</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/20/cadem-73-cree-que-cambio-de-gabinete-es-un-ajuste-menor-y-67-no-apoya-nombramiento-de-diputados.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+          <a class="chip" href="https://www.cnnchile.com/pais/cadem-kast-llega-al-21-de-aprobacion-y-solo-el-24-cree-que-el-cambio-de-gabinete-marca-un-nuevo-ciclo/" target="_blank" rel="noopener">CNN Chile ↗</a>
+          <a class="chip" href="https://www.emol.com/noticias/Nacional/2026/12/20/1220529/cadem-cambio-gabinete-nuevo-ciclo.html" target="_blank" rel="noopener">Emol ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/opinion/2026/12/21/shock-de-realidad-para-kast-el-regreso-de-la-derechita-cobarde-a-la-moneda/" target="_blank" rel="noopener">El Mostrador (columna) ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/20/mirosevic-kast-escucha-demasiado-a-quiroz-y-no-le-ha-dado-buenos-consejos/" target="_blank" rel="noopener">Radio U. de Chile ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Empleo — el debut de Schalper</div>
+        <h3>Llega el plan de empleo con 10% de cesantía: un fondo de $550 mil millones, un bono por hijo y la idea de «revisar» las 40 horas</h3>
+        <ol>
+          <li><strong>El fondo.</strong> El Dínamo y El Mostrador coinciden en que los $550 mil millones anunciados por Kast no irán solo a subsidios a la contratación: también financiarán obras públicas, programas de emergencia con municipios y capacitación, con prioridad para jóvenes, mujeres y sectores vulnerables.</li>
+          <li><strong>El bono.</strong> Interferencia destaca el giro: el gobierno que dijo «ayuda directa no va a haber» ingresa hoy un bono de $50 mil por niño, que sube a $100 mil si un padre lleva más de seis meses cesante. Lo compara con los IFE rechazados en el Senado, de hasta $200 mil mensuales, y advierte que no está claro cómo se acreditará la cesantía.</li>
+          <li><strong>Las 40 horas.</strong> Diario Financiero recoge la frase que encendió el fin de semana: «Tenemos que revisarla para ver qué efectos está teniendo». Emol también la lleva a su portada. El Mostrador agrega que la Cámara debe pronunciarse sobre los cambios al reajuste público, incluida la eliminación del IFE para cesantes.</li>
+          <li><strong>El diagnóstico.</strong> En una entrevista con CIPER, la economista Jeanne Lafortune sostiene que, para el desempleo, pesa más si el país está en recesión o expansión que las horas de la jornada laboral.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.eldinamo.cl/politica/2026/12/19/schalper-prepara-fondo-de-550-mil-millones-para-enfrentar-el-desempleo/" target="_blank" rel="noopener">El Dínamo ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/21/clicam-crisis-por-los-bronces-llega-al-congreso-y-gobierno-presenta-plan-de-empleo" target="_blank" rel="noopener">El Mostrador ↗</a>
+          <a class="chip" href="https://interferencia.cl/articulos/el-gobierno-que-dijo-ayuda-directa-no-va-haber-ingresa-el-lunes-su-propio-bono-para" target="_blank" rel="noopener">Interferencia ↗</a>
+          <a class="chip" href="https://www.df.cl/economia-y-politica/laboral-personas/schalper-y-ley-de-40-horas-tenemos-que-revisarla-para-ver-que-efectos-esta" target="_blank" rel="noopener">Diario Financiero ↗</a>
+          <a class="chip" href="https://www.emol.com/noticias/Nacional/2026/12/20/1220489/schalper-ministro-trabajo.html" target="_blank" rel="noopener">Emol ↗</a>
+          <a class="chip" href="https://www.ciperchile.cl/2026/12/18/factores-del-alto-desempleo-mas-importante-que-las-horas-de-la-jornada-laboral-es-si-el-pais-esta-en-recesion-o-expansion-economica/" target="_blank" rel="noopener">CIPER ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Partidos — el caso Fadechi</div>
+        <h3>El sindicato investigado por crimen organizado salpica a Osvaldo Andrade y abre otra grieta en el PS</h3>
+        <ol>
+          <li><strong>Lo que reveló la investigación.</strong> BioBioChile documentó que el exministro del Trabajo representó a Fadechi desde diciembre de 2023, con un poder de Robinson Romero, hoy señalado como cabecilla de la red. Andrade no está investigado y dice que dejó de asesorarlos en diciembre de 2025.</li>
+          <li><strong>La causa.</strong> Según El Mostrador, la Fiscalía indaga al sindicato por asociación ilícita y un desvío de cerca de $7 mil millones. El medio aclara que la asesoría jurídica no prueba la participación de Andrade en los delitos.</li>
+          <li><strong>El costo en el PS.</strong> El Mostrador reúne las críticas internas: Carlos Montes («La corrupción es el veneno de la democracia»), Fidel Espinoza contra el silencio de la directiva, y Daniel Manouchehri, que impulsará una comisión investigadora.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/15/osvaldo-andrade-de-ministro-del-trabajo-a-abogado-del-sindicato-allanado-por-crimen-organizado.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/20/de-dominga-al-sindicato-del-crimen-andrade-vuelve-a-incomodar-al-ps/" target="_blank" rel="noopener">El Mostrador ↗</a>
+        </div>
+      </article>
+
+    </section>
+
+    <aside class="sidebar">
+      <section class="briefs">
+        <h2 class="section-label">Innovación &amp; Startups</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">Diario Financiero (Coffee break, 11 dic)</span>
+            <a class="headline" href="https://www.df.cl/df-mas/coffee-break/lo-primero-que-le-diria-es-que-no-emprenda-las-lecciones-de-juan-pablo" target="_blank" rel="noopener">«Lo primero que le diría es que no emprenda»: las lecciones de Juan Pablo Cuevas, fundador de Cornershop</a>
+            <p>Entrevista sobre los aprendizajes del fundador de una de las startups chilenas más exitosas. Se leyó solo en el listado de DF.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Diario Financiero (DF Lab)</span>
+            <a class="headline" href="https://www.df.cl/df-lab/innovacion-y-startups/startup-campus-vivo-pilotea-en-providencia-solucion-de-riego-automatizado-0" target="_blank" rel="noopener">Startup Campus Vivo pilotea en Providencia solución de riego automatizado con energía solar</a>
+            <p>Un piloto municipal de riego automatizado. La nota no se pudo abrir y no muestra fecha en el listado.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="briefs">
+        <h2 class="section-label">Investigación &amp; Transparencia</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">El Mostrador (Unidad de Investigación, 21 dic)</span>
+            <a class="headline" href="https://www.elmostrador.cl/unidad-de-investigacion/2026/12/21/nuevo-embajador-argentino-en-chile-fue-informante-privilegiado-de-embajada-de-ee-uu" target="_blank" rel="noopener">Nuevo embajador argentino en Chile fue informante privilegiado de embajada de EE.UU.</a>
+            <p>Cables filtrados por WikiLeaks identifican a Jorge O'Reilly como fuente de la embajada estadounidense en Buenos Aires en 2008 y 2009.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">BioBioChile (BBCL Investiga, 21 dic)</span>
+            <a class="headline" href="https://www.biobiochile.cl/especial/bbcl-investiga/noticias/reportajes/2026/12/21/operacion-acero-inoxidable-la-infiltracion-del-mossad-para-ejecutar-a-un-coronel-nazi-en-las-condes.shtml" target="_blank" rel="noopener">Operación Acero Inoxidable: la infiltración del Mossad para ejecutar a un coronel nazi en Las Condes</a>
+            <p>Reportaje histórico de la unidad de investigación de la radio. Se leyó solo el titular.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">CIPER (Actualidad, 18 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/18/las-deficiencias-de-la-ley-que-prometia-resguardar-los-derechos-laborales-de-los-trabajadores-de-aplicaciones-digitales/" target="_blank" rel="noopener">Las deficiencias de la ley que prometía resguardar los derechos laborales de los trabajadores de aplicaciones digitales</a>
+            <p>Francisca Soto revisa los vacíos de la ley de plataformas. Se leyó la descripción de la portada.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Reportea (15 dic)</span>
+            <a class="headline" href="https://reportea.cl/2026/12/15/telefonazo-a-pinera-el-desconocido-rol-de-evelyn-matthei-en-el-nombramiento-de-la-exministra-veronica-sabaj/" target="_blank" rel="noopener">¿Telefonazo a Piñera? El desconocido rol de Evelyn Matthei en el nombramiento de la exministra Verónica Sabaj</a>
+            <p>Sigue siendo la pieza más reciente que se encontró del medio; ya apareció en ediciones anteriores.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="briefs">
+        <h2 class="section-label">Pensamiento &amp; Opinión</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">Radio U. de Chile (Opinión, 20 dic)</span>
+            <a class="headline" href="https://radio.uchile.cl/2026/12/20/libertad-academica-y-autonomia-universitaria-principios-tensiones-y-responsabilidades/" target="_blank" rel="noopener">Libertad académica y autonomía universitaria: principios, tensiones y responsabilidades</a>
+            <p>Columna de Rosa Devés, exrectora de la Universidad de Chile, sobre los límites y deberes de ambos principios.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">CIPER (Columna, 19 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/19/estancamiento-economico-para-casi-todo-chile/" target="_blank" rel="noopener">Estancamiento económico para (casi) todo Chile</a>
+            <p>Marco Kremerman analiza cómo el estancamiento se reparte de forma desigual. Se leyó la descripción de la portada.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">CIPER (Columna, 20 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/20/antes-de-postular-a-estudiar-pedagogia-una-carrera-que-el-estado-no-financia/" target="_blank" rel="noopener">Antes de postular a estudiar pedagogía: una carrera que el Estado no financia</a>
+            <p>Samuel Campos Cid advierte sobre la falta de financiamiento estatal para la formación docente.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Mostrador (Columna, 21 dic)</span>
+            <a class="headline" href="https://www.elmostrador.cl/noticias/opinion/columnas/2026/12/21/sufre-la-europa-socialdemocrata-de-un-exceso-de-estado-de-bienestar/" target="_blank" rel="noopener">¿Sufre la Europa socialdemócrata de un exceso de Estado de bienestar?</a>
+            <p>Columna sobre el debate europeo del Estado de bienestar. Se leyó solo el titular.</p>
+          </li>
+        </ul>
+      </section>
+
+    </aside>
+  </div>
+
+  <section class="pulse-section">
+    <h2 class="section-label">Pulso social — cómo reacciona la conversación pública</h2>
+    <p class="pulse-intro">Las encuestas del fin de semana son las primeras tras el cambio de gabinete, y ninguna muestra un repunte. El empleo domina las preocupaciones y la contaminación del Mapocho fue la noticia de la semana.</p>
+
+    <div class="sentiment-strip">
+      <div class="sentiment-bar" role="img" aria-label="Cadem (20 de diciembre de 2026): 21% aprueba la gestión de Kast, 4% otras respuestas, 75% desaprueba">
+        <span class="seg-fav" style="width:21%"></span>
+        <span class="seg-neu" style="width:4%"></span>
+        <span class="seg-neg" style="width:75%"></span>
+      </div>
+      <div class="sentiment-legend">
+        <span><span class="dot fav"></span>Aprueba (Cadem) — 21%</span>
+        <span><span class="dot neu"></span>Otras respuestas — 4%</span>
+        <span><span class="dot neg"></span>Desaprueba — 75%</span>
+      </div>
+    </div>
+
+    <div class="pulse-grid">
+      <div class="pulse-card">
+        <span class="outlet">BioBioChile · Cadem (20 dic)</span>
+        <h4><a href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/20/cadem-73-cree-que-cambio-de-gabinete-es-un-ajuste-menor-y-67-no-apoya-nombramiento-de-diputados.shtml" target="_blank" rel="noopener">Cadem: 73% cree que cambio de gabinete es un «ajuste menor» y 67% no apoya nombramiento de diputados</a></h4>
+        <p>Solo el 24% ve un nuevo ciclo. La aprobación de Kast baja un punto y la desaprobación sube dos, a su peor nivel. La nota no informa la muestra.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">T13 · Cadem por áreas (20 dic)</span>
+        <h4><a href="https://www.t13.cl/noticia/ex-ante/cadem-aprobacion-kast-alcanza-nivel-mas-bajo-21-solo-24-cree-cambio-gabinete-ma-20-12-2026" target="_blank" rel="noopener">Cadem: aprobación de Kast alcanza nivel más bajo (21%)</a></h4>
+        <p>Economía y empleo cae a 15% de aprobación, 11 puntos menos que en octubre. El 28% eligió la contaminación del Mapocho como la noticia más importante. Para enfrentar el desempleo, el 43% prefiere más obras públicas. T13 no es un medio monitoreado.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">El Periscopio · Criteria (20 dic)</span>
+        <h4><a href="https://www.elperiscopio.cl/destacado-1/encuesta-criteria-los-deseos-de-los-chilenos-para-2027/" target="_blank" rel="noopener">Encuesta Criteria: los deseos de los chilenos para 2027</a></h4>
+        <p>El trabajo es el principal deseo (36%) y la falta de empleo el principal problema (56%, 13 puntos más que en noviembre). Kast se mantiene en 19% y el 60% dice que el Gobierno no tiene un plan claro de empleo. Panel online de 802 personas, no probabilístico. No es un medio monitoreado.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="thought-section" id="pensamiento">
+    <h2 class="section-label">Pensamiento y humanidades — ideas de Ethic</h2>
+    <p class="thought-intro">Una pausa del ruido de la coyuntura: cuatro lecturas de Ethic, la revista española de pensamiento, sobre el respeto frente al rendimiento, la apertura al mundo a través de los otros, el poder de las predicciones y la presión por ser «normal». No son prensa chilena; son ideas para leer con calma.</p>
+
+    <div class="thought-grid">
+      <div class="thought-card">
+        <span class="kicker">Pensamiento · Byung-Chul Han · 9 dic 2026</span>
+        <h4><a href="https://ethic.es/sin-respeto-byung-chul-han" target="_blank" rel="noopener">Sin respeto</a></h4>
+        <p>A partir de John Rawls, Han sostiene que el respeto por uno mismo no depende del rendimiento ni de las capacidades individuales, sino del vínculo con la comunidad. Por eso, una sociedad bien ordenada se define por el respeto mutuo y no por la productividad. Es un extracto de su libro <em>Sin respeto</em> (Paidós).</p>
+        <blockquote>«La sociedad bien ordenada no es una sociedad del rendimiento, sino una sociedad del respeto.»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Opinión · Jorge Freire · 18 dic 2026</span>
+        <h4><a href="https://ethic.es/criatura-lo-abierto" target="_blank" rel="noopener">Ve la criatura lo abierto</a></h4>
+        <p>Partiendo de Rilke, Freire sostiene que lo abierto no es la naturaleza ni la exposición pública del yo, sino algo que se intuye más allá de la utilidad y del ego. Esa apertura llega a través de los demás: Rilke abrió el mundo con sus versos porque otros le dieron cabida.</p>
+        <blockquote>«El oráculo calla, al fin, cuando hay alguien al lado.»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Entrevista · Mariana Toro Nader con Carissa Véliz · 1 dic 2026</span>
+        <h4><a href="https://ethic.es/entrevistas/entrevista-carissa-veliz-profecia" target="_blank" rel="noopener">Carissa Véliz: «Cuando escuchamos una predicción sin hacer preguntas, lo que hacemos es obedecer»</a></h4>
+        <p>La filósofa de Oxford sostiene que las predicciones, sobre todo las de la IA y sus directivos, suelen encubrir juegos de poder más que búsquedas de la verdad. Propone tratarlas como conjeturas y preguntar quién las hace, con qué intereses y con qué datos.</p>
+        <blockquote>«La predicción muy a menudo se utiliza como parte de un juego de poder»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Sociedad · Antonio Guerrero Ruiz · 17 dic 2026</span>
+        <h4><a href="https://ethic.es/requisitos-para-ser-normal" target="_blank" rel="noopener">Requisitos para ser normal</a></h4>
+        <p>Confundimos lo habitual con lo obligatorio, y las expectativas sobre pareja, trabajo o éxito funcionan como una lista invisible de exigencias. La autenticidad, propone, consiste en examinar esos deseos y pensar por cuenta propia, no en definirse solo por oposición a la mayoría.</p>
+        <blockquote>«Una cosa es describir lo que hace la mayoría y otra convertirlo en el modelo que todos deberíamos imitar.»</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="next-edition">Próxima edición: martes 22 de diciembre de 2026</div>
+    <div class="colophon">
+      Fuentes monitoreadas: <span class="sources-list">Radio U. de Chile · Diario Financiero · CIPER Chile · Interferencia · Ethic · El Mostrador · BioBioChile · El Ciudadano · CEP Chile · El Desconcierto · Emol · El Dínamo · Reportea · CNN Chile · 24 Horas · Publimetro</span>. Curaduría y síntesis comparativa generadas automáticamente a partir de la prensa pública del día. La lectura directa de las 16 portadas configuradas volvió a quedar sin el permiso que pide la sesión. Se llegó a los medios por enlaces de búsqueda, que a veces entregan copias guardadas de horas antes. Así se leyeron las portadas de Radio U. de Chile, Interferencia, CIPER, Emol, CEP Chile y Ethic, además del listado de Startups de DF. De El Mostrador, BioBioChile, El Dínamo, CNN Chile, 24 Horas, El Desconcierto, El Ciudadano y Diario Financiero se leyeron notas individuales. Algunas piezas se citan solo por su titular o por la descripción de la portada, y así se indica. De Publimetro no se encontraron notas de hoy; de CEP Chile, la publicación más reciente es del 17 de diciembre y no se usó. T13 y El Periscopio no son fuentes monitoreadas; se usaron en Pulso social. El cierre fue cerca de las 11:00. Las cuatro piezas de Ethic se abrieron una por una; en la de Freire los metadatos atribuyen la autoría a otra persona y se usó la firma visible. Ninguna repite las de los cinco días hábiles anteriores.
+    </div>
+  </footer>
+
+</div>
+
+
+</body>
+</html>
