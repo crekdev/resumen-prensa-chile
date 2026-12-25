@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Resumen diario de prensa chilena: noticias cruzadas entre 16 medios, contraste de enfoques y pulso social. Edición de lunes a viernes.">
+<title>Resumen de Prensa Chile</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --paper: #f2eee1;
+    --paper-2: #e9e1cc;
+    --paper-3: #ddd2b3;
+    --ink: #211d16;
+    --ink-soft: #5c5643;
+    --ink-faint: #8b836b;
+    --oxblood: #7c1f2b;
+    --oxblood-deep: #5a1420;
+    --oxblood-tint: #f4e2e0;
+    --navy: #1d2c46;
+    --navy-soft: #3d5075;
+    --navy-tint: #e3e6ee;
+    --forest: #2c5c41;
+    --forest-tint: #e1ebe3;
+    --line: #c7b998;
+    --line-soft: #dcd2b4;
+    --shadow: rgba(33, 29, 22, 0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #17140f;
+      --paper-2: #211c14;
+      --paper-3: #2b2419;
+      --ink: #ece4d1;
+      --ink-soft: #b8ad91;
+      --ink-faint: #8a8067;
+      --oxblood: #e0818c;
+      --oxblood-deep: #ec9aa3;
+      --oxblood-tint: #3a2024;
+      --navy: #90aede;
+      --navy-soft: #6f8dc0;
+      --navy-tint: #1e2636;
+      --forest: #7fb494;
+      --forest-tint: #1c2b21;
+      --line: #4a4230;
+      --line-soft: #332c1f;
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #17140f;
+    --paper-2: #211c14;
+    --paper-3: #2b2419;
+    --ink: #ece4d1;
+    --ink-soft: #b8ad91;
+    --ink-faint: #8a8067;
+    --oxblood: #e0818c;
+    --oxblood-deep: #ec9aa3;
+    --oxblood-tint: #3a2024;
+    --navy: #90aede;
+    --navy-soft: #6f8dc0;
+    --navy-tint: #1e2636;
+    --forest: #7fb494;
+    --forest-tint: #1c2b21;
+    --line: #4a4230;
+    --line-soft: #332c1f;
+    --shadow: rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper-3);
+    color: var(--ink);
+    font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2.5rem 1.75rem 3.5rem;
+    background: var(--paper);
+  }
+
+  a { color: var(--navy); text-decoration-color: var(--line); text-underline-offset: 2px; }
+  a:hover { color: var(--oxblood); text-decoration-color: var(--oxblood); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+
+  /* ---------- Masthead ---------- */
+  .ear {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.9rem;
+  }
+
+  .masthead { text-align: center; }
+
+  .masthead .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin-bottom: 0.6rem;
+  }
+
+  .title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-optical-sizing: auto;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .dateline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .dateline .edition { color: var(--oxblood); font-weight: 600; }
+  .dateline .divider { color: var(--line); }
+
+  .rule-thick {
+    height: 4px;
+    background: var(--ink);
+    margin: 1.4rem 0 0.35rem;
+  }
+  .rule-thin {
+    height: 1px;
+    background: var(--line);
+    margin: 0.35rem 0 0;
+  }
+  .rule-hair {
+    height: 1px;
+    background: var(--line-soft);
+  }
+
+  /* ---------- Lead ---------- */
+  .lead {
+    padding: 1.6rem 0 1.2rem;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .lead p {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .dropcap {
+    float: left;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: 3.6rem;
+    line-height: 0.8;
+    padding: 0.1rem 0.35rem 0 0;
+    color: var(--oxblood);
+  }
+
+  /* ---------- Layout ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 0 2.75rem;
+    margin-top: 1.8rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; gap: 2.25rem 0; }
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin: 0 0 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  /* ---------- Story cards ---------- */
+  .stories { min-width: 0; }
+  .story + .story { margin-top: 1.9rem; padding-top: 1.9rem; border-top: 1px solid var(--line); }
+
+  .story .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  .story h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    line-height: 1.25;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .story ol {
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .story li {
+    font-size: 0.98rem;
+    line-height: 1.58;
+    color: var(--ink-soft);
+    padding-left: 0.15rem;
+  }
+  .story li::marker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--oxblood);
+    font-weight: 600;
+  }
+  .story li a { color: var(--navy); font-weight: 600; }
+  .story li strong { color: var(--ink); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    color: var(--navy);
+    background: var(--navy-tint);
+    border: 1px solid var(--line);
+    padding: 0.28rem 0.6rem;
+    border-radius: 3px;
+    text-decoration: none;
+  }
+  .chip:hover { background: var(--oxblood-tint); border-color: var(--oxblood); color: var(--oxblood-deep); }
+
+  /* ---------- Sidebar briefs ---------- */
+  .sidebar { display: flex; flex-direction: column; gap: 2.2rem; }
+  .briefs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .brief { padding: 0.95rem 0; border-bottom: 1px solid var(--line-soft); }
+  .brief:first-child { padding-top: 0; }
+  .brief:last-child { border-bottom: none; }
+
+  .brief .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .brief a.headline {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    line-height: 1.32;
+    color: var(--ink);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.35rem;
+    text-wrap: balance;
+  }
+  .brief a.headline:hover { color: var(--oxblood); }
+  .brief p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ---------- Pulso Social ---------- */
+  .pulse-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .pulse-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+
+  .sentiment-strip {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin-bottom: 1.9rem;
+    flex-wrap: wrap;
+  }
+  .sentiment-bar {
+    flex: 1 1 260px;
+    max-width: 420px;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid var(--line);
+  }
+  .sentiment-bar span { display: block; height: 100%; }
+  .seg-neg { background: var(--oxblood); }
+  .seg-neu { background: var(--line-soft); }
+  .seg-fav { background: var(--forest); }
+  .sentiment-legend {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+  }
+  .sentiment-legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.35rem; }
+  .sentiment-legend .dot.neg { background: var(--oxblood); }
+  .sentiment-legend .dot.neu { background: var(--line-soft); border: 1px solid var(--line); }
+  .sentiment-legend .dot.fav { background: var(--forest); }
+
+  .pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .pulse-grid { grid-template-columns: 1fr; }
+  }
+  .pulse-card { min-width: 0; }
+  .pulse-card .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--forest);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .pulse-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.08rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+  }
+  .pulse-card h4 a { color: inherit; text-decoration: none; }
+  .pulse-card h4 a:hover { color: var(--oxblood); }
+  .pulse-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .pulse-card blockquote {
+    margin: 0.55rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--line);
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- Pensamiento y humanidades (Ethic) ---------- */
+  .thought-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .thought-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+  .thought-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .thought-grid { grid-template-columns: 1fr; }
+  }
+  .thought-card { min-width: 0; }
+  .thought-card .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .thought-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .thought-card h4 a { color: inherit; text-decoration: none; }
+  .thought-card h4 a:hover { color: var(--oxblood); }
+  .thought-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .thought-card blockquote {
+    margin: 0.6rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--oxblood);
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    margin-top: 2.75rem;
+    padding-top: 1.4rem;
+    border-top: 4px solid var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .next-edition {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--oxblood-deep);
+  }
+  .colophon {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.65;
+    color: var(--ink-faint);
+    max-width: 640px;
+  }
+  .colophon .sources-list { color: var(--ink-soft); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chip, .brief a.headline, a { transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ear">
+    <span>Edición chilena · circulación digital</span>
+    <span>Publicación de lunes a viernes</span>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">Prensa nacional en contraste</div>
+    <h1 class="title">Resumen de Prensa Chile</h1>
+    <div class="dateline">
+      <span class="edition">Edición N.º 63</span>
+      <span class="divider">·</span>
+      <span class="date">Viernes 25 de diciembre de 2026</span>
+      <span class="divider">·</span>
+      <span>16 medios monitoreados</span>
+    </div>
+  </header>
+
+  <div class="rule-thick"></div>
+  <div class="rule-thin"></div>
+
+  <section class="lead">
+    <p><span class="dropcap">E</span>n Nochebuena, el Gobierno anunció una querella contra Anglo American por la Ley de Seguridad del Estado y pidió retirar las lechugas regadas por surcos con agua del Mapocho, tras hallar cobre fuera de norma en una de doce muestras. Ese mismo día Criteria midió la aprobación de Kast en 15%, su mínimo. Kast, por su parte, llamó en su saludo navideño a «reencontrarnos como chilenos».</p>
+  </section>
+  <div class="grid">
+    <section class="stories">
+      <h2 class="section-label">Noticias cruzadas</h2>
+      <article class="story">
+        <div class="kicker">Medio ambiente — el Estado endurece su ofensiva</div>
+        <h3>El Gobierno se querella contra Anglo American por la Ley de Seguridad del Estado y mantiene cerrada Los Bronces</h3>
+        <ol>
+          <li><strong>El anuncio.</strong> Radio U. de Chile informa que el ministro de Minería, Daniel Mas, confirmó la querella en su vocería, con antecedentes del CDE por contaminación de aguas: «El delegado me ha confirmado la presentación de una querella contra Anglo por la Ley de Seguridad del Estado». La Tercera subraya el tono del Gobierno: «Todas las instituciones del Estado persiguiendo la culpa de Anglo American».</li>
+          <li><strong>Lo que falta precisar.</strong> Meganoticias recoge a Mas («todo este desastre ambiental es por culpa de Anglo American») y la clausura temporal que decretó Sernageomin por cuatro medidas incumplidas, pero advierte que no se informó qué artículo de la ley se invoca.</li>
+          <li><strong>El cierre.</strong> CNN Chile cita a Mas: la faena seguirá cerrada «hasta que nos den las condiciones de cumplimiento de todas las medidas». Cooperativa detalla que las exigencias subieron a 16, entre ellas dejar de usar el tranque Pérez Caldera. BioBioChile recoge que Mas lo calificó como «un desastre ecológico».</li>
+          <li><strong>La oposición.</strong> Según Radio U. de Chile, el diputado Jorge Mulet pidió decretar zona de catástrofe: «tampoco podemos confiar en un gobierno débil». Marcos Barraza reclamó que el Gobierno explique «qué garantías obtuvo» antes de que Wanblad dejara el país.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://radio.uchile.cl/2026/12/24/gobierno-anuncia-querella-contra-anglo-american-por-ley-de-seguridad-del-estado-en-medio-de-emergencia-en-el-mapocho/" target="_blank" rel="noopener">Radio U. de Chile ↗</a>
+          <a class="chip" href="https://www.latercera.com/nacional/noticia/crisis-ambiental-gobierno-anuncia-querella-contra-anglo-american-por-ley-de-seguridad-del-estado/" target="_blank" rel="noopener">La Tercera ↗</a>
+          <a class="chip" href="https://www.meganoticias.cl/nacional/539427-gobierno-anuncia-querella-ley-seguridad-estado-anglo-american-rio-mapocho-24-12-2026.html" target="_blank" rel="noopener">Meganoticias ↗</a>
+          <a class="chip" href="https://www.cnnchile.com/pais/ministro-mas-advierte-que-los-bronces-no-volvera-a-operar-hasta-que-no-cumpla-todas-las-medidas-que-sernageomin-exija-que-pueden-ser-muchas/" target="_blank" rel="noopener">CNN Chile ↗</a>
+          <a class="chip" href="https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/gobierno-aumenta-exigencias-de-seguridad-a-los-bronces-y-ratifica/2026-12-24/181158.html" target="_blank" rel="noopener">Cooperativa ↗</a>
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/24/los-bronces-no-operara-hasta-cumplir-todas-las-exigencias-de-sernageomin-afirma-ministro-daniel-mas.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Salud y agricultura — cobre en una lechuga</div>
+        <h3>Gobierno pide no vender lechugas regadas por surcos con agua del Mapocho; la oposición y el Colegio Médico piden más</h3>
+        <ol>
+          <li><strong>La medida.</strong> BioBioChile informa que solo una de 12 muestras de suelo y hortalizas superó la norma, y solo por cobre. La restricción alcanza a lechugas regadas por surcos, no a pozos profundos. Agricultura cuenta 432 usuarios de Indap que dependen del río, con 142 hectáreas hortícolas.</li>
+          <li><strong>El matiz oficial.</strong> El Mostrador agrega que aún no se sabe si el cobre viene del riego o del suelo, y que Achipia calificó el riesgo de consumo como «insignificante». La ministra May Chomali la definió como una medida «acotada, preventiva». El Pingüino destaca la orden de «eliminar mediante rastraje» esos cultivos.</li>
+          <li><strong>La crítica.</strong> Radio U. de Chile recoge al exministro Esteban Valenzuela: «Si viene una lechuga en los próximos 15 días de zonas que fueron afectadas, yo sería cuidadoso». Valenzuela pide Estado de Catástrofe para analizar suelos.</li>
+          <li><strong>A tribunales.</strong> El mismo medio informa que diputados del Frente Amplio y feriantes presentaron un recurso de protección contra Anglo American y cuatro ministerios. El Colegio Médico sugirió preferir verduras congeladas «por un principio que se llama de precaución».</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/24/gobierno-pide-no-comercializar-lechugas-regadas-por-el-mapocho-tras-detectar-muestra-elevada-de-cobre.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/24/anglo-american-gobierno-pide-no-comercializar-lechugas-por-presencia-de-cobre-y-anuncia-querella/" target="_blank" rel="noopener">El Mostrador ↗</a>
+          <a class="chip" href="https://www.elpinguino.com/nacional/gobierno-pide-suspender-comercializacion-y-eliminar-lechugas-regadas-con-aguas-del-rio-mapocho-por-exceso-de-cobre/" target="_blank" rel="noopener">El Pingüino ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/24/exministro-valenzuela-si-la-lechuga-viene-de-zonas-afectadas-en-los-proximos-15-dias-yo-seria-cuidadoso/" target="_blank" rel="noopener">Radio U. de Chile (Valenzuela) ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/24/frente-amplio-presenta-recurso-de-proteccion-contra-anglo-american-y-cuatro-ministerios-por-contaminacion-del-rio-mapocho/" target="_blank" rel="noopener">Radio U. de Chile (recurso) ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Gobierno — el caso Muga no se cierra</div>
+        <h3>¿Cuándo supo La Moneda que el presidente de ENAP defendería a Wanblad? Las versiones no calzan</h3>
+        <ol>
+          <li><strong>Dos relatos.</strong> BioBioChile contrasta al vocero Gonzalo Arenas, que dijo que el Gobierno «se enteró por la prensa», con fuentes cercanas a Muga según las cuales él avisó al Ejecutivo la noche del martes. El diputado socialista Daniel Manouchehri anunció que citará al Gobierno a una comisión investigadora.</li>
+          <li><strong>La explicación de Muga.</strong> La Tercera recoge que la petición le llegó «con pocas horas de anticipación» a través del estudio que fundó. Muga presenta la visita de Wanblad como respuesta a la exigencia del propio Gobierno de que los máximos ejecutivos vinieran al país.</li>
+          <li><strong>El antecedente.</strong> Mega Investiga revela que el 4 de diciembre, con el derrame en curso y siendo presidente de ENAP, Muga firmó para Anglo American Sur una ampliación de querella de 34 páginas en una causa por fraude. Lo había nombrado Kast en marzo.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/24/persisten-las-dudas-sobre-cuando-presidente-kast-supo-que-muga-defenderia-a-ceo-de-anglo-american.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+          <a class="chip" href="https://www.latercera.com/pulso/noticia/muga-explica-defensa-de-ceo-de-anglo-american-tras-salir-de-la-presidencia-de-enap-a-peticion-de-kast/" target="_blank" rel="noopener">La Tercera ↗</a>
+          <a class="chip" href="https://www.meganoticias.cl/nacional/539350-exclusivo-muga-represento-a-anglo-american-en-pleno-derrame-del-mapocho-y-mientras-presidia-enap.html" target="_blank" rel="noopener">Meganoticias ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Congreso — la sesión de Nochebuena</div>
+        <h3>Comisión del Senado aprueba liberar a Carabineros de las notificaciones judiciales; PS y PC advierten por las víctimas de VIF</h3>
+        <ol>
+          <li><strong>El resultado.</strong> BioBioChile informa que la Comisión de Constitución aprobó el proyecto hacia las 11:41 y que pasa a la Sala. El ministro Arrau, sobre si era un regalo de Navidad: «sí, y envuelto en verde». Según Arrau, cerca del 40% de las notificaciones de Carabineros pasarían al domicilio digital.</li>
+          <li><strong>La objeción.</strong> El mismo medio recoge a las senadoras Paulina Vodanovic (PS) y Claudia Pascual (PC), que calificaron la norma de «inconstitucional» porque deja expuestas a víctimas de violencia intrafamiliar y a sus hijos en los juzgados de familia.</li>
+          <li><strong>El «Grinch».</strong> Cooperativa pone el foco en Vlado Mirosevic, que acusó a los republicanos de que «no querían sesionar hoy». También recuerda que el Congreso retoma el 4 de enero con unas tres semanas para la agenda de seguridad. La Tercera había anticipado el argumento fiscal de Arrau: «El avanzar a la digitalización es más bien un ahorro».</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/24/en-polemica-sesion-comision-de-constitucion-aprueba-suprimir-notificaciones-judiciales-via-policias.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+          <a class="chip" href="https://www.cooperativa.cl/noticias/pais/politica/senado/despacho-navideno-avanzo-proyecto-que-libra-a-carabineros-de/2026-12-24/141704.html" target="_blank" rel="noopener">Cooperativa ↗</a>
+          <a class="chip" href="https://www.latercera.com/politica/noticia/arrau-destaca-proyecto-que-busca-reducir-notificaciones-judiciales-de-carabineros-y-sostiene-que-avanzar-a-la-digitalizacion-es-mas-bien-un-ahorro/" target="_blank" rel="noopener">La Tercera ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">La Moneda — primer saludo navideño</div>
+        <h3>Kast y Adriasola llaman a superar diferencias en su primer saludo navideño</h3>
+        <ol>
+          <li><strong>El mensaje.</strong> T13 destaca la frase de Kast «Que nunca seamos indiferentes al dolor de otros chilenos» y su llamado a agradecer a quienes trabajan en las fiestas, como policías, bomberos y personal de salud.</li>
+          <li><strong>La primera dama.</strong> Cooperativa recoge la frase conjunta «Que esta Navidad nos ayude a reencontrarnos como chilenos». También rescata la dedicatoria de María Pía Adriasola a quienes pasan la fecha con pérdidas, enfermedad o sin trabajo.</li>
+          <li><strong>El contexto.</strong> Ninguna de las dos notas leídas consigna menciones al Mapocho. El saludo coincide con la Criteria que deja la aprobación en 15% (ver Pulso social).</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.t13.cl/noticia/politica/nunca-seamos-indiferentes-al-dolor-otros-chilenos-kast-primer-saludo-navideno-24-12-2026" target="_blank" rel="noopener">T13 ↗</a>
+          <a class="chip" href="https://www.cooperativa.cl/noticias/pais/presidente-kast/chile-tambien-es-nuestra-casa-comun-kast-y-la-primera-dama-llamaron-a/2026-12-24/185250.html" target="_blank" rel="noopener">Cooperativa ↗</a>
+        </div>
+      </article>
+    </section>
+    <aside class="sidebar">
+      <section class="briefs">
+        <h2 class="section-label">Innovación &amp; Startups</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">Radio U. de Chile (24 dic)</span>
+            <a class="headline" href="https://radio.uchile.cl/2026/12/24/desastre-en-el-rio-mapocho-u-de-chile-pone-sus-capacidades-cientificas-y-tecnicas-al-servicio-del-pais/" target="_blank" rel="noopener">Desastre en el río Mapocho: U. de Chile pone sus capacidades científicas y técnicas al servicio del país</a>
+            <p>La Vicerrectoría de Investigación formó un equipo multidisciplinario de emergencia. Se leyó solo la bajada.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Diario Financiero (DF Lab, 23 dic)</span>
+            <a class="headline" href="https://www.df.cl/df-lab/tech-empresas/senado-aprueba-idea-de-legislar-el-proyecto-de-ley-que-regula-los-sistemas" target="_blank" rel="noopener">Senado aprueba idea de legislar el proyecto de ley que regula los sistemas de IA de Boric</a>
+            <p>El proyecto que regula la inteligencia artificial avanza en el Senado. Se leyó solo el titular.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Diario Financiero (DF Lab)</span>
+            <a class="headline" href="https://www.df.cl/df-lab/innovacion-y-startups/bettersport-la-startup-deportiva-que-bordea-el-us-1-millon-en" target="_blank" rel="noopener">Bettersport: la startup chilena que busca movilizar US$ 10 millones en el negocio deportivo y prepara su arribo a EE.&nbsp;UU.</a>
+            <p>Startup del negocio deportivo con planes de expansión. Se leyó solo el titular; sin fecha visible.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="briefs">
+        <h2 class="section-label">Investigación &amp; Transparencia</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">Meganoticias · Mega Investiga (23 dic)</span>
+            <a class="headline" href="https://www.meganoticias.cl/nacional/539350-exclusivo-muga-represento-a-anglo-american-en-pleno-derrame-del-mapocho-y-mientras-presidia-enap.html" target="_blank" rel="noopener">Muga representó a Anglo American en pleno derrame del Mapocho y mientras presidía ENAP</a>
+            <p>Un escrito judicial del 4 de diciembre, en una causa por un fraude que la minera estima en más de $2.618 millones, lleva su firma.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">CIPER (24 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/24/medio-ambiente-la-contradiccion-vital-del-gobierno/" target="_blank" rel="noopener">Medio ambiente: la contradicción vital del gobierno</a>
+            <p>Pieza del equipo de CIPER con episodio de audio. Se leyó solo el titular.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Reportea (21 dic)</span>
+            <a class="headline" href="https://reportea.cl/2026/12/21/la-entrevista-de-monica-gonzalez-al-protagonista-de-la-historia-de-hangar-rojo-la-pelicula-nominada-al-goya/" target="_blank" rel="noopener">La entrevista de Mónica González al protagonista de la historia de Hangar Rojo, la película nominada al Goya</a>
+            <p>Sigue siendo la pieza más reciente que se pudo comprobar del medio. Se leyó solo el titular.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="briefs">
+        <h2 class="section-label">Pensamiento &amp; Opinión</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">CIPER (Columna, 24 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/24/ley-de-las-40-horas-el-riesgo-de-trabajar-mas-en-menos-tiempo/" target="_blank" rel="noopener">Ley de las 40 horas: el riesgo de trabajar más en menos tiempo</a>
+            <p>Elisa Ansoleaga (UDP) sostiene que las dificultades de implementación no justifican retroceder: la reforma exige reorganizar el trabajo, no solo cambiar horarios.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">CIPER (Columna, 23 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/23/s-bronces-revisar-los-supuestos-no-solo-las-multas/" target="_blank" rel="noopener">Los Bronces: revisar los supuestos, no solo las multas</a>
+            <p>Columna sobre la respuesta regulatoria al derrame. Se leyó solo el titular.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Radio U. de Chile (Columna, 24 dic)</span>
+            <a class="headline" href="https://radio.uchile.cl/2026/12/24/el-lugar-de-las-pedagogias-en-la-casa-de-bello-una-lectura-situada-del-el-plan-de-desarrollo-institucional-2026-2036/" target="_blank" rel="noopener">El lugar de las pedagogías en la casa de Bello: una lectura situada del Plan de Desarrollo Institucional 2026-2036</a>
+            <p>Un profesor de la FACSO analiza el plan institucional de la Universidad de Chile. Se leyó solo la bajada.</p>
+          </li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+  <section class="pulse-section">
+    <h2 class="section-label">Pulso social — cómo reacciona la conversación pública</h2>
+    <p class="pulse-intro">Criteria deja a Kast en 15% de aprobación en plena crisis del Mapocho. En la calle, la protesta llegó a la casa del ministro de Hacienda, y el comercio describe una Navidad «más austera».</p>
+    <div class="sentiment-strip">
+      <div class="sentiment-bar" role="img" aria-label="Criteria (23 de diciembre de 2026): 15% aprueba la gestión de Kast, 10% no sabe, 75% desaprueba">
+        <span class="seg-fav" style="width:15%"></span>
+        <span class="seg-neu" style="width:10%"></span>
+        <span class="seg-neg" style="width:75%"></span>
+      </div>
+      <div class="sentiment-legend">
+        <span><span class="dot fav"></span>Aprueba (Criteria) — 15%</span>
+        <span><span class="dot neu"></span>No sabe — 10%</span>
+        <span><span class="dot neg"></span>Desaprueba — 75%</span>
+      </div>
+    </div>
+    <div class="pulse-grid">
+      <div class="pulse-card">
+        <span class="outlet">BioBioChile · T13 · Criteria (24 dic)</span>
+        <h4><a href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/24/criteria-aprobacion-de-kast-cae-a-15-y-70-apunta-a-gobierno-como-responsable-por-crisis-del-mapocho.shtml" target="_blank" rel="noopener">Aprobación de Kast cae a 15% y 70% responsabiliza al gobierno por crisis del Mapocho</a></h4>
+        <p>Cae 4 puntos y la desaprobación sube a 75%, su máximo. El 87% responsabiliza a Anglo American y el 57% al gobierno de Boric. Según <a href="https://www.t13.cl/noticia/politica/criteria-aprobacion-del-presidente-kast-baja-15-medio-crisis-ambiental-24-12-2026" target="_blank" rel="noopener">T13</a>, el 76% de quienes conocen el cambio de gabinete tiene poca o ninguna confianza en que mejore la gestión. Panel online, 802 casos, 23 de diciembre.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">El Ciudadano · Criteria (25 dic)</span>
+        <h4><a href="https://www.elciudadano.com/medio-ambiente/kast-llega-a-navidad-con-apenas-un-15-de-aprobacion-y-siete-de-cada-diez-responsabilizan-a-su-gobierno-por-desastre-ambiental-del-mapocho/12/25/" target="_blank" rel="noopener">Kast llega a Navidad con apenas un 15% de aprobación</a></h4>
+        <p>El 73% evalúa mal la gestión de la crisis; la ministra Toledo tiene 74% de evaluación negativa y el ministro Mas, 70%. El 59% prioriza el medioambiente sobre el crecimiento, frente a 37% en mayo de 2025. La muestra no es probabilística.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">Radio U. de Chile · protesta (24 dic)</span>
+        <h4><a href="https://radio.uchile.cl/2026/12/24/manifestaciones-por-crisis-ambiental-del-mapocho-llegan-a-casa-del-ministro-quiroz-gobierno-confirma-un-detenido/" target="_blank" rel="noopener">Manifestaciones por crisis ambiental del Mapocho llegan a casa del ministro Quiroz</a></h4>
+        <p>Ciclistas rayaron la fachada y hubo un detenido. Según el ministro Arrau, unas 600 personas marcharon en Providencia el miércoles, con 11 arrestos.</p>
+        <blockquote>«no a destruir, rayar, amenazar, quemar o atacar carabineros»</blockquote>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">Cooperativa · CCS (23 dic)</span>
+        <h4><a href="https://www.cooperativa.cl/noticias/site/artic/20261223/pags-amp/20261223191243.html" target="_blank" rel="noopener">La «Navidad más austera» registró su peak de compras en el centro de Santiago</a></h4>
+        <p>Según la Cámara de Comercio de Santiago, dos de cada tres personas comprarán menos regalos que el año pasado. Las ventas reales quedarían «sin crecimiento o incluso una leve disminución» por desempleo e inflación.</p>
+      </div>
+    </div>
+  </section>
+  <section class="thought-section" id="pensamiento">
+    <h2 class="section-label">Pensamiento y humanidades — ideas de Ethic</h2>
+    <p class="thought-intro">Para leer con calma en Navidad: cuatro piezas de Ethic, la revista española de pensamiento, sobre la posverdad, la espiritualidad que se vende como bienestar, las tres preguntas de Kant y la vejez creativa de Clint Eastwood. No son prensa chilena; son ideas para el feriado.</p>
+    <div class="thought-grid">
+      <div class="thought-card">
+        <span class="kicker">Pensamiento · Pedro Silverio con Máriam Martínez-Bascuñán · 11 nov 2025</span>
+        <h4><a href="https://ethic.es/entrevista-mariam-martinez-bascunan" target="_blank" rel="noopener">«La posverdad es el fin del mundo común»</a></h4>
+        <p>La politóloga sostiene que la ciudadanía dejó de habitar la misma realidad al erosionarse las instituciones de la conversación pública. Lo plantea como un diagnóstico, no como algo irreversible, y propone recuperar el espacio compartido con relatos políticos basados en hechos.</p>
+        <blockquote>«No se trata de que todos pensemos igual, sino que todos podamos discrepar sobre el mismo mundo».</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Entrevista · Mariana Toro Nader con Marta Sader · 15 dic 2026</span>
+        <h4><a href="https://ethic.es/entrevista-marta-sader" target="_blank" rel="noopener">«La espiritualidad líquida te vende bienestar a través de artefactos esotéricos»</a></h4>
+        <p>La periodista sostiene que la «espiritualidad líquida» ofrece bienestar individual mediante productos esotéricos, en lugar de la búsqueda colectiva de cambio de la <em>new age</em> original. Según ella, la desilusión con transformar el mundo empuja a las personas a mirarse a sí mismas.</p>
+        <blockquote>«La gente está muy desencantada; sabe que el mundo no va a cambiar»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Pensamiento · Juan Ángel Asensio · 5 feb 2026</span>
+        <h4><a href="https://ethic.es/tres-grandes-preguntas-etica-kantiana" target="_blank" rel="noopener">Las tres grandes preguntas de la ética kantiana</a></h4>
+        <p>El autor explica que Kant resume su pensamiento en tres preguntas sobre el conocimiento, la acción y la esperanza, y que su ética descansa en principios racionales universalizables, no en las consecuencias de los actos. Fue lo más leído de Ethic en 2026.</p>
+        <blockquote>«Qué puedo saber, qué puedo hacer y qué puedo esperar»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Opinión · Rubén Amón · 24 dic 2026</span>
+        <h4><a href="https://ethic.es/woody-allen-se-queda-huerfano-clint-eastwood" target="_blank" rel="noopener">Woody Allen se queda huérfano de Clint Eastwood</a></h4>
+        <p>La muerte de Eastwood deshace una pareja improbable con Allen: dos cineastas opuestos en geografía e ideología que exploraron la relación del individuo con el mundo. Amón sostiene que la obra tardía de Eastwood ganó hondura con la edad y con un oficio artesanal e independiente.</p>
+        <blockquote>«Las arrugas le ahorraban páginas de guion.»</blockquote>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="next-edition">Próxima edición: lunes 28 de diciembre de 2026</div>
+    <div class="colophon">
+      Fuentes monitoreadas: <span class="sources-list">Radio U. de Chile · Diario Financiero · CIPER Chile · Interferencia · Ethic · El Mostrador · BioBioChile · El Ciudadano · CEP Chile · El Desconcierto · Emol · El Dínamo · Reportea · CNN Chile · 24 Horas · Publimetro</span>. Curaduría y síntesis comparativa generadas automáticamente a partir de la prensa pública. Edición especial de feriado: la tarea programada corrió el 25 de diciembre, y casi todo lo publicado corresponde a la víspera. La lectura directa de las 16 portadas configuradas volvió a quedar sin el permiso que pide la sesión. Se llegó a los medios por enlaces de búsqueda, que a veces entregan copias guardadas de horas antes. Así se leyeron la portada de Radio U. de Chile, los listados de DF Lab y de columnas de CIPER, la portada de Ethic y notas individuales de BioBioChile, El Mostrador, CNN Chile, El Ciudadano y Radio U. de Chile. Emol, 24 Horas, El Dínamo, Publimetro, Interferencia, El Desconcierto y CEP Chile no aportaron piezas leídas hoy. De Reportea no se pudo comprobar una pieza posterior al 21 de diciembre. Se suman Cooperativa, La Tercera, T13, Meganoticias y El Pingüino como fuentes externas. Las notas citadas solo por su titular, bajada o listado se indican. Las cuatro piezas de Ethic se abrieron una por una y ninguna repite las de los cinco días hábiles anteriores. Dos son de hace más de un mes, como indican sus fechas, porque otras tres piezas de la portada no se pudieron abrir. La barra de sentimiento usa la Criteria del 23 de diciembre.
+    </div>
+  </footer>
+
+</div>
+
+
+</body>
+</html>
