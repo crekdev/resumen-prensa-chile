@@ -2,13 +2,13 @@
 
 Resumen diario (lunes a viernes) de prensa chilena: noticias que se repiten entre medios, contraste de enfoques,
 innovación/startups, investigación y transparencia, opinión, un "Pulso social" con encuestas y reacciones ciudadanas, y
-una sección "Pensamiento y humanidades" con lecturas de Ethic (ethic.es) debajo del Pulso social.
+una sección "Pensamiento y humanidades" con lecturas de Ethic (ethic.es) y Filosofía&Co (filco.es) debajo del Pulso social.
 
 Sitio estático (HTML/CSS puro, sin build ni dependencias) publicado con **GitHub Pages**.
 
-## Medios monitoreados (16)
+## Medios monitoreados (17)
 
-Radio U. de Chile · Diario Financiero · CIPER Chile (Radar) · Interferencia · Ethic · El Mostrador · BioBioChile ·
+Radio U. de Chile · Diario Financiero · CIPER Chile (Radar) · Interferencia · Ethic · Filosofía&Co · El Mostrador · BioBioChile ·
 El Ciudadano · CEP Chile · El Desconcierto · Emol · El Dínamo · Reportea · CNN Chile · 24 Horas ·
 Publimetro
 
@@ -37,7 +37,7 @@ python3 -m http.server -d _site 8000   # http://localhost:8000
 
 ## Actualización diaria
 
-Una tarea programada corre de **lunes a viernes a las 10:30 (hora de Chile)**. Cada corrida investiga las 16 portadas,
+Una tarea programada corre de **lunes a viernes a las 10:30 (hora de Chile)**. Cada corrida investiga las 17 portadas,
 reescribe `index.html`, guarda una copia en `editions/AAAA-MM-DD.html` y hace commit + push a `main`;
 el workflow redeploya el sitio automáticamente. El detalle está en `ROUTINE_PROMPT.md`.
 
