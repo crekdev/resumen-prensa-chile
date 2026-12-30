@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Resumen diario de prensa chilena: noticias cruzadas entre 17 medios, contraste de enfoques y pulso social. Edición de lunes a viernes.">
+<title>Resumen de Prensa Chile</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --paper: #f2eee1;
+    --paper-2: #e9e1cc;
+    --paper-3: #ddd2b3;
+    --ink: #211d16;
+    --ink-soft: #5c5643;
+    --ink-faint: #8b836b;
+    --oxblood: #7c1f2b;
+    --oxblood-deep: #5a1420;
+    --oxblood-tint: #f4e2e0;
+    --navy: #1d2c46;
+    --navy-soft: #3d5075;
+    --navy-tint: #e3e6ee;
+    --forest: #2c5c41;
+    --forest-tint: #e1ebe3;
+    --line: #c7b998;
+    --line-soft: #dcd2b4;
+    --shadow: rgba(33, 29, 22, 0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #17140f;
+      --paper-2: #211c14;
+      --paper-3: #2b2419;
+      --ink: #ece4d1;
+      --ink-soft: #b8ad91;
+      --ink-faint: #8a8067;
+      --oxblood: #e0818c;
+      --oxblood-deep: #ec9aa3;
+      --oxblood-tint: #3a2024;
+      --navy: #90aede;
+      --navy-soft: #6f8dc0;
+      --navy-tint: #1e2636;
+      --forest: #7fb494;
+      --forest-tint: #1c2b21;
+      --line: #4a4230;
+      --line-soft: #332c1f;
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #17140f;
+    --paper-2: #211c14;
+    --paper-3: #2b2419;
+    --ink: #ece4d1;
+    --ink-soft: #b8ad91;
+    --ink-faint: #8a8067;
+    --oxblood: #e0818c;
+    --oxblood-deep: #ec9aa3;
+    --oxblood-tint: #3a2024;
+    --navy: #90aede;
+    --navy-soft: #6f8dc0;
+    --navy-tint: #1e2636;
+    --forest: #7fb494;
+    --forest-tint: #1c2b21;
+    --line: #4a4230;
+    --line-soft: #332c1f;
+    --shadow: rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper-3);
+    color: var(--ink);
+    font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2.5rem 1.75rem 3.5rem;
+    background: var(--paper);
+  }
+
+  a { color: var(--navy); text-decoration-color: var(--line); text-underline-offset: 2px; }
+  a:hover { color: var(--oxblood); text-decoration-color: var(--oxblood); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+
+  /* ---------- Masthead ---------- */
+  .ear {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.9rem;
+  }
+
+  .masthead { text-align: center; }
+
+  .masthead .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin-bottom: 0.6rem;
+  }
+
+  .title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-optical-sizing: auto;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .dateline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .dateline .edition { color: var(--oxblood); font-weight: 600; }
+  .dateline .divider { color: var(--line); }
+
+  .rule-thick {
+    height: 4px;
+    background: var(--ink);
+    margin: 1.4rem 0 0.35rem;
+  }
+  .rule-thin {
+    height: 1px;
+    background: var(--line);
+    margin: 0.35rem 0 0;
+  }
+  .rule-hair {
+    height: 1px;
+    background: var(--line-soft);
+  }
+
+  /* ---------- Lead ---------- */
+  .lead {
+    padding: 1.6rem 0 1.2rem;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .lead p {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .dropcap {
+    float: left;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: 3.6rem;
+    line-height: 0.8;
+    padding: 0.1rem 0.35rem 0 0;
+    color: var(--oxblood);
+  }
+
+  /* ---------- Layout ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 0 2.75rem;
+    margin-top: 1.8rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; gap: 2.25rem 0; }
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin: 0 0 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  /* ---------- Story cards ---------- */
+  .stories { min-width: 0; }
+  .story + .story { margin-top: 1.9rem; padding-top: 1.9rem; border-top: 1px solid var(--line); }
+
+  .story .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  .story h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    line-height: 1.25;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .story ol {
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .story li {
+    font-size: 0.98rem;
+    line-height: 1.58;
+    color: var(--ink-soft);
+    padding-left: 0.15rem;
+  }
+  .story li::marker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--oxblood);
+    font-weight: 600;
+  }
+  .story li a { color: var(--navy); font-weight: 600; }
+  .story li strong { color: var(--ink); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    color: var(--navy);
+    background: var(--navy-tint);
+    border: 1px solid var(--line);
+    padding: 0.28rem 0.6rem;
+    border-radius: 3px;
+    text-decoration: none;
+  }
+  .chip:hover { background: var(--oxblood-tint); border-color: var(--oxblood); color: var(--oxblood-deep); }
+
+  /* ---------- Sidebar briefs ---------- */
+  .sidebar { display: flex; flex-direction: column; gap: 2.2rem; }
+  .briefs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .brief { padding: 0.95rem 0; border-bottom: 1px solid var(--line-soft); }
+  .brief:first-child { padding-top: 0; }
+  .brief:last-child { border-bottom: none; }
+
+  .brief .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .brief a.headline {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    line-height: 1.32;
+    color: var(--ink);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.35rem;
+    text-wrap: balance;
+  }
+  .brief a.headline:hover { color: var(--oxblood); }
+  .brief p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ---------- Pulso Social ---------- */
+  .pulse-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .pulse-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+
+  .sentiment-strip {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin-bottom: 1.9rem;
+    flex-wrap: wrap;
+  }
+  .sentiment-bar {
+    flex: 1 1 260px;
+    max-width: 420px;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid var(--line);
+  }
+  .sentiment-bar span { display: block; height: 100%; }
+  .seg-neg { background: var(--oxblood); }
+  .seg-neu { background: var(--line-soft); }
+  .seg-fav { background: var(--forest); }
+  .sentiment-legend {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+  }
+  .sentiment-legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.35rem; }
+  .sentiment-legend .dot.neg { background: var(--oxblood); }
+  .sentiment-legend .dot.neu { background: var(--line-soft); border: 1px solid var(--line); }
+  .sentiment-legend .dot.fav { background: var(--forest); }
+
+  .pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .pulse-grid { grid-template-columns: 1fr; }
+  }
+  .pulse-card { min-width: 0; }
+  .pulse-card .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--forest);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .pulse-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.08rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+  }
+  .pulse-card h4 a { color: inherit; text-decoration: none; }
+  .pulse-card h4 a:hover { color: var(--oxblood); }
+  .pulse-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .pulse-card blockquote {
+    margin: 0.55rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--line);
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- Pensamiento y humanidades (Ethic) ---------- */
+  .thought-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .thought-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+  .thought-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .thought-grid { grid-template-columns: 1fr; }
+  }
+  .thought-card { min-width: 0; }
+  .thought-card .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .thought-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .thought-card h4 a { color: inherit; text-decoration: none; }
+  .thought-card h4 a:hover { color: var(--oxblood); }
+  .thought-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .thought-card blockquote {
+    margin: 0.6rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--oxblood);
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    margin-top: 2.75rem;
+    padding-top: 1.4rem;
+    border-top: 4px solid var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .next-edition {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--oxblood-deep);
+  }
+  .colophon {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.65;
+    color: var(--ink-faint);
+    max-width: 640px;
+  }
+  .colophon .sources-list { color: var(--ink-soft); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chip, .brief a.headline, a { transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ear">
+    <span>Edición chilena · circulación digital</span>
+    <span>Publicación de lunes a viernes</span>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">Prensa nacional en contraste</div>
+    <h1 class="title">Resumen de Prensa Chile</h1>
+    <div class="dateline">
+      <span class="edition">Edición N.º 66</span>
+      <span class="divider">·</span>
+      <span class="date">Miércoles 30 de diciembre de 2026</span>
+      <span class="divider">·</span>
+      <span>17 medios monitoreados</span>
+    </div>
+  </header>
+
+  <div class="rule-thick"></div>
+  <div class="rule-thin"></div>
+
+  <section class="lead">
+    <p><span class="dropcap">U</span>na manifestante de 31 años sigue grave tras recibir un perdigón en el cuello en la marcha contra Anglo American. Su familia acusa a Carabineros, que se autodenunció. La SMA concluyó que la contaminación del Mapocho de 2025 también vino de Los Bronces, y en la comisión investigadora sus jefes admiten recortes. En Mar-a-Lago, sin Kast, el embajador Ergas le deseó a Trump «una larga vida».</p>
+  </section>
+  <div class="grid">
+    <section class="stories">
+      <h2 class="section-label">Noticias cruzadas</h2>
+      <article class="story">
+        <div class="kicker">Protesta por el Mapocho — una herida grave</div>
+        <h3>María Fernanda León, herida por un perdigón en el cuello en la marcha contra Anglo American, sigue en la UCI; la familia acusa a Carabineros</h3>
+        <ol>
+          <li><strong>El relato de la familia.</strong> Radio U. de Chile informa que la mujer, integrante de la Fundación Ecolety y de la Red Chilena contra la Violencia hacia las Mujeres, entró a pabellón en la ex Posta Central. Su madre habla de una «encerrona policial brutal»: «Lo único que quiero es que haya justicia, vamos a demandar».</li>
+          <li><strong>La institución.</strong> 24 Horas recoge al general Manuel Cifuentes: «hicimos inmediatamente la autodenuncia con la sola publicación de un medio en las redes sociales». El ministro Arrau, en CNN Chile, pide cautela: «es grave referirse antes de tener los antecedentes y es poco serio».</li>
+          <li><strong>La Fiscalía.</strong> El Desconcierto titula «familia acusa a Carabineros» y habla de una protesta «violentamente reprimida». También cita al fiscal Javier Mayer, que encargó la investigación a la Brigada de DD.HH. de la PDI. Mayer advierte que la madre no estaba presente y que sus dichos deben contrastarse con otras pruebas.</li>
+          <li><strong>El Congreso.</strong> El Ciudadano cuenta que la senadora Campillai citará al general director Marcelo Araya: «tenemos que saber qué está disparando Carabineros en las protestas». La diputada Fries (FA) habla, en Radio U. de Chile, de un contexto «represivo de Carabineros». Para hoy a las 18:00 hay otra protesta convocada frente a la Torre Titanium.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://radio.uchile.cl/2026/12/29/mujer-permanece-grave-tras-recibir-un-perdigon-en-el-cuello-durante-protesta-contra-anglo-american/" target="_blank" rel="noopener">Radio U. de Chile ↗</a>
+          <a class="chip" href="https://www.24horas.cl/actualidad/nacional/carabineros-autodenuncia-caso-mujer-herida-protesta" target="_blank" rel="noopener">24 Horas ↗</a>
+          <a class="chip" href="https://www.cnnchile.com/pais/marcha-por-el-rio-mapocho-investigan-disparo-de-perdigon-contra-mujer-en-manifestacion-contra-anglo-american/" target="_blank" rel="noopener">CNN Chile ↗</a>
+          <a class="chip" href="https://eldesconcierto.cl/actualidad/mujer-queda-gravemente-herida-perdigones-protesta-ambiental-familia-acusa-carabineros-n5465285" target="_blank" rel="noopener">El Desconcierto ↗</a>
+          <a class="chip" href="https://www.elciudadano.com/chile/tenemos-que-saber-que-estan-disparando-en-las-protestas-senadora-campillai-exige-explicaciones-a-general-director-de-carabineros-tras-visitar-a-joven-herida-en-protesta-contra-anglo-american/12/29/" target="_blank" rel="noopener">El Ciudadano ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/29/fries-fa-exige-investigacion-exhaustiva-por-disparos-de-carabineros-que-hirieron-a-joven-durante-manifestacion-contra-anglo-american/" target="_blank" rel="noopener">Radio U. de Chile (Fries) ↗</a>
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/29/mujer-permanece-grave-tras-recibir-un-proyectil-en-el-cuello-en-protesta-contra-anglo-american.shtml" target="_blank" rel="noopener">BioBioChile (titular) ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Los Bronces — la fiscalización bajo la lupa</div>
+        <h3>La SMA concluye que la contaminación del Mapocho de 2025 también vino de Anglo American, y en la comisión investigadora sus jefes admiten recortes</h3>
+        <ol>
+          <li><strong>El antecedente.</strong> CIPER revela que la SMA cerró el 29 de diciembre la investigación del derrame de abril a junio de 2025, cuando el río se tiñó de «un tono calipso fluorescente». Concluyó que la fuente fue Los Bronces. La DGA había medido manganeso un 1.310% sobre la norma en el río San Francisco y cobre un 3.240% sobre la norma en el Molina.</li>
+          <li><strong>La alerta ignorada.</strong> Emol recoge un estudio de la PUCV con 552 imágenes satelitales: el tranque Pérez Caldera creció un 63% en meses sin deshielo de 2025. El propio informe advierte que la coincidencia no prueba causalidad. El exministro Marcelo Mena, que dirige el área en la PUCV, afirma: «En 2025 la SMA no fiscalizó a Los Bronces ninguna vez».</li>
+          <li><strong>La contradicción.</strong> Radio U. de Chile contrasta a la ministra Toledo, que habló de un «ajuste para reforzar los presupuestos», con el superintendente Ibarra: la dotación bajó de 316 a 302 personas porque «a nivel institucional nos recortaron el presupuesto». CIPER, en su Radar, agrega que las filtraciones que siguen contienen ácido sulfúrico.</li>
+          <li><strong>La pugna política.</strong> El Dínamo describe el «libreto» de la oposición para concluir que el Ejecutivo llegó tarde. El presidente de la comisión, Cristián Araya (Republicano), rechazó por ahora enviar un cuestionario a Kast: no quiere «puestas en escenas políticas».</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.ciperchile.cl/2026/12/29/superintendencia-establece-que-contaminacion-del-rio-mapocho-en-2025-tambien-provino-de-anglo-american/" target="_blank" rel="noopener">CIPER ↗</a>
+          <a class="chip" href="https://www.emol.com/noticias/Nacional/2026/12/29/1221217/mena-denuncia-tranque-los-bronces.html" target="_blank" rel="noopener">Emol ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/29/cei-por-los-bronces-las-contradicciones-entre-la-sma-sernageomin-y-la-ministra-del-medio-ambiente/" target="_blank" rel="noopener">Radio U. de Chile ↗</a>
+          <a class="chip" href="https://www.ciperchile.cl/2026/12/29/radar-29-12-26/" target="_blank" rel="noopener">CIPER · Radar ↗</a>
+          <a class="chip" href="https://www.eldinamo.cl/politica/2026/12/29/los-bronces-el-libreto-con-el-que-la-oposicion-busca-averiar-la-defensa-del-gobierno/" target="_blank" rel="noopener">El Dínamo ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Mapocho — la emergencia que no cierra</div>
+        <h3>Mas dice que Los Bronces no debería operar sin garantías; Orrego acusa lentitud y le pide al Gobierno decretar catástrofe si cree que la hay</h3>
+        <ol>
+          <li><strong>El ministro.</strong> 24 Horas recoge a Daniel Mas en Radio Duna: la situación «está más estable, pero no del todo terminado», «no hay nuevos derrames» y, sin garantías de gestión, infraestructura y capacidad para los deshielos, «la mina no debería funcionar».</li>
+          <li><strong>El gobernador.</strong> Radio U. de Chile cita a Claudio Orrego: «este es un gobierno que aparentemente se demora un poco en tomar las decisiones» y «Si es Estado de Catástrofe, que lo declare». Las filtraciones al estero San Francisco llegan a un litro por segundo y las bocatomas de agua potable siguen cerradas.</li>
+          <li><strong>El agua de reemplazo.</strong> Interferencia muestra que Las Condes, Vitacura y Lo Barnechea se abastecen ahora en un 60% del Maipo. En esa cuenca, sociedades y parientes de Kast registran 189,6 l/s en pozos de Paine, Buin y Calera de Tango, según la DGA. El medio advierte que la suma puede no coincidir con el caudal vigente.</li>
+          <li><strong>La tensión en la calle.</strong> El Desconcierto aclara qué había en los sobres que obligaron a evacuar la Torre Titanium: «Solo se trata de cartas de protestas, con mensajes ecológicos», dijo Carabineros. El GOPE descartó explosivos.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.24horas.cl/actualidad/nacional/mas-los-bronces-deshielos" target="_blank" rel="noopener">24 Horas ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/29/orrego-y-manejo-de-la-emergencia-del-mapocho-el-gobierno-aparentemente-se-demora-un-poco-en-tomar-las-decisiones/" target="_blank" rel="noopener">Radio U. de Chile ↗</a>
+          <a class="chip" href="https://interferencia.cl/articulos/con-el-mapocho-cerrado-santiago-depende-del-maipo-la-cuenca-donde-esta-el-agua-de-la" target="_blank" rel="noopener">Interferencia ↗</a>
+          <a class="chip" href="https://eldesconcierto.cl/actualidad/revelan-que-contenian-los-sobres-dirigidos-anglo-american-que-movilizaron-al-gope-las-condes-n5465298" target="_blank" rel="noopener">El Desconcierto ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Mar-a-Lago — Chile, sin Kast, en la mesa de Trump</div>
+        <h3>El embajador Ergas representa a Chile en la cena del Escudo de las Américas y le desea a Trump «una larga vida»; no está confirmado si Chile firmó la declaración sobre Cuba</h3>
+        <ol>
+          <li><strong>El brindis.</strong> CNN Chile cuenta que Andrés Ergas habló del Mapocho como «uno de nuestros mayores desastres ambientales» y cerró con «le deseamos una larga vida para que pueda seguir marcando el camino». Trump comentó el derrame y aseguró que Kast «se encargará».</li>
+          <li><strong>La declaración.</strong> Canal 9, con EFE, informa que los asistentes firmaron un texto que reconoce las «capacidades de drones y misiles de Cuba» como «preocupaciones de seguridad» de EE.UU. Chile participó, pero no se ha confirmado oficialmente si se sumó. Asistieron Milei, Bukele, Paz, Abinader, Ali y Mulino.</li>
+          <li><strong>La presión interna.</strong> Radio U. de Chile informa que diputados y senadores del PC, junto a la CUT, la Confech y la ANEF, entregaron una carta en La Moneda. Daniela Serrano: Kast «tiene que condenar el ataque criminal». Diez premios nacionales, entre ellos Zurita, Eltit y Zerán, piden «condenar esta agresión» y no participar del Escudo.</li>
+          <li><strong>La lectura.</strong> En CIPER, Gonzalo Bustamante (UAI) sostiene que la supuesta amenaza cubana no explica el bombardeo: atribuye la operación a la política interna de EE.UU. y advierte que, sin un plan sobre quién gobernaría después, el ataque «no es una estrategia».</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.cnnchile.com/pais/el-mensaje-del-embajador-ergas-a-trump-en-cena-del-escudo-de-las-americas-le-deseamos-una-larga-vida-para-que-pueda-seguir-marcando-el-camino/" target="_blank" rel="noopener">CNN Chile ↗</a>
+          <a class="chip" href="https://www.cnnchile.com/mundo/trump-cena-mar-a-lago-escudo-americas-cuba-chile/" target="_blank" rel="noopener">CNN Chile (asistentes) ↗</a>
+          <a class="chip" href="https://www.canal9.cl/episodios/2026/12/30/sin-kast-pero-con-chile-presente-aliados-de-trump-respaldan-alertas-de-estados-unidos-sobre-cuba" target="_blank" rel="noopener">Canal 9 ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/29/parlamentarios-del-pc-y-organizaciones-exigen-al-gobierno-condenar-el-ataque-de-ee-uu-a-cuba/" target="_blank" rel="noopener">Radio U. de Chile (PC) ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/29/premios-nacionales-condenan-ataque-de-estados-unidos-contra-cuba-y-emplazan-al-gobierno-de-chile/" target="_blank" rel="noopener">Radio U. de Chile (premios nacionales) ↗</a>
+          <a class="chip" href="https://www.ciperchile.cl/2026/12/30/bombardeo-en-cuba-un-motivo-no-es-una-estrategia/" target="_blank" rel="noopener">CIPER (columna) ↗</a>
+        </div>
+      </article>
+    </section>
+    <aside class="sidebar">
+      <section class="briefs">
+        <h2 class="section-label">Innovación &amp; Startups</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">Radio U. de Chile (29 dic)</span>
+            <a class="headline" href="https://radio.uchile.cl/2026/12/29/de-los-telescopios-al-rio-mapocho-el-sensor-creado-en-la-u-de-chile-capaz-de-alertar-vertidos-contaminantes-en-menos-de-cinco-minutos/" target="_blank" rel="noopener">De los telescopios al río Mapocho: el sensor creado en la U. de Chile capaz de alertar vertidos contaminantes en menos de cinco minutos</a>
+            <p>SUSAN detecta vertidos en minutos y funciona sin red eléctrica ni señal celular. Llega en plena emergencia del Mapocho.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Diario Financiero (DF Lab, 24 dic)</span>
+            <a class="headline" href="https://www.df.cl/df-lab/innovacion-y-startups/vita-startup-que-administra-centros-con-ia-cierra-ronda-con-platanus-y" target="_blank" rel="noopener">Vita, startup que administra centros con IA, cierra ronda con Platanus y fundador de Fintual</a>
+            <p>US$&nbsp;500 mil liderados por Platanus Ventures, con Picante y ángeles como Agustín Feuerhake. Sus agentes de IA automatizan reservas, pagos y seguimiento en gimnasios y clínicas. Probará el producto en Miami.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">24 Horas (29 dic)</span>
+            <a class="headline" href="https://www.24horas.cl/mercado-pago-obtiene-autorizacion-de-la-cmf-para-emitir-tarjetas-de-credito" target="_blank" rel="noopener">Mercado Pago obtiene autorización de la CMF para emitir tarjetas de crédito en Chile</a>
+            <p>La fintech de Mercado Libre suma el crédito a su oferta local. De esta nota se leyó solo el titular.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="briefs">
+        <h2 class="section-label">Investigación &amp; Transparencia</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">CIPER (29 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/29/informe-de-la-pdi-descarto-presencia-de-droga-en-el-decomiso-que-origino-el-caso-de-la-historica-incautacion-de-narcomaderas/" target="_blank" rel="noopener">Informe de la PDI descartó presencia de droga en el decomiso que originó el caso de la histórica incautación de «narcomaderas»</a>
+            <p>De esta nota se leyó solo el titular.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">CIPER (29 dic)</span>
+            <a class="headline" href="https://ciperchile.cl/2026/12/29/en-medio-de-recortes-presupuestarios-gobierno-eleva-en-15-el-gasto-en-la-oficina-nacional-de-asuntos-religiosos-para-2027" target="_blank" rel="noopener">En medio de recortes presupuestarios: gobierno eleva en 15% el gasto en la Oficina Nacional de Asuntos Religiosos para 2027</a>
+            <p>De esta nota se leyó solo el titular.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">CIPER · Radar (29 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/29/radar-29-12-26/" target="_blank" rel="noopener">Tribunal culpa a fiscalía por sobreseimiento temporal en causa de drogas</a>
+            <p>En el caso Imperio Ámsterdam, la jueza Cecilia Villanueva dijo que seguir sin todas las interceptaciones obligaría a las defensas a «litigar a ciegas». El Radar también recoge las expulsiones de migrantes de 2026.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Reportea (24 dic, su pieza más reciente)</span>
+            <a class="headline" href="https://reportea.cl/2026/12/24/no-solo-el-mapocho-hackeo-a-anglo-american-expone-episodio-de-rebalse-de-mas-de-400-000-litros-de-agua-contaminada-en-colina/" target="_blank" rel="noopener">No solo el Mapocho: hackeo a Anglo American expone episodio de rebalse de más de 400.000 litros de agua contaminada en Colina</a>
+            <p>Reportea no ha publicado desde el 24 de diciembre. Esta investigación sigue siendo su pieza más reciente.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="briefs">
+        <h2 class="section-label">Pensamiento &amp; Opinión</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">CIPER (Columna, 30 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/30/bombardeo-en-cuba-un-motivo-no-es-una-estrategia/" target="_blank" rel="noopener">Bombardeo en Cuba: un motivo no es una estrategia</a>
+            <p>Gonzalo Bustamante Kuschel (UAI): el ataque responde a la política interna de EE.UU. y no tiene un objetivo político claro para el día después.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">CIPER (Columna, 29 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/29/40-horas-lo-que-el-capital-no-esta-dispuesto-a-ceder/" target="_blank" rel="noopener">Ley de 40 horas: lo que el capital no está dispuesto a ceder</a>
+            <p>De esta columna se leyó solo el titular.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Ciudadano (Opinión, 29 dic)</span>
+            <a class="headline" href="https://www.elciudadano.com/chile/el-mapocho-y-la-conciencia-del-ecosistema/12/29/" target="_blank" rel="noopener">El Mapocho y la conciencia del ecosistema</a>
+            <p>De esta columna se leyó solo el titular.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Mostrador (Carta, 29 dic)</span>
+            <a class="headline" href="https://www.elmostrador.cl/noticias/opinion/cartas/2026/12/29/respuestas-rapidas-a-la-violencia-lenta-del-mapocho" target="_blank" rel="noopener">Respuestas rápidas a la violencia lenta del Mapocho</a>
+            <p>De esta carta se leyó solo el titular.</p>
+          </li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+  <section class="pulse-section">
+    <h2 class="section-label">Pulso social — cómo reacciona la conversación pública</h2>
+    <p class="pulse-intro">La Cadem de cierre de diciembre deja a Kast con 21% de aprobación y muestra un juicio duro sobre la emergencia: 81% cree que no está controlada y 76%, que el Gobierno reaccionó tarde. El derrame es también el hecho más negativo del año para Descifra, y la calle vuelve a convocar hoy.</p>
+    <div class="sentiment-strip">
+      <div class="sentiment-bar" role="img" aria-label="Cadem (cuarta semana de diciembre de 2026): 21% aprueba la gestión de Kast, 74% desaprueba, 5% restante sin respuesta informada">
+        <span class="seg-fav" style="width:21%"></span>
+        <span class="seg-neu" style="width:5%"></span>
+        <span class="seg-neg" style="width:74%"></span>
+      </div>
+      <div class="sentiment-legend">
+        <span><span class="dot fav"></span>Aprueba (Cadem) — 21%</span>
+        <span><span class="dot neu"></span>Resto (no informado) — 5%</span>
+        <span><span class="dot neg"></span>Desaprueba — 74%</span>
+      </div>
+    </div>
+    <div class="pulse-grid">
+      <div class="pulse-card">
+        <span class="outlet">Emol · Cadem (27 dic)</span>
+        <h4><a href="https://www.emol.com/noticias/Nacional/2026/12/27/1221089/cadem-emergencia-ambiental-no-controlada.html" target="_blank" rel="noopener">Cadem: 81% cree que la emergencia ambiental no está controlada</a></h4>
+        <p>El 92% evalúa mal a Anglo American, el 82% cree que ocultó información y el 90% apoya la clausura temporal de Los Bronces. El 76% dice que el Gobierno reaccionó tarde. Desaprueban la actuación de Toledo (80%), Kast (77%) y Mas (71%).</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">Emol · Cadem, cierre de mes (27 dic)</span>
+        <h4><a href="https://www.emol.com/noticias/Nacional/2026/12/27/1221089/cadem-emergencia-ambiental-no-controlada.html" target="_blank" rel="noopener">Kast cierra diciembre con 23% de aprobación y 74% ve al país por mal camino</a></h4>
+        <p>La aprobación mensual cae de 28% a 23%. Entre quienes lo votaron en segunda vuelta baja a 45% (−11). El 73% se declara pesimista sobre el futuro del país, el peor nivel desde 2014, y el 76% prefiere cuidar el medioambiente aunque frene el crecimiento.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">La Tercera · Descifra (27 dic)</span>
+        <h4><a href="https://www.latercera.com/politica/noticia/descifra-dificultades-de-la-gestion-de-kast-y-aumento-del-desempleo-marcan-balance-politico-de-2026/" target="_blank" rel="noopener">Descifra: dificultades de la gestión de Kast y aumento del desempleo marcan el balance de 2026</a></h4>
+        <p>Encuesta online a 1.561 personas (22 y 23 de diciembre). El 57% dice que su familia está peor que en 2025 y el 85% ve retrocesos en empleo. El derrame del Mapocho es el hecho más negativo del año (32%). Como logro destaca la Sala Cuna Universal (17%).</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">El Ciudadano · calle (30 dic)</span>
+        <h4><a href="https://www.elciudadano.com/actualidad/convocan-a-nueva-protesta-por-el-mapocho-exigen-carcel-para-ejecutivos-de-anglo-american-renuncia-de-toledo-y-justicia-para-maria-fernanda/12/30/" target="_blank" rel="noopener">Convocan a nueva protesta por el Mapocho: exigen cárcel para ejecutivos de Anglo American, renuncia de Toledo y justicia para María Fernanda</a></h4>
+        <p>No + Zonas de Sacrificio llama a protestar hoy a las 18:00 frente a la Torre Titanium. También pide el cierre definitivo de Los Bronces: «no vamos a permitir que los delitos que cometen queden en impunidad».</p>
+      </div>
+    </div>
+  </section>
+  <section class="thought-section" id="pensamiento">
+    <h2 class="section-label">Pensamiento y humanidades — ideas de Ethic y Filosofía&amp;Co</h2>
+    <p class="thought-intro">Dos piezas de Ethic y dos de Filosofía&amp;Co, las revistas españolas de pensamiento: el bien que necesita un enemigo, el respeto frente a la sociedad del rendimiento, la verdad como invención histórica en Nietzsche y una advertencia contra quienes quieren «salvar» la filosofía.</p>
+    <div class="thought-grid">
+      <div class="thought-card">
+        <span class="kicker">Ethic · Pensamiento · Antonio Legaz · 29 dic 2026</span>
+        <h4><a href="https://ethic.es/bien-necesita-enemigo" target="_blank" rel="noopener">El bien necesita un enemigo</a></h4>
+        <p>A partir de Hans-Georg Moeller, Legaz sostiene que la moral divide a las personas entre quienes merecen estima y quienes no, y que el bien necesita un adversario para definirse. Por eso una paz que dejara a la virtud sin enemigo incomodaría a quienes se definen por oposición.</p>
+        <blockquote>«el bien, tal como se practica, necesita un enemigo»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Ethic · Pensamiento · Byung-Chul Han · 9 dic 2026</span>
+        <h4><a href="https://ethic.es/sin-respeto-byung-chul-han" target="_blank" rel="noopener">Sin respeto</a></h4>
+        <p>En este extracto de su libro <em>Sin respeto</em> (Paidós, 2026), Han sostiene que el respeto por uno mismo nace sobre todo del vínculo con la comunidad, no de las capacidades individuales. Una sociedad bien ordenada sería una sociedad del respeto, no del rendimiento.</p>
+        <blockquote>«El respeto por uno mismo no depende del rendimiento y las facultades individuales»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Filosofía&amp;Co · Reportajes · Javier Correa Román · 23 dic 2026</span>
+        <h4><a href="https://filco.es/que-es-la-verdad-para-nietzsche/" target="_blank" rel="noopener">¿Qué es la verdad para Nietzsche?</a></h4>
+        <p>Para Nietzsche, la verdad no es algo eterno a la espera de ser descubierto, sino un acontecimiento histórico. Por eso la pregunta decisiva es por qué hay verdad, más que cómo llegar a ella. Es una pieza de suscriptores; el resumen se basa en su parte abierta.</p>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Filosofía&amp;Co · Actualidad (Opinión) · Javier Correa Román · 19 nov 2026</span>
+        <h4><a href="https://filco.es/no-salvemos-a-la-filosofia/" target="_blank" rel="noopener">No salvemos a la filosofía, por favor</a></h4>
+        <p>Cada Día Mundial de la Filosofía vuelven los artículos que la presentan como saber superior y piden más horas en el colegio. El autor los ve como un ritual sin cambios de fondo, cuestiona que el «pensamiento crítico» sea una solución automática y propone desconfiar de quienes quieren «salvarla».</p>
+        <blockquote>«Nuestro particular Día de la Marmota es este, amigos»</blockquote>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="next-edition">Próxima edición: jueves 31 de diciembre de 2026</div>
+    <div class="colophon">
+      Fuentes monitoreadas: <span class="sources-list">Radio U. de Chile · Diario Financiero · CIPER Chile · Interferencia · Ethic · Filosofía&amp;Co · El Mostrador · BioBioChile · El Ciudadano · CEP Chile · El Desconcierto · Emol · El Dínamo · Reportea · CNN Chile · 24 Horas · Publimetro</span>. Curaduría y síntesis comparativa generadas automáticamente a partir de la prensa pública. La lectura directa de las 17 portadas configuradas volvió a quedar sin el permiso que pide la sesión, así que se llegó a los medios por enlaces de búsqueda. Esos enlaces a veces entregan copias guardadas de horas antes. Así se leyeron la portada de 24 Horas (copia del 29 de diciembre), el listado de noticias de Radio U. de Chile, la portada y las secciones de Filosofía&amp;Co, la sección Pensamiento de Ethic y notas individuales de Radio U. de Chile, Diario Financiero, CIPER, Interferencia, El Mostrador, El Ciudadano, El Desconcierto, Emol, El Dínamo, CNN Chile y 24 Horas. BioBioChile solo aportó un titular. CEP Chile y Publimetro no aportaron piezas, y Reportea no publica desde el 24 de diciembre. Se suman Canal 9 y La Tercera como fuentes externas. Las notas citadas solo por su titular se indican. Las cuatro piezas de pensamiento se abrieron una por una y ninguna repite las de los cinco días hábiles anteriores. «No salvemos a la filosofía» es de hace más de un mes. Dos piezas de Ethic muestran en sus metadatos una autoría distinta de la firma visible, y se usó la firma. La barra de sentimiento usa la Cadem de la cuarta semana de diciembre; la nota no informa el «no sabe», y el 5% restante es solo la diferencia aritmética.
+    </div>
+  </footer>
+
+</div>
+
+
+</body>
+</html>
