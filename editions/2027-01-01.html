@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Resumen diario de prensa chilena: noticias cruzadas entre 17 medios, contraste de enfoques y pulso social. Edición de lunes a viernes.">
+<title>Resumen de Prensa Chile</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root {
+    --paper: #f2eee1;
+    --paper-2: #e9e1cc;
+    --paper-3: #ddd2b3;
+    --ink: #211d16;
+    --ink-soft: #5c5643;
+    --ink-faint: #8b836b;
+    --oxblood: #7c1f2b;
+    --oxblood-deep: #5a1420;
+    --oxblood-tint: #f4e2e0;
+    --navy: #1d2c46;
+    --navy-soft: #3d5075;
+    --navy-tint: #e3e6ee;
+    --forest: #2c5c41;
+    --forest-tint: #e1ebe3;
+    --line: #c7b998;
+    --line-soft: #dcd2b4;
+    --shadow: rgba(33, 29, 22, 0.1);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #17140f;
+      --paper-2: #211c14;
+      --paper-3: #2b2419;
+      --ink: #ece4d1;
+      --ink-soft: #b8ad91;
+      --ink-faint: #8a8067;
+      --oxblood: #e0818c;
+      --oxblood-deep: #ec9aa3;
+      --oxblood-tint: #3a2024;
+      --navy: #90aede;
+      --navy-soft: #6f8dc0;
+      --navy-tint: #1e2636;
+      --forest: #7fb494;
+      --forest-tint: #1c2b21;
+      --line: #4a4230;
+      --line-soft: #332c1f;
+      --shadow: rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --paper: #17140f;
+    --paper-2: #211c14;
+    --paper-3: #2b2419;
+    --ink: #ece4d1;
+    --ink-soft: #b8ad91;
+    --ink-faint: #8a8067;
+    --oxblood: #e0818c;
+    --oxblood-deep: #ec9aa3;
+    --oxblood-tint: #3a2024;
+    --navy: #90aede;
+    --navy-soft: #6f8dc0;
+    --navy-tint: #1e2636;
+    --forest: #7fb494;
+    --forest-tint: #1c2b21;
+    --line: #4a4230;
+    --line-soft: #332c1f;
+    --shadow: rgba(0, 0, 0, 0.4);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--paper-3);
+    color: var(--ink);
+    font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2.5rem 1.75rem 3.5rem;
+    background: var(--paper);
+  }
+
+  a { color: var(--navy); text-decoration-color: var(--line); text-underline-offset: 2px; }
+  a:hover { color: var(--oxblood); text-decoration-color: var(--oxblood); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+
+  /* ---------- Masthead ---------- */
+  .ear {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 0.9rem;
+  }
+
+  .masthead { text-align: center; }
+
+  .masthead .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin-bottom: 0.6rem;
+  }
+
+  .title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-optical-sizing: auto;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    letter-spacing: -0.01em;
+    line-height: 0.95;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .dateline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+
+  .dateline .edition { color: var(--oxblood); font-weight: 600; }
+  .dateline .divider { color: var(--line); }
+
+  .rule-thick {
+    height: 4px;
+    background: var(--ink);
+    margin: 1.4rem 0 0.35rem;
+  }
+  .rule-thin {
+    height: 1px;
+    background: var(--line);
+    margin: 0.35rem 0 0;
+  }
+  .rule-hair {
+    height: 1px;
+    background: var(--line-soft);
+  }
+
+  /* ---------- Lead ---------- */
+  .lead {
+    padding: 1.6rem 0 1.2rem;
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  .lead p {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: pretty;
+  }
+  .dropcap {
+    float: left;
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 700;
+    font-size: 3.6rem;
+    line-height: 0.8;
+    padding: 0.1rem 0.35rem 0 0;
+    color: var(--oxblood);
+  }
+
+  /* ---------- Layout ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 0 2.75rem;
+    margin-top: 1.8rem;
+    align-items: start;
+  }
+  @media (max-width: 860px) {
+    .grid { grid-template-columns: 1fr; gap: 2.25rem 0; }
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    margin: 0 0 1rem;
+    padding-bottom: 0.55rem;
+    border-bottom: 2px solid var(--ink);
+  }
+
+  /* ---------- Story cards ---------- */
+  .stories { min-width: 0; }
+  .story + .story { margin-top: 1.9rem; padding-top: 1.9rem; border-top: 1px solid var(--line); }
+
+  .story .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    margin-bottom: 0.5rem;
+  }
+
+  .story h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.2rem, 2vw, 1.55rem);
+    line-height: 1.25;
+    margin: 0 0 0.85rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+
+  .story ol {
+    margin: 0 0 1rem;
+    padding-left: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .story li {
+    font-size: 0.98rem;
+    line-height: 1.58;
+    color: var(--ink-soft);
+    padding-left: 0.15rem;
+  }
+  .story li::marker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--oxblood);
+    font-weight: 600;
+  }
+  .story li a { color: var(--navy); font-weight: 600; }
+  .story li strong { color: var(--ink); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+    color: var(--navy);
+    background: var(--navy-tint);
+    border: 1px solid var(--line);
+    padding: 0.28rem 0.6rem;
+    border-radius: 3px;
+    text-decoration: none;
+  }
+  .chip:hover { background: var(--oxblood-tint); border-color: var(--oxblood); color: var(--oxblood-deep); }
+
+  /* ---------- Sidebar briefs ---------- */
+  .sidebar { display: flex; flex-direction: column; gap: 2.2rem; }
+  .briefs ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+  .brief { padding: 0.95rem 0; border-bottom: 1px solid var(--line-soft); }
+  .brief:first-child { padding-top: 0; }
+  .brief:last-child { border-bottom: none; }
+
+  .brief .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oxblood);
+    display: block;
+    margin-bottom: 0.3rem;
+  }
+  .brief a.headline {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    line-height: 1.32;
+    color: var(--ink);
+    text-decoration: none;
+    display: block;
+    margin-bottom: 0.35rem;
+    text-wrap: balance;
+  }
+  .brief a.headline:hover { color: var(--oxblood); }
+  .brief p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  /* ---------- Pulso Social ---------- */
+  .pulse-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .pulse-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+
+  .sentiment-strip {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    margin-bottom: 1.9rem;
+    flex-wrap: wrap;
+  }
+  .sentiment-bar {
+    flex: 1 1 260px;
+    max-width: 420px;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid var(--line);
+  }
+  .sentiment-bar span { display: block; height: 100%; }
+  .seg-neg { background: var(--oxblood); }
+  .seg-neu { background: var(--line-soft); }
+  .seg-fav { background: var(--forest); }
+  .sentiment-legend {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--ink-soft);
+  }
+  .sentiment-legend .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 0.35rem; }
+  .sentiment-legend .dot.neg { background: var(--oxblood); }
+  .sentiment-legend .dot.neu { background: var(--line-soft); border: 1px solid var(--line); }
+  .sentiment-legend .dot.fav { background: var(--forest); }
+
+  .pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.6rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .pulse-grid { grid-template-columns: 1fr; }
+  }
+  .pulse-card { min-width: 0; }
+  .pulse-card .outlet {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--forest);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .pulse-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.08rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+  }
+  .pulse-card h4 a { color: inherit; text-decoration: none; }
+  .pulse-card h4 a:hover { color: var(--oxblood); }
+  .pulse-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .pulse-card blockquote {
+    margin: 0.55rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--line);
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- Pensamiento y humanidades (Ethic) ---------- */
+  .thought-section {
+    margin-top: 2.4rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+  .thought-intro {
+    max-width: 780px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 1.5rem;
+  }
+  .thought-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.8rem 2.2rem;
+  }
+  @media (max-width: 700px) {
+    .thought-grid { grid-template-columns: 1fr; }
+  }
+  .thought-card { min-width: 0; }
+  .thought-card .kicker {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--navy-soft);
+    display: block;
+    margin-bottom: 0.35rem;
+  }
+  .thought-card h4 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.12rem;
+    line-height: 1.3;
+    margin: 0 0 0.5rem;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .thought-card h4 a { color: inherit; text-decoration: none; }
+  .thought-card h4 a:hover { color: var(--oxblood); }
+  .thought-card p {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .thought-card blockquote {
+    margin: 0.6rem 0 0;
+    padding-left: 0.7rem;
+    border-left: 2px solid var(--oxblood);
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* ---------- Footer ---------- */
+  .footer {
+    margin-top: 2.75rem;
+    padding-top: 1.4rem;
+    border-top: 4px solid var(--ink);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+  }
+  .next-edition {
+    font-family: 'Fraunces', Georgia, serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--oxblood-deep);
+  }
+  .colophon {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    line-height: 1.65;
+    color: var(--ink-faint);
+    max-width: 640px;
+  }
+  .colophon .sources-list { color: var(--ink-soft); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .chip, .brief a.headline, a { transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="ear">
+    <span>Edición chilena · circulación digital</span>
+    <span>Publicación de lunes a viernes</span>
+  </div>
+
+  <header class="masthead">
+    <div class="kicker">Prensa nacional en contraste</div>
+    <h1 class="title">Resumen de Prensa Chile</h1>
+    <div class="dateline">
+      <span class="edition">Edición N.º 68</span>
+      <span class="divider">·</span>
+      <span class="date">Viernes 1 de enero de 2027</span>
+      <span class="divider">·</span>
+      <span>17 medios monitoreados</span>
+    </div>
+  </header>
+
+  <div class="rule-thick"></div>
+  <div class="rule-thin"></div>
+
+  <section class="lead">
+    <p><span class="dropcap">K</span>ast abre 2027 admitiendo que «muchos chilenos esperaban cambios más rápidos» y promete un año «del crecimiento y del empleo». El mismo día entra en vigor el arancel de 15% de Trump al cobre refinado, del que Chile aporta el 46%. En Los Bronces, la Sonami suspende a Anglo American y se cuestiona al superintendente que lleva el caso por haber representado a Collahuasi.</p>
+  </section>
+  <div class="grid">
+    <section class="stories">
+      <h2 class="section-label">Noticias cruzadas</h2>
+      <article class="story">
+        <div class="kicker">Mensaje de Año Nuevo — el empleo como promesa</div>
+        <h3>Kast reconoce que los cambios no llegaron tan rápido como se esperaba y fija el empleo como «la primera prioridad» de 2027</h3>
+        <ol>
+          <li><strong>El mea culpa.</strong> El Dínamo destaca la frase del mensaje en cadena nacional: «Sé que muchos chilenos esperaban cambios más rápidos y resultados que se sintieran con mayor fuerza en su vida cotidiana». Kast se dirigió «al millón de chilenos que hoy busca trabajo» y anunció que «desde mañana comienzan a bajar gradualmente los impuestos a las empresas».</li>
+          <li><strong>Los anuncios.</strong> La Tribuna enumera más de US$&nbsp;500 millones para incentivar la contratación de jóvenes y mujeres, un bono extraordinario en la primera quincena de enero para unos tres millones de personas y la exención de contribuciones para mayores de 65 años que la hayan solicitado. No se informan montos del bono ni tasas de la rebaja tributaria.</li>
+          <li><strong>El balance de seguridad.</strong> T13 recoge que, según cifras preliminares, 2026 cerrará con menos de mil homicidios, tras cuatro años por sobre esa cifra. El Presidente cerró citando a Gabriela Mistral: «¿Serviste hoy? ¿A quién?».</li>
+          <li><strong>La letra chica y la oposición.</strong> Radio U. de Chile cuenta que el ministro Schalper anunció US$&nbsp;150 millones para 100 proyectos de inversión pública, con unos 25.000 empleos, pero no se comprometió con la meta de 6,5% de desempleo de Quiroz. El PC, según Adprensa, responde que «desde el primer día» ha sido una oposición dispuesta al diálogo y acusa al Gobierno de no tener «un programa real».</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.eldinamo.cl/politica/2027/01/01/video-kast-en-su-primer-mensaje-de-ano-nuevo-se-que-muchos-chilenos-esperaban-cambios-mas-rapidos" target="_blank" rel="noopener">El Dínamo ↗</a>
+          <a class="chip" href="https://www.latribuna.cl/politica/2026/12/31/kast-proyecta-2027-como-el-ano-del-crecimiento-y-el-empleo-y-anuncia-millonarios-recursos-para-incentivar-la-contratacion.html" target="_blank" rel="noopener">La Tribuna ↗</a>
+          <a class="chip" href="https://www.t13.cl/noticia/politica/kast-saluda-chile-primer-ano-nuevo-como-presidente-fija-empleo-como-prioridad-31-12-2026" target="_blank" rel="noopener">T13 ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/31/ministro-schalper-anuncia-us150-millones-para-proyectos-de-inversion-publica-y-estima-la-creacion-de-25-mil-empleos/" target="_blank" rel="noopener">Radio U. de Chile (Schalper) ↗</a>
+          <a class="chip" href="https://adprensa.cl/pc-sobre-la-cadena-nacional-del-presidente-kast-desde-el-primer-dia-hemos-sido-una-oposicion-dispuesta-al-dialogo/" target="_blank" rel="noopener">Adprensa (PC) ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Cobre — el arancel que empieza hoy</div>
+        <h3>Trump grava con 15% el cobre refinado desde el 1 de enero y Cancillería «planteará sus preocupaciones» a Washington</h3>
+        <ol>
+          <li><strong>La medida.</strong> CNN Chile explica que la proclamación, amparada en la Sección 232, fija 15% desde hoy y 30% desde enero de 2028, e incluye los cátodos que habían quedado fuera en julio de 2025. Cancillería dice que «no es una medida dirigida específicamente contra Chile», aunque la afecta directamente.</li>
+          <li><strong>Lo que está en juego.</strong> Ex-Ante calcula que en 2025 EE.UU. recibió US$&nbsp;8.627 millones en cátodos chilenos. Advierte que los inventarios estadounidenses, cerca de un año de consumo según CRU, podrían frenar las compras. Como salida propone negociar antes de 2028 «condiciones preferenciales de acceso a cambio de compromisos de suministro de largo plazo».</li>
+          <li><strong>¿Compensa el precio?</strong> La Tercera recoge que el cobre saltó hasta 18% en el Comex. Gustavo Lagos (UC) ve un efecto que «parece, por ahora» positivo: cada 10 centavos por libra serían unos US$&nbsp;1.160 millones más. Javier Mella (U. de los Andes) responde que sigue siendo «una mala noticia» que castiga al cobre con más valor agregado.</li>
+          <li><strong>La lectura política.</strong> Radio U. de Chile cruza el arancel con los elogios del embajador Ergas a Trump. El senador Juan Luis Castro (PS) lo llama un «golpe bajo» y dice que «el trato que se le da a Chile es humillante». Nelson Venegas (PS) pide llamar a Ergas a retiro, y Zandra Parisi (PDG) ve margen para negociar antes de 2028.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.cnnchile.com/pais/gobierno-expresa-preocupacion-a-ee-uu-por-arancel-del-15-a-importaciones-de-cobre-analizara-el-alcance-de-la-medida/" target="_blank" rel="noopener">CNN Chile ↗</a>
+          <a class="chip" href="https://www.ex-ante.cl/negocios/claves-arancel-trump-cobre-impacto-chile/" target="_blank" rel="noopener">Ex-Ante ↗</a>
+          <a class="chip" href="https://www.latercera.com/pulso/noticia/puede-el-alza-del-cobre-compensar-el-golpe-del-arancel-de-donald-trump-a-los-catodos-chilenos/" target="_blank" rel="noopener">La Tercera ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/31/golpe-bajo-al-cobre-chileno-el-remezon-del-nuevo-arancel-de-trump-en-medio-de-los-elogios-de-ergas/" target="_blank" rel="noopener">Radio U. de Chile ↗</a>
+          <a class="chip" href="https://www.publimetro.cl/noticias/2026/12/31/gobierno-expresa-preocupacion-a-ee-uu-por-nuevo-arancel-del-15-al-cobre-refinado/" target="_blank" rel="noopener">Publimetro ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Los Bronces — el gremio, el fiscalizador y el Gobierno</div>
+        <h3>La Sonami suspende a Anglo American, BioBioChile revela que el superintendente del caso representó a Collahuasi y Mas insiste en que el Gobierno «fiscaliza» a la minera</h3>
+        <ol>
+          <li><strong>El gremio se desmarca.</strong> El Dínamo informa que la Sociedad Nacional de Minería suspendió temporalmente a Anglo American Sur de sus «instancias y actividades» y convocó a su Comisión de Ética. Lo hizo para «resguardar la independencia, transparencia y objetividad» de sus decisiones mientras avanzan las investigaciones.</li>
+          <li><strong>El fiscalizador bajo la lupa.</strong> BioBioChile, a partir de un reporte de Ex-Ante, cuenta que el superintendente del Medio Ambiente, Emanuel Ibarra, asistió en mayo a un lobby por Collahuasi, donde Anglo American es accionista, cuando era abogado privado. La SMA dice que no hay conflicto de interés, e Ibarra había dicho a CIPER que se abstendría en casos de empresas que representó. El 17 de diciembre la SMA formuló tres cargos contra Los Bronces, uno «gravísimo».</li>
+          <li><strong>El Gobierno.</strong> En Radio U. de Chile, el ministro Daniel Mas afirma que el ministerio «no trabaja en conjunto con Anglo American, sino que lo fiscaliza». Dice que no hay nuevos derrames y que el manganeso lleva cuatro días bajo la norma, y pide que los primeros pagos a agricultores lleguen en enero.</li>
+          <li><strong>Las críticas.</strong> En la misma radio, el exministro Laurence Golborne culpa al «equipo ejecutivo que claramente no hizo lo que debía hacer» y afirma que «ser director no es ir a tomar café y comer galletitas». En una columna de CIPER, Jessica Cuadros sostiene que la Presidencia tardó en tomar la conducción de la crisis y que debe explicar qué sabía y cuándo.</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://www.eldinamo.cl/pais/2026/12/31/la-decision-de-la-sociedad-nacional-de-mineria-contra-anglo-american/" target="_blank" rel="noopener">El Dínamo (Sonami) ↗</a>
+          <a class="chip" href="https://www.biobiochile.cl/noticias/nacional/chile/2026/12/31/superintendente-que-investiga-derrames-de-los-bronces-represento-a-minera-ligada-a-anglo-american.shtml" target="_blank" rel="noopener">BioBioChile ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/31/ministro-mas-el-ministerio-no-trabaja-con-anglo-american-sino-que-la-fiscaliza/" target="_blank" rel="noopener">Radio U. de Chile (Mas) ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/31/laurence-golborne-por-crisis-en-los-bronces-genera-un-dano-horroroso-al-sector-minero/" target="_blank" rel="noopener">Radio U. de Chile (Golborne) ↗</a>
+          <a class="chip" href="https://www.ciperchile.cl/2026/12/31/derrame-de-los-bronces-el-presidente-pasmado/" target="_blank" rel="noopener">CIPER (columna) ↗</a>
+        </div>
+      </article>
+      <article class="story">
+        <div class="kicker">Escudo de las Américas — dos versiones de una ausencia</div>
+        <h3>La Casa Blanca atribuye la no firma de Chile a «limitaciones de tiempo», Ergas dice que no se arrepiente y Walker advierte contra la «ideologización»</h3>
+        <ol>
+          <li><strong>Washington.</strong> Radio U. de Chile informa que un documento de la Casa Blanca confirma que Chile fue el único país que no firmó la declaración conjunta sobre Cuba y lo atribuye a «limitaciones de tiempo». El vocero Arenas sostiene lo contrario: el texto «no refleja lo que el Gobierno considera es la esencia del Escudo».</li>
+          <li><strong>El embajador.</strong> En la misma radio, Andrés Ergas defiende sus elogios a Trump: «No me arrepiento de nada» y «Yo no soy vocero de nadie». Iván Moreira (UDI) le pide «más respeto con el Presidente» que lo nombró.</li>
+          <li><strong>La crítica de fondo.</strong> El excanciller Ignacio Walker dice a Radio U. de Chile: «No sé qué es más grave, si las declaraciones mismas del embajador Ergas o la aclaración entre comillas del vocero». Califica la postura chilena sobre Cuba de «tardía y tibia» y pide evitar «esta ideologización producto de la afinidad con Trump».</li>
+        </ol>
+        <div class="chips">
+          <a class="chip" href="https://radio.uchile.cl/2026/12/31/escudo-de-las-americas-casa-blanca-contradice-version-del-gobierno-sobre-la-ausencia-de-chile-en-declaracion-conjunta/" target="_blank" rel="noopener">Radio U. de Chile (Casa Blanca) ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/31/embajador-ergas-por-elogios-a-trump-no-me-arrepiento-de-nada/" target="_blank" rel="noopener">Radio U. de Chile (Ergas) ↗</a>
+          <a class="chip" href="https://radio.uchile.cl/2026/12/31/ignacio-walker-y-politica-exterior-del-gobierno-hay-que-evitar-esta-ideologizacion-producto-de-la-afinidad-con-trump/" target="_blank" rel="noopener">Radio U. de Chile (Walker) ↗</a>
+          <a class="chip" href="https://www.elmostrador.cl/noticias/pais/2026/12/30/chile-no-firmo-declaracion-del-escudo-de-las-americas-sobre-cuba-esto-no-va-a-ser-gratis/" target="_blank" rel="noopener">El Mostrador ↗</a>
+        </div>
+      </article>
+    </section>
+    <aside class="sidebar">
+      <section class="briefs">
+        <h2 class="section-label">Innovación &amp; Startups</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">Emol · Portal Pyme (28 dic)</span>
+            <a class="headline" href="https://www.emol.com/noticias/Economia/2026/12/28/1221184/inteligencia-artificial-chile.html" target="_blank" rel="noopener">Inteligencia artificial en Chile: solo el 9% de las empresas ha logrado escalar su implementación</a>
+            <p>El Índice de Transformación Digital en IA 2026 de Corfo, la CCS y PMG Chile encuestó a 740 empresas. El 85% no tiene una instancia formal para supervisar el uso de la IA y el 82% carece de políticas éticas.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Diario Financiero · DF Lab (24 dic)</span>
+            <a class="headline" href="https://www.df.cl/df-lab/innovacion-y-startups/vita-startup-que-administra-centros-con-ia-cierra-ronda-con-platanus-y" target="_blank" rel="noopener">Vita, startup que administra centros con IA, cierra ronda con Platanus y fundador de Fintual</a>
+            <p>Levantó US$&nbsp;500 mil, con el fondo argentino Picante y ángeles como Agustín Feuerhake. Sus agentes de IA gestionan la agenda, los pagos y las boletas de más de 130 gimnasios, centros de estética y clínicas.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">G5noticias (23 dic)</span>
+            <a class="headline" href="https://g5noticias.cl/2026/12/23/de-ia-para-el-agro-a-soluciones-para-exportadores-corfo-apoyara-nueva-generacion-de-emprendimientos-para-acelerar-su-crecimiento/" target="_blank" rel="noopener">De IA para el agro a soluciones para exportadores: Corfo apoyará nueva generación de emprendimientos</a>
+            <p>El programa Escalamiento 2026 eligió 23 proyectos de 127 postulaciones en cinco regiones. Deberán crecer al menos 50% en ventas en un año, y el 48% incorpora IA.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="briefs">
+        <h2 class="section-label">Investigación &amp; Transparencia</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">Interferencia (29 dic)</span>
+            <a class="headline" href="https://interferencia.cl/articulos/con-el-mapocho-cerrado-santiago-depende-del-maipo-la-cuenca-donde-esta-el-agua-de-la" target="_blank" rel="noopener">Con el Mapocho cerrado, Santiago depende del Maipo: la cuenca donde está el agua de la familia del presidente Kast</a>
+            <p>Según la DGA, sociedades y parientes de Kast registran 189,6 litros por segundo en pozos de Paine, Buin y Calera de Tango, el consumo de unas 96 mil personas. Aguas Andinas no capta del Mapocho desde fines de noviembre.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">CIPER (29 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/29/superintendencia-establece-que-contaminacion-del-rio-mapocho-en-2025-tambien-provino-de-anglo-american/" target="_blank" rel="noopener">Superintendencia establece que contaminación del río Mapocho en 2025 también provino de Anglo American</a>
+            <p>Solo se leyó el titular. El Radar de CIPER no cargó en esta corrida.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">CIPER (26 dic)</span>
+            <a class="headline" href="https://www.ciperchile.cl/2026/12/26/acuerdo-por-us-5-mil-millones-entre-anglo-american-y-codelco-queda-en-riesgo-ante-posible-sancion-a-minera-los-bronces/" target="_blank" rel="noopener">Acuerdo por US$ 5 mil millones entre Anglo American y Codelco queda en riesgo ante posible sanción a minera Los Bronces</a>
+            <p>Solo se leyó el titular.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">Reportea (24 dic, su pieza más reciente conocida)</span>
+            <a class="headline" href="https://reportea.cl/2026/12/24/no-solo-el-mapocho-hackeo-a-anglo-american-expone-episodio-de-rebalse-de-mas-de-400-000-litros-de-agua-contaminada-en-colina/" target="_blank" rel="noopener">No solo el Mapocho: hackeo a Anglo American expone episodio de rebalse de más de 400.000 litros de agua contaminada en Colina</a>
+            <p>No se encontró ninguna pieza nueva de Reportea. Esta sigue siendo su última investigación registrada.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="briefs">
+        <h2 class="section-label">Pensamiento &amp; Opinión</h2>
+        <ul>
+          <li class="brief">
+            <span class="outlet">Radio U. de Chile (Columna del Director, 31 dic)</span>
+            <a class="headline" href="https://radio.uchile.cl/2026/12/31/un-ano-mas-y-venga-la-esperanza/" target="_blank" rel="noopener">Un año más y venga la esperanza</a>
+            <p>Patricio López sostiene que, tras un año duro, la esperanza vale como la capacidad colectiva de imaginar otro futuro, no como un optimismo ingenuo.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Mostrador (Columna, 1 ene)</span>
+            <a class="headline" href="https://www.elmostrador.cl/noticias/opinion/columnas/2027/01/01/lo-que-creen-quienes-no-creen-en-los-politicos/" target="_blank" rel="noopener">Lo que creen quienes no creen en los políticos</a>
+            <p>Mauro Basaure. Solo se leyó el titular.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Mostrador (Columna, 1 ene)</span>
+            <a class="headline" href="https://www.elmostrador.cl/noticias/opinion/columnas/2027/01/01/las-huellas-de-peter-thiel-en-chile-el-acuerdo-secreto-entre-palantir-y-codelco/" target="_blank" rel="noopener">Las huellas de Peter Thiel en Chile: el acuerdo secreto entre Palantir y Codelco</a>
+            <p>Carlos Basso Prieto. Solo se leyó el titular.</p>
+          </li>
+          <li class="brief">
+            <span class="outlet">El Mostrador (Columna, 1 ene)</span>
+            <a class="headline" href="https://www.elmostrador.cl/noticias/opinion/columnas/2027/01/01/el-ataque-a-cuba-el-deterioro-de-las-normas-y-una-leccion-para-chile/" target="_blank" rel="noopener">El ataque a Cuba, el deterioro de las normas y una lección para Chile</a>
+            <p>Gonzalo Guajardo Gavilán. Solo se leyó el titular.</p>
+          </li>
+        </ul>
+      </section>
+    </aside>
+  </div>
+  <section class="pulse-section">
+    <h2 class="section-label">Pulso social — cómo reacciona la conversación pública</h2>
+    <p class="pulse-intro">Kast llega a su mensaje de Año Nuevo en su peor momento en las encuestas. El promedio de Criteria, Activa y Cadem que calcula Qualiz deja la aprobación en 17,7%. El empleo aparece como la principal deuda, y la desconfianza por el Mapocho se extiende al agua y a los alimentos de la capital.</p>
+    <div class="sentiment-strip">
+      <div class="sentiment-bar" role="img" aria-label="Promedio Qualiz de Criteria, Activa y Cadem, diciembre de 2026: 17,7% aprueba, 7,8% no responde, 74,5% desaprueba">
+        <span class="seg-fav" style="width:17.7%"></span>
+        <span class="seg-neu" style="width:7.8%"></span>
+        <span class="seg-neg" style="width:74.5%"></span>
+      </div>
+      <div class="sentiment-legend">
+        <span><span class="dot fav"></span>Aprueba (promedio Qualiz) — 17,7%</span>
+        <span><span class="dot neu"></span>No responde — 7,8%</span>
+        <span><span class="dot neg"></span>Desaprueba — 74,5%</span>
+      </div>
+    </div>
+    <div class="pulse-grid">
+      <div class="pulse-card">
+        <span class="outlet">Duplos · Qualiz (31 dic)</span>
+        <h4><a href="https://duplos.cl/actualidad/kast-aprobacion-17-7-desaprobacion-74-5-qualiz-tres-encuestas-crisis-mapocho-diciembre-2026/300573/2026/12/31" target="_blank" rel="noopener">Aprobación de Kast: promedio de tres encuestas y crisis Mapocho</a></h4>
+        <p>Criteria le da 15% de aprobación, Activa 17,1% y Cadem 21%, y la desaprobación va de 74% a 75%. El artículo aclara que el promedio no es una cuarta encuesta ni una proyección.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">Chilevisión · Criteria (25 dic)</span>
+        <h4><a href="https://www.chilevision.cl/noticias/nacional/criteria-aprobacion-del-pdte-kast-baja-a-15-y-un-88-desconfia-de-cultivos-de-la-rm-tras-emergencia-ambiental/amp/" target="_blank" rel="noopener">Criteria: aprobación de Kast baja a 15% y un 88% desconfía de cultivos de la RM tras emergencia ambiental</a></h4>
+        <p>El 96% conoce el caso y el 77% desconfía del agua de la llave. El 87% responsabiliza a Anglo American, el 70% al Gobierno de Kast y el 57% a la administración de Boric. Solo el 5% evalúa bien a los directivos de la minera.</p>
+      </div>
+      <div class="pulse-card">
+        <span class="outlet">La Tercera · Descifra (27 dic)</span>
+        <h4><a href="https://www.latercera.com/politica/noticia/descifra-dificultades-de-la-gestion-de-kast-y-aumento-del-desempleo-marcan-balance-politico-de-2026/" target="_blank" rel="noopener">Descifra: dificultades de la gestión de Kast y aumento del desempleo marcan balance político de 2026</a></h4>
+        <p>En una encuesta online a 1.561 personas, el 85% percibe retrocesos en empleo y solo el 2% avances. El derrame del Mapocho es el hecho más negativo del año (32%), seguido del «bencinazo» (23%). La Sala Cuna Universal es el logro más citado (17%).</p>
+      </div>
+    </div>
+  </section>
+  <section class="thought-section" id="pensamiento">
+    <h2 class="section-label">Pensamiento y humanidades — ideas de Ethic y Filosofía&amp;Co</h2>
+    <p class="thought-intro">Tres piezas de Ethic y una de Filosofía&amp;Co, las revistas españolas de pensamiento, para empezar el año: las predicciones que exigen obediencia, el mérito humano frente a la IA, la ternura como forma de valentía y las dos mitades de la vida según Jung. Las dos revistas publicaron poco en estas fiestas, así que todas las piezas tienen más de un mes.</p>
+    <div class="thought-grid">
+      <div class="thought-card">
+        <span class="kicker">Ethic · Entrevista · Mariana Toro Nader con Carissa Véliz · 1 dic 2026 (hace un mes)</span>
+        <h4><a href="https://ethic.es/entrevistas/entrevista-carissa-veliz-profecia" target="_blank" rel="noopener">«Cuando escuchamos una predicción sin hacer preguntas, lo que hacemos es obedecer»</a></h4>
+        <p>Para la filósofa, las predicciones, sobre todo las de la IA, suelen funcionar más como herramientas de poder que como búsqueda honesta de la verdad. Aceptarlas sin preguntar nos vuelve menos libres, y el antídoto es el hábito filosófico de hacer preguntas.</p>
+        <blockquote>«Cuando escuchamos una predicción sin hacer preguntas, lo que hacemos es obedecer».</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Ethic · Pensamiento · Antonio Guerrero Ruiz · 27 ene 2026 (hace más de un mes)</span>
+        <h4><a href="https://ethic.es/fin-merito-humano" target="_blank" rel="noopener">El fin del mérito humano</a></h4>
+        <p>Al automatizar tareas creativas que antes pedían esfuerzo y talento, la IA pone en crisis el ideal tradicional del mérito. El autor propone redefinirlo en torno a la responsabilidad, la conciencia ética y la capacidad de detenerse, y no a la productividad.</p>
+        <blockquote>«la inteligencia artificial no destruye el mérito humano: lo desnuda».</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Filosofía&amp;Co · Entrevista · Javier Correa Román con Paz López · 26 nov 2026 (hace más de un mes)</span>
+        <h4><a href="https://filco.es/paz-lopez-panico-y-ternura/" target="_blank" rel="noopener">Paz López: «Hemos aprendido muchas técnicas para dejar de sufrir y muy pocas para saber qué hacer con el sufrimiento»</a></h4>
+        <p>Solemos ver la ternura como algo menor e ingenuo. Para Paz López es una forma de valentía: seguir dejándose tocar por los demás en un mundo que se protege como si todo fuera una amenaza.</p>
+        <blockquote>«Son los gestos tiernos los que hacen que no colapsemos.»</blockquote>
+      </div>
+      <div class="thought-card">
+        <span class="kicker">Ethic · Sociedad · Juan Ángel Asensio · 22 jul 2026 (hace más de un mes)</span>
+        <h4><a href="https://ethic.es/etapas-vida-segun-jung" target="_blank" rel="noopener">Las dos etapas de la vida según Jung</a></h4>
+        <p>Para Jung, la vida tiene dos etapas con tareas distintas. En la primera, la persona sale al mundo y construye su identidad; en la segunda, se vuelve hacia dentro para reconocerse en su totalidad.</p>
+        <blockquote>«muchas personas dedican la primera mitad de su vida a construir una personalidad»</blockquote>
+      </div>
+    </div>
+  </section>
+  <footer class="footer">
+    <div class="next-edition">Próxima edición: lunes 4 de enero de 2027</div>
+    <div class="colophon">
+      Fuentes monitoreadas: <span class="sources-list">Radio U. de Chile · Diario Financiero · CIPER Chile · Interferencia · Ethic · Filosofía&amp;Co · El Mostrador · BioBioChile · El Ciudadano · CEP Chile · El Desconcierto · Emol · El Dínamo · Reportea · CNN Chile · 24 Horas · Publimetro</span>. Curaduría y síntesis comparativa generadas automáticamente a partir de la prensa pública. Edición de Año Nuevo, con menos publicaciones de lo habitual. Las 17 portadas configuradas volvieron a quedar sin el permiso de lectura directa que pide la sesión, así que se llegó a los medios por enlaces de búsqueda. Esos enlaces a veces entregan copias guardadas de horas antes. Se leyeron así la portada de Radio U. de Chile, la sección de columnas de El Mostrador, las portadas de Ethic y Filosofía&amp;Co y notas individuales de Radio U. de Chile, BioBioChile, El Dínamo, CNN Chile, CIPER, Interferencia, Emol y Diario Financiero. El Radar de CIPER no cargó. El Ciudadano, El Desconcierto, 24 Horas y CEP Chile no aportaron piezas legibles. De Publimetro solo se usó un titular, y no se encontró nada de Reportea posterior al 24 de diciembre. Como fuentes externas se suman T13, La Tribuna, Adprensa, Ex-Ante, La Tercera, Chilevisión, Duplos y G5noticias. Las notas que se citan solo por su titular lo indican. Las cuatro piezas de pensamiento se abrieron una por una y ninguna se usó en los cinco días hábiles anteriores. La entrevista a Carissa Véliz ya había aparecido el 10 y el 21 de diciembre. Se eligió porque ambas revistas tienen pocas piezas nuevas en estas fiestas. En «Las dos etapas de la vida según Jung», los metadatos muestran una autoría distinta de la firma visible; se usó la firma. La barra de sentimiento usa el promedio de Qualiz de las encuestas de diciembre de Criteria, Activa y Cadem. El tramo «no responde» es el resto hasta 100%.
+    </div>
+  </footer>
+
+</div>
+
+
+</body>
+</html>
